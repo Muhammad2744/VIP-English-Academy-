@@ -1885,6 +1885,55 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
  .vip-phone-modal #modalContent img{max-width:100%}
 }
 </style>
+
+<style id="vip-video-action-polish">
+#vipWatchPage .vw-meta{padding-top:14px}
+#vipWatchPage .vw-metadata{display:flex;align-items:center;gap:9px;margin:9px 0 13px}
+#vipWatchPage .vw-publisher-mark{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:rgba(88,204,2,.15);color:#467d0f;font-size:14px;font-weight:800;letter-spacing:-.5px}
+body.dark-mode #vipWatchPage .vw-publisher-mark{color:#b6ec84}
+#vipWatchPage .vw-metadata .vw-byline{margin:0;min-width:0;line-height:1.35}
+#vipWatchPage .vw-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 10px}
+#vipWatchPage .vw-action{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:rgba(120,120,128,.12);border-radius:22px;color:inherit;padding:8px 5px;font-weight:690;font-size:12px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .16s,transform .14s}
+#vipWatchPage .vw-action svg{width:20px;height:20px;flex:0 0 20px}
+#vipWatchPage .vw-action[aria-pressed="true"]{color:#407c0d;background:rgba(88,204,2,.18)}
+body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
+#vipWatchPage .vw-action[aria-pressed="true"] svg{fill:currentColor;stroke:currentColor}
+#vipWatchPage .vw-action:active{transform:scale(.96)}
+#vipWatchPage .vw-extra{margin:0;padding:0}
+#vipWatchPage .vw-extra summary{display:flex;align-items:center;justify-content:space-between;font-weight:720;background:rgba(120,120,128,.07);border-radius:12px;padding:9px 12px;min-height:40px}
+#vipWatchPage .vw-extra summary:after{content:"";width:8px;height:8px;border-top:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(45deg);margin-right:3px}#vipWatchPage .vw-extra[open] summary:after{transform:rotate(135deg)}
+#vipWatchPage .vw-grab{display:none}
+#vipWatchPage .vw-expand{position:absolute;top:9px;right:9px;z-index:3;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#111b;color:white;cursor:pointer}
+#vipWatchPage .vw-expand svg{width:21px;height:21px}
+#vipWatchPage .vw-share-sheet{margin:8px 0 13px;border-radius:14px;background:rgba(120,120,128,.12);padding:12px}
+#vipWatchPage .vw-share-sheet[hidden]{display:none!important}
+#vipWatchPage .vw-share-sheet input{width:100%;border:0;border-radius:9px;background:rgba(120,120,128,.17);color:inherit;padding:9px;margin:8px 0;font-size:13px}
+#vipWatchPage .vw-share-sheet button{font-size:13px;font-weight:750;border:0;border-radius:12px;padding:9px 16px;background:#58cc02;color:#142001;margin-right:8px}
+#vipWatchPage .vw-share-sheet a{font-size:13px;color:inherit;font-weight:700}
+#vipWatchPage.vw-fullscreen{background:#000!important;padding:0!important}
+#vipWatchPage.vw-fullscreen .vw-player{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;z-index:10!important;border-radius:0!important;background:#000!important}
+#vipWatchPage.vw-fullscreen .vw-scroll{overflow:hidden!important}
+#vipWatchPage.vw-fullscreen .vw-meta,#vipWatchPage.vw-fullscreen .vw-next,#vipWatchPage.vw-fullscreen .vw-grab{visibility:hidden}
+#vipWatchPage.vw-fullscreen .vw-back,#vipWatchPage.vw-fullscreen .vw-expand{top:max(12px,env(safe-area-inset-top,0px))}
+#vipWatchPage.vw-fullscreen .vw-back{left:max(12px,env(safe-area-inset-left,0px))}
+#vipWatchPage.vw-fullscreen .vw-expand{right:max(12px,env(safe-area-inset-right,0px))}
+.vip-video-room .vip-video-personal{display:flex;gap:7px;margin:8px 0;padding:0;overflow:auto;scrollbar-width:none}
+.vip-video-room .vip-video-personal button{min-height:38px;flex:1;border:0;border-radius:12px;background:rgba(120,120,128,.12);color:inherit;font-size:13px;font-weight:750;white-space:nowrap;padding:8px 12px}
+.vip-video-room .vip-video-personal button[aria-pressed=true]{background:rgba(88,204,2,.18);color:inherit;box-shadow:inset 0 0 0 1px rgba(88,204,2,.35)}
+@media(max-width:767px){
+ #vipWatchPage .vw-meta{padding:10px 12px 11px}
+ #vipWatchPage .vw-meta h2{font-size:19px;line-height:1.24;letter-spacing:-.22px}
+ #vipWatchPage .vw-grab{display:flex;position:sticky;top:56.25vw;z-index:6;height:22px;margin:0;align-items:center;justify-content:center;background:#f8faf8;touch-action:none;cursor:ns-resize}
+ body.dark-mode #vipWatchPage .vw-grab{background:#111827}
+ #vipWatchPage .vw-grab:before{content:"";display:block;background:rgba(128,128,128,.68);width:36px;height:4px;border-radius:100px}
+ #vipWatchPage .vw-filter-wrap{top:calc(56.25vw + 22px)!important}
+ #vipWatchPage .vw-scroll{scroll-padding-top:calc(56.25vw + 70px)!important}
+ #vipWatchPage .vw-actions{gap:5px}
+ .vip-video-room .vip-video-personal{margin:8px 13px}
+}
+@media(max-width:350px){#vipWatchPage .vw-action{font-size:11px;gap:3px;padding:7px 3px}#vipWatchPage .vw-action svg{width:16px;height:16px;flex-basis:16px}}
+@media(prefers-reduced-motion:reduce){#vipWatchPage .vw-action{transition:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -7246,7 +7295,7 @@ service cloud.firestore {
             ${vipInnerBack(t==='root'?'closeModal()':"window._setSettingsTab('root')",t==='root'?'Back to app':'Back to Settings')}
             <div class="vip-inner-heading"><strong>${esc(t==='root'?'Settings':names[t]||'Settings')}</strong><small>${t==='root'?'VIP Academy':'Settings'}</small></div>
             <button type="button" aria-label="Close settings" class="vip-inner-icon" onclick="closeModal()">${vipIOSIcon('close')}</button>
-          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.3</p></div>`:panel}</div></div>`,true);
+          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.4</p></div>`:panel}</div></div>`,true);
         }else 
         openModal(`
           <div class="vip-settings-header flex items-center justify-between mb-4">
@@ -11318,7 +11367,8 @@ service cloud.firestore {
         } else {
           // Real Verified Playable Kids YouTube Videos (Super Simple, Alphablocks, English Singsing, Smile & Learn, Little Fox)
           const chFilter = window._kidsVideoChapterFilter || 'All';
-          const vids = REAL_KIDS_YT_VIDEOS.filter(v => chFilter === 'All' || String(v.chNum) === String(chFilter));
+          const personal = window._kidsVideoPersonal || 'all', prefs=vipVideoPrefs();
+          const vids = REAL_KIDS_YT_VIDEOS.filter(v => (personal==='all'||prefs[personal].includes(v.ytId)) && (chFilter === 'All' || String(v.chNum) === String(chFilter)));
           const shown = vids.slice(0, window._kidsVideoLimit || 12);
           screenHtml = `
             <div class="space-y-4 max-w-4xl mx-auto">
@@ -11326,6 +11376,7 @@ service cloud.firestore {
                 <button type="button" onclick="window._kidGameView='menu'; renderApp();" class="kids-touch-75 px-5 py-2.5 rounded-2xl bg-white border-2 border-gray-200 text-sm font-black">← Back</button>
                 <span class="text-sm font-black text-gray-700">🎬 ${vids.length} Real Kids Videos</span>
               </div>
+              <div class="vip-video-room"><div class="vip-video-personal" aria-label="Your kids video collection">${[['all','All videos'],['saved','Saved'],['liked','Liked']].map(([id,label])=>`<button type="button" data-kids-personal="${id}" aria-pressed="${personal===id}" onclick="window._kidsVideoPersonal='${id}';window._kidsVideoChapterFilter='All';window._kidsVideoLimit=12;renderApp()">${label}</button>`).join('')}</div></div>
               <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                 <button type="button" onclick="window._kidsVideoChapterFilter='All'; window._kidsVideoLimit=12; renderApp();" class="px-3.5 py-2 rounded-2xl text-xs font-black whitespace-nowrap border-2 ${chFilter === 'All' ? 'bg-[#58CC02] border-[#46A302] text-white' : 'bg-white border-gray-200'}">All (${REAL_KIDS_YT_VIDEOS.length})</button>
                 ${KIDS_10_CHAPTERS.map(ch => `<button type="button" onclick="window._kidsVideoChapterFilter='${ch.num}'; window._kidsVideoLimit=12; renderApp();" class="px-3.5 py-2 rounded-2xl text-xs font-black whitespace-nowrap border-2 ${String(chFilter) === String(ch.num) ? 'bg-[#1CB0F6] border-[#148CC7] text-white' : 'bg-white border-gray-200'}">Ch.${ch.num}</button>`).join('')}
@@ -16881,6 +16932,64 @@ service cloud.firestore {
     let vipVideoModule='All',vipSearch='',vipVisible=24;
     function vipFindVideo(id){return [...vipVideoItems,...vipKidsVideoItems].find(v=>v.ytId===id||v.id===id)}
 
+
+    let vipVideoPersonal='all';
+    const vipVideoMemory=Object.create(null);
+    function vipVideoKey(){
+      const u=typeof state!=='undefined'?state.currentUser:null;
+      const id=u?.uid||u?.email||'guest';
+      return 'vip.video.preferences.v1.'+encodeURIComponent(String(id).trim().toLowerCase());
+    }
+    function vipVideoPrefs(){
+      const k=vipVideoKey();if(vipVideoMemory[k])return vipVideoMemory[k];
+      let x={saved:[],liked:[]};try{const v=JSON.parse(localStorage.getItem(k)||'{}');for(const key of ['saved','liked'])if(Array.isArray(v[key]))x[key]=[...new Set(v[key].filter(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)))].slice(0,500)}catch{}
+      return vipVideoMemory[k]=x;
+    }
+    function vipWatchIcon(name){
+      const paths={like:'<path d="M7 10v11H3V10h4Zm0 10h10a2 2 0 0 0 2-1.7l1.3-7A2 2 0 0 0 18.4 9H14V5a3 3 0 0 0-3-3L7 10"/>',save:'<path d="M6 4h12v17l-6-4-6 4V4Z"/>',share:'<path d="M12 16V3m-5 5 5-5 5 5M5 13H3v8h18v-8h-2"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',shrink:'<path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/>'};
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||'')+'</svg>';
+    }
+    function vipVideoActionMarkup(v){
+      const p=vipVideoPrefs(),liked=p.liked.includes(v.ytId),saved=p.saved.includes(v.ytId);
+      return '<div class="vw-actions" aria-label="Video actions"><button type="button" class="vw-action" data-vw-action="liked" aria-pressed="'+liked+'" aria-label="Like video">'+vipWatchIcon('like')+'<span>'+(liked?'Liked':'Like')+'</span></button><button type="button" class="vw-action" data-vw-action="saved" aria-pressed="'+saved+'" aria-label="Save video">'+vipWatchIcon('save')+'<span>'+(saved?'Saved':'Save')+'</span></button><button type="button" class="vw-action" data-vw-action="share" aria-label="Share video">'+vipWatchIcon('share')+'<span>Share</span></button><button type="button" class="vw-action" data-vw-action="fullscreen" aria-label="Full screen">'+vipWatchIcon('expand')+'<span>Full screen</span></button></div><div class="vw-share-sheet" hidden><strong>Share original video</strong><input aria-label="Video share link" readonly><button type="button" data-vw-action="copy">Copy link</button><a target="_blank" rel="noopener noreferrer">Open video ↗</a><p class="vw-share-status" role="status"></p></div>';
+    }
+    function vipVideoToggle(kind){
+      if(!vipWatchState)return;const id=vipWatchState.video.ytId,p=vipVideoPrefs(),before=p[kind].slice(),active=!before.includes(id);
+      p[kind]=active?[id,...before].slice(0,500):before.filter(x=>x!==id);
+      try{localStorage.setItem(vipVideoKey(),JSON.stringify(p))}catch{p[kind]=before;showToast('Could not save on this device. Try again.','warning');return}
+      const btn=document.querySelector('#vipWatchPage [data-vw-action="'+kind+'"]');if(btn){btn.setAttribute('aria-pressed',String(active));btn.querySelector('span').textContent=kind==='liked'?(active?'Liked':'Like'):(active?'Saved':'Save')}
+      if(vipKidsVideoItems.some(x=>x.ytId===id))vipWatchState.kidsChanged=true;vipUpdateVideoShelf();showToast(kind==='saved'?(active?'Saved to your video library':'Removed from saved videos'):(active?'Added to liked videos':'Like removed'),'success');
+    }
+    function vipVideoShareUrl(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v.ytId)}
+    async function vipVideoShare(){
+      if(!vipWatchState)return;const v=vipWatchState.video,url=vipVideoShareUrl(v);
+      if(typeof navigator.share==='function'){try{await navigator.share({title:v.title,url});return}catch(e){if(e?.name==='AbortError')return}}
+      const sheet=document.querySelector('#vipWatchPage .vw-share-sheet');if(!sheet)return;sheet.hidden=false;sheet.querySelector('input').value=url;sheet.querySelector('a').href=url;sheet.querySelector('input').focus({preventScroll:true});sheet.querySelector('input').select();
+    }
+    async function vipVideoCopy(){
+      const sheet=document.querySelector('#vipWatchPage .vw-share-sheet');if(!sheet)return;const input=sheet.querySelector('input'),status=sheet.querySelector('.vw-share-status');let ok=false;
+      try{await navigator.clipboard.writeText(input.value);ok=true}catch{input.focus();input.select();try{ok=document.execCommand('copy')}catch{}}
+      status.textContent=ok?'Link copied.':'Select and copy the link above.';
+    }
+    function vipSetWatchFullscreen(value){
+      const page=document.getElementById('vipWatchPage');if(!page||!vipWatchState)return;const scroll=page.querySelector('.vw-scroll'),full=Boolean(value);
+      if(full===page.classList.contains('vw-fullscreen'))return;
+      if(full)vipWatchState.scrollBefore=scroll.scrollTop;
+      page.classList.toggle('vw-fullscreen',full);
+      const expand=page.querySelector('.vw-expand'),back=page.querySelector('.vw-back');
+      expand.innerHTML=vipWatchIcon(full?'shrink':'expand');expand.setAttribute('aria-label',full?'Exit full screen':'Expand video');back.setAttribute('aria-label',full?'Exit full screen':'Back to videos');
+      if(!full)scroll.scrollTop=vipWatchState.scrollBefore||0;
+    }
+    function vipWatchGesture(page){
+      const handle=page.querySelector('.vw-grab');if(!handle)return;let start=null;
+      handle.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.button!==0)return;start={id:e.pointerId,x:e.clientX,y:e.clientY};handle.setPointerCapture?.(e.pointerId)});
+      handle.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dy=e.clientY-start.y,dx=e.clientX-start.x;start=null;if(dy>=42&&Math.abs(dx)<dy)vipSetWatchFullscreen(true)});
+      handle.addEventListener('pointercancel',()=>start=null);
+      handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vipSetWatchFullscreen(true)}});
+      handle.addEventListener('click',()=>vipSetWatchFullscreen(true));
+    }
+    function vipSelectVideoPersonal(btn){vipVideoPersonal=btn.dataset.personal;vipVideoModule='All';vipVisible=24;vipUpdateVideoShelf()}
+
     let vipWatchState=null;
     function vipWatchRelated(v){
       const pool=vipKidsVideoItems.some(x=>x.ytId===v.ytId)?vipKidsVideoItems:vipVideoItems;
@@ -16903,9 +17012,10 @@ service cloud.firestore {
       const previous=vipWatchState;vipWatchState=null;
       stopShadowTimer();page.remove();if(vipIsPhone())vipApplyImmersiveChrome(null,false);document.body.style.overflow=previous.overflow;
       document.removeEventListener('keydown',vipWatchKeyDown);
+      if(previous.kidsChanged&&document.querySelector('[data-kids-personal][aria-pressed="true"]:not([data-kids-personal="all"])'))renderApp();
       if(previous.focus&&previous.focus.isConnected)previous.focus.focus({preventScroll:true});
     }
-    function vipWatchKeyDown(e){if(e.key==='Escape'&&vipWatchState){e.preventDefault();vipCloseWatch()}}
+    function vipWatchKeyDown(e){if(e.key==='Escape'&&vipWatchState){e.preventDefault();if(document.getElementById('vipWatchPage')?.classList.contains('vw-fullscreen'))vipSetWatchFullscreen(false);else vipCloseWatch()}}
     function vipRealVideo(id){
       const v=vipFindVideo(id);
       if(!v||!/^[A-Za-z0-9_-]{11}$/.test(v.ytId)){showToast('This video is unavailable. Choose another lesson.','warning');return}
@@ -16915,10 +17025,10 @@ service cloud.firestore {
         vipWatchState={overflow:document.body.style.overflow,focus:document.activeElement,video:v,limit:12,filter:'all'};
         page=document.createElement('section');page.id='vipWatchPage';page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');page.setAttribute('aria-label','Video lesson');
         document.body.append(page);document.body.style.overflow='hidden';document.addEventListener('keydown',vipWatchKeyDown);
-        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back'))vipCloseWatch();else if(btn.dataset.watchFilter){vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
-      }else{vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
-      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="vw-meta"><h2>${esc(v.title)}</h2><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p><details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
-      vipWatchCards();if(vipIsPhone()){page.classList.add('vip-reconciled');vipApplyImmersiveChrome('watch',document.body.classList.contains('dark-mode'));}page.querySelector('.vw-scroll').scrollTop=0;
+        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back')){if(page.classList.contains('vw-fullscreen'))vipSetWatchFullscreen(false);else vipCloseWatch()}else if(btn.classList.contains('vw-expand')||btn.dataset.vwAction==='fullscreen')vipSetWatchFullscreen(!page.classList.contains('vw-fullscreen'));else if(['liked','saved'].includes(btn.dataset.vwAction))vipVideoToggle(btn.dataset.vwAction);else if(btn.dataset.vwAction==='share')vipVideoShare();else if(btn.dataset.vwAction==='copy')vipVideoCopy();else if(btn.dataset.watchFilter){vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
+      }else{vipSetWatchFullscreen(false);vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
+      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="vw-expand" aria-label="Expand video">${vipWatchIcon('expand')}</button></div><div class="vw-grab" role="button" tabindex="0" aria-label="Pull down or tap to expand video"></div><div class="vw-meta"><h2>${esc(v.title)}</h2><div class="vw-metadata"><span class="vw-publisher-mark" aria-hidden="true">${esc((v.author||v.channel||'Academy').trim().slice(0,2).toUpperCase())}</span><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p></div>${vipVideoActionMarkup(v)}<details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
+      vipWatchGesture(page);vipWatchCards();if(vipIsPhone()){page.classList.add('vip-reconciled');vipApplyImmersiveChrome('watch',document.body.classList.contains('dark-mode'));}page.querySelector('.vw-scroll').scrollTop=0;
       page.querySelector('.vw-back').focus({preventScroll:true});
     }
     openVideoPreviewModal=function(id){vipRealVideo(id)};
@@ -16927,11 +17037,11 @@ service cloud.firestore {
     openRealKidsYouTubeModal=function(id){const v=vipKidsVideoItems.find(x=>x.id===id||x.ytId===id);if(v)vipRealVideo(v.ytId);else showToast('This video is unavailable.','warning')};
     playKidsNativeVideo=function(id){openRealKidsYouTubeModal(id)};
     _v27PreferNativePlayer=false;
-    function vipMatchVideos(){const q=vipSearch.trim().toLowerCase();return vipVideoItems.filter(v=>(vipVideoModule==='All'||v.module===vipVideoModule)&&(!q||`${v.title} ${v.author} ${v.module} ${v.level}`.toLowerCase().includes(q)))}
+    function vipMatchVideos(){const q=vipSearch.trim().toLowerCase();const prefs=vipVideoPrefs();return vipVideoItems.filter(v=>(vipVideoPersonal==='all'||prefs[vipVideoPersonal].includes(v.ytId))&&(vipVideoModule==='All'||v.module===vipVideoModule)&&(!q||`${v.title} ${v.author} ${v.module} ${v.level}`.toLowerCase().includes(q)))}
     function vipVideoCards(){const matches=vipMatchVideos(),shown=matches.slice(0,vipVisible);return `${shown.map(v=>`<button type="button" class="vip-real-video" onclick="vipRealVideo('${v.ytId}')"><div class="vip-video-thumb"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg" alt="" onerror="this.hidden=true"><span aria-hidden="true" class="vip-play-symbol">▶</span><span class="vip-level">${esc(v.level)}</span></div><div class="vip-video-meta"><h3>${esc(v.title)}</h3><p>${esc(v.author)} · ${esc(v.module)}</p></div></button>`).join('')}${matches.length===0?'<p class="vip-empty-videos">No matching lessons. Try another topic or level.</p>':''}${matches.length>shown.length?'<button type="button" class="vip-more-videos" onclick="vipVisible+=24;vipUpdateVideoShelf()">Show more videos</button>':''}`}
-    function vipUpdateVideoShelf(){const grid=document.getElementById('vipVideoGrid'),count=document.getElementById('vipVideoCount');if(grid)grid.innerHTML=vipVideoCards();if(count)count.textContent=vipMatchVideos().length+' videos';for(const btn of document.querySelectorAll('#vipVideoFilters button')){const active=btn.dataset.category===vipVideoModule;btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('is-selected',active)}}
+    function vipUpdateVideoShelf(){const grid=document.getElementById('vipVideoGrid'),count=document.getElementById('vipVideoCount');if(grid)grid.innerHTML=vipVideoCards();if(count)count.textContent=vipMatchVideos().length+' videos';for(const btn of document.querySelectorAll('.vip-video-personal button'))btn.setAttribute('aria-pressed',String(btn.dataset.personal===vipVideoPersonal));for(const btn of document.querySelectorAll('#vipVideoFilters button')){const active=btn.dataset.category===vipVideoModule;btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('is-selected',active)}}
     function vipSelectVideoCategory(btn){vipVideoModule=btn.dataset.category;vipVisible=24;vipUpdateVideoShelf()}
-    renderVideosModule=function(){const modules=['All',...new Set(vipVideoItems.map(v=>v.module))];return `<section class="vip-video-room"><header class="vip-video-head"><div><h2>Videos & listening</h2><p>Genuine lessons from original publishers</p></div><span id="vipVideoCount">${vipMatchVideos().length} videos</span></header><label class="vip-video-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="vipVideoQuery" type="search" aria-label="Search videos" placeholder="Search topics, creators or levels" value="${esc(vipSearch)}" oninput="vipSearch=this.value;vipVisible=24;vipUpdateVideoShelf()"></label><div id="vipVideoFilters" class="vip-video-chips" role="group" aria-label="Video categories">${modules.map(m=>`<button type="button" data-category="${esc(m)}" aria-pressed="${m===vipVideoModule}" class="${m===vipVideoModule?'is-selected':''}" onclick="vipSelectVideoCategory(this)">${esc(m)}</button>`).join('')}</div><div id="vipVideoGrid" class="vip-video-grid">${vipVideoCards()}</div></section>`};
+    renderVideosModule=function(){const modules=['All',...new Set(vipVideoItems.map(v=>v.module))];return `<section class="vip-video-room"><header class="vip-video-head"><div><h2>Videos & listening</h2><p>Genuine lessons from original publishers</p></div><span id="vipVideoCount">${vipMatchVideos().length} videos</span></header><label class="vip-video-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="vipVideoQuery" type="search" aria-label="Search videos" placeholder="Search topics, creators or levels" value="${esc(vipSearch)}" oninput="vipSearch=this.value;vipVisible=24;vipUpdateVideoShelf()"></label><div class="vip-video-personal" aria-label="Your video collection">${[['all','All videos'],['saved','Saved'],['liked','Liked']].map(([id,label])=>`<button type="button" data-personal="${id}" aria-pressed="${vipVideoPersonal===id}" onclick="vipSelectVideoPersonal(this)">${label}</button>`).join('')}</div><div id="vipVideoFilters" class="vip-video-chips" role="group" aria-label="Video categories">${modules.map(m=>`<button type="button" data-category="${esc(m)}" aria-pressed="${m===vipVideoModule}" class="${m===vipVideoModule?'is-selected':''}" onclick="vipSelectVideoCategory(this)">${esc(m)}</button>`).join('')}</div><div id="vipVideoGrid" class="vip-video-grid">${vipVideoCards()}</div></section>`};
     checkVipBypassUrl();
     initFirebaseFromState(false);
     startCarouselAutoplay();
