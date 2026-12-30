@@ -2,8 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>VIP English Academy 2.0.1</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  
+<meta name="theme-color" content="#f9f9f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="vip-chrome-first-paint">
+@media(max-width:767px){
+ html[data-vip-chrome] {background-color:var(--vip-status-fill,#f9f9f8)!important}
+ html[data-vip-chrome="dark"] {color-scheme:dark}
+ html[data-vip-chrome="light"] {color-scheme:light}
+ /* Paint only the physical safe-area, never add a decorative or scrollable bar. */
+ html[data-vip-chrome]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--vip-status-fill,#f9f9f8);z-index:2147483000;pointer-events:none}
+ body.vip-mobile-shell:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#f9f9f8!important;transition:none!important}
+ body.vip-mobile-shell.dark-mode:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#151917!important;transition:none!important}
+}
+</style>
+<script id="vip-chrome-early">
+(function(){
+ const colors=new Set(['#f9f9f8','#151917','#111827','#f8faf8','#000000','#121a13','#f7f9f4']);
+ window.vipSetStatusChrome=function(color,dark){
+   if(!colors.has(color))return;
+   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+   root.dataset.vipChrome=dark?'dark':'light';root.style.setProperty('--vip-status-fill',color);
+   if(matchMedia('(max-width:767px)').matches)root.style.setProperty('background-color',color,'important');else root.style.removeProperty('background-color');
+   if(meta&&meta.content!==color)meta.content=color;
+   try{if(window.parent!==window&&typeof window.parent.vipSetOuterChrome==='function')window.parent.vipSetOuterChrome(color,Boolean(dark))}catch{}
+ };
+ let dark=false;
+ try{const saved=localStorage.getItem('vip_academy_dark_mode');if(saved!==null)dark=saved==='1';else{const state=JSON.parse(localStorage.getItem('vipEnglishAcademyState_v6')||'{}');dark=Boolean(state.darkMode)}}catch{}
+ window.vipSetStatusChrome(dark?'#151917':'#f9f9f8',dark);
+})();
+</script>
+<title>VIP English Academy 2.0.1</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Firebase Compat SDKs (App + Firestore + Auth + Analytics) for Permanent Cloud Sync -->
@@ -1445,7 +1476,7 @@
       50% { height: 20px; opacity: 1; }
     }
   </style>
-<meta name="theme-color" content="#f9f9f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>/* Candidate mobile refinements; legacy desktop rules remain unchanged. */
+<style>/* Candidate mobile refinements; legacy desktop rules remain unchanged. */
 @media (max-width:767px) {
   :root { color-scheme:light dark; }
   html { scrollbar-width:none; overscroll-behavior-y:none; }
@@ -1934,7 +1965,34 @@ body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
 @media(max-width:350px){#vipWatchPage .vw-action{font-size:11px;gap:3px;padding:7px 3px}#vipWatchPage .vw-action svg{width:16px;height:16px;flex-basis:16px}}
 @media(prefers-reduced-motion:reduce){#vipWatchPage .vw-action{transition:none!important}}
 </style>
-<style id="vip-video-catalog-1231-5">.vip-video-room .vip-video-duration{position:absolute;right:9px;bottom:9px;color:white;background:#111d;border-radius:5px;padding:3px 6px;font-size:11px;font-weight:750;line-height:1.25}.vip-video-room .vip-video-personal button{padding-inline:8px;min-width:0}</style></head>
+<style id="vip-video-catalog-1231-5">.vip-video-room .vip-video-duration{position:absolute;right:9px;bottom:9px;color:white;background:#111d;border-radius:5px;padding:3px 6px;font-size:11px;font-weight:750;line-height:1.25}.vip-video-room .vip-video-personal button{padding-inline:8px;min-width:0}</style>
+<style id="vip-native-quiet-1231-6">
+/* Routine app actions change their control state, not the viewport or an overlay. */
+#toastContainer{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.vip-inline-issue{position:static!important;display:block;font-size:13px;line-height:1.45;font-weight:600;color:#a82125;background:#fff5f4;border:0;border-radius:10px;padding:9px 12px;margin:8px 0;overflow-wrap:anywhere}
+body.dark-mode .vip-inline-issue{background:#321c26;color:#ffc2bd}
+.vip-inline-issue[data-kind="next"]{background:rgba(88,204,2,.10);color:inherit}
+#vipWatchPage .vw-share-sheet button.is-copied{outline:1px solid #58cc02;outline-offset:2px}
+#vipWatchPage .vw-share-sheet button.is-copied:after{content:"";display:inline-block;width:8px;height:4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:7px;vertical-align:3px}
+@media (max-width:767px),(pointer:coarse) {
+ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
+ button,a,[role="button"],[role="switch"],summary,label,input:not([type="range"]),select,textarea{touch-action:manipulation}
+ #vipWatchPage,.vw-scroll,.vw-player,.vw-player iframe{touch-action:pan-x pan-y}
+ #vipWatchPage .vw-grab,canvas,[data-vip-drag]{touch-action:none}
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),textarea,select{font-size:16px!important}
+}
+</style>
+<script id="vip-viewport-gesture-guard">
+(function(){
+ const touchDevice=()=>matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;
+ function guardPinch(e){if(touchDevice()&&e.cancelable&&(e.type.startsWith('gesture')||(e.touches&&e.touches.length>1)))e.preventDefault()}
+ // WebKit emits gesture events for page-level pinch even where viewport scale preferences are ignored.
+ for(const event of ['gesturestart','gesturechange','gestureend','touchstart','touchmove'])document.addEventListener(event,guardPinch,{capture:true,passive:false});
+ // Suppress browser double-tap zoom default without intercepting either click.
+ document.addEventListener('dblclick',e=>{if(touchDevice()&&e.cancelable&&e.target.closest?.('button,a,[role="button"],[role="switch"],summary'))e.preventDefault()},{capture:true,passive:false});
+})();
+</script>
+</head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
@@ -2143,7 +2201,6 @@ body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
   </div>
 
   <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
     /*************************************************************************
@@ -2778,7 +2835,8 @@ body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
     function vipApplyImmersiveChrome(kind,dark){
       const body=document.body,root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
       body.classList.toggle('vip-immersive-open',!!kind);body.classList.toggle('vip-immersive-dark',!!kind&&dark);
-      if(meta)meta.content=kind?(dark?'#111827':'#f8faf8'):(body.classList.contains('dark-mode')?'#151917':'#f9f9f8');
+      const activeDark=kind?Boolean(dark):body.classList.contains('dark-mode');
+      window.vipSetStatusChrome(kind?(activeDark?'#111827':'#f8faf8'):(activeDark?'#151917':'#f9f9f8'),activeDark);
     }
     function vipToggleReaderOptions(){const box=document.getElementById('vipReaderOptions');if(box){box.hidden=!box.hidden;const b=document.getElementById('vipReaderOptionsBtn');if(b)b.setAttribute('aria-expanded',String(!box.hidden));}}
 
@@ -3354,24 +3412,34 @@ body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
       return `${reg.symbol}${val.toLocaleString()}`;
     }
 
+
+    // No floating app-level confirmations. Unsuccessful actions can show a small
+    // inline explanation where the user can fix the problem; ordinary taps stay silent.
+    function vipClearInlineIssue(){
+      document.querySelectorAll('.vip-inline-issue').forEach(el=>el.remove());
+    }
+    document.addEventListener('click',e=>{if(e.target.closest?.('button,a,[role="button"],[role="switch"],summary'))vipClearInlineIssue()},{capture:true,passive:true});
+    document.addEventListener('input',vipClearInlineIssue,{capture:true,passive:true});
+    function vipInlineIssue(msg,kind='error'){
+      vipClearInlineIssue();
+      if(!msg)return;
+      const watch=document.getElementById('vipWatchPage');
+      const modal=document.getElementById('modalBackdrop');
+      const host=watch||((modal&&!modal.classList.contains('hidden')&&modal.getAttribute('aria-hidden')!=='true')?document.getElementById('modalContent'):null)||document.getElementById('appContainer');
+      if(!host)return;
+      const box=document.createElement('p');box.className='vip-inline-issue';box.dataset.kind=kind;box.textContent=String(msg);
+      const active=document.activeElement;
+      const form=(active&&host.contains(active)?active.closest?.('form'):null)||host.querySelector('form');
+      if(form)form.append(box);
+      else if(watch?.querySelector('.vw-actions'))watch.querySelector('.vw-actions').after(box);
+      else host.prepend(box);
+    }
     function showToast(msg, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const el = document.createElement('div');
-      const styles = {
-        success: 'bg-[#58CC02] border-[#46A302] text-white',
-        info: 'bg-[#1CB0F6] border-[#1899D6] text-white',
-        warning: 'bg-[#FFC800] border-[#E5B400] text-gray-900',
-        error: 'bg-[#FF4B4B] border-[#D33131] text-white'
-      };
-      el.className = `animate-pop pointer-events-auto px-4 py-3 rounded-2xl border-b-4 shadow-xl text-xs sm:text-sm font-extrabold ${styles[type] || styles.info}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 3200);
+      // Backwards-compatible calls across old lessons and settings intentionally
+      // no longer create a toast, speak a confirmation, or queue overlays.
+      const m=String(msg||'');
+      if(type==='error'||(type==='warning'&&/requires|sign in|not verified|please verify|allow microphone|unavailable|could not|failed|please type|different student|different account|cancelled|must configure|must add|not enabled|not enough|need 50|complete step/i.test(m)))vipInlineIssue(m);
+      else if(/verification link re-sent|password reset link sent|verification link sent to|receipt submitted/i.test(m))vipInlineIssue(/receipt submitted/i.test(m)?'Receipt submitted for owner review.':'Check your inbox for the email link.','next');
     }
 
     const modalBackdropEl = document.getElementById('modalBackdrop');
@@ -4007,8 +4075,8 @@ body.dark-mode #vipWatchPage .vw-action[aria-pressed="true"]{color:#b8ed83}
           await fbAuth.sendPasswordResetEmail(email);
           logSecurityEvent('Password Reset Email Sent', email);
           saveState();
-          showToast(`📩 Password reset link sent to ${email}! Check your inbox & Spam folder.`, 'success');
           openAuthModal('student');
+          vipInlineIssue('Check your inbox for the password reset link.','next');
         } catch (err) {
           showToast(formatFirebaseAuthError(err), 'error');
         }
@@ -7295,7 +7363,7 @@ service cloud.firestore {
             ${vipInnerBack(t==='root'?'closeModal()':"window._setSettingsTab('root')",t==='root'?'Back to app':'Back to Settings')}
             <div class="vip-inner-heading"><strong>${esc(t==='root'?'Settings':names[t]||'Settings')}</strong><small>${t==='root'?'VIP Academy':'Settings'}</small></div>
             <button type="button" aria-label="Close settings" class="vip-inner-icon" onclick="closeModal()">${vipIOSIcon('close')}</button>
-          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.5</p></div>`:panel}</div></div>`,true);
+          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.6</p></div>`:panel}</div></div>`,true);
         }else 
         openModal(`
           <div class="vip-settings-header flex items-center justify-between mb-4">
@@ -13740,7 +13808,7 @@ service cloud.firestore {
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
         if (sw) { sw.classList.toggle('is-dark', isDark);sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(isDark)); }
-        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta&&!document.body.classList.contains('vip-immersive-open'))themeMeta.content=isDark?'#151917':'#f9f9f8';
+        if(!document.body.classList.contains('vip-immersive-open'))window.vipSetStatusChrome(isDark?'#151917':'#f9f9f8',isDark);
         if (knob) knob.textContent = isDark ? '🌙' : '☀️';
 
         ['classic', 'frosted', 'liquid'].forEach(mode => {
@@ -13981,7 +14049,7 @@ service cloud.firestore {
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
         if (sw) { sw.classList.toggle('is-dark', isDark);sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(isDark)); }
-        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta&&!document.body.classList.contains('vip-immersive-open'))themeMeta.content=isDark?'#151917':'#f9f9f8';
+        if(!document.body.classList.contains('vip-immersive-open'))window.vipSetStatusChrome(isDark?'#151917':'#f9f9f8',isDark);
         if (knob) knob.innerHTML = isDark ? _v25MoonSvg : _v25SunSvg;
 
         ['classic', 'frosted', 'liquid'].forEach(mode => {
@@ -16958,7 +17026,7 @@ service cloud.firestore {
       p[kind]=active?[id,...before].slice(0,500):before.filter(x=>x!==id);
       try{localStorage.setItem(vipVideoKey(),JSON.stringify(p))}catch{p[kind]=before;showToast('Could not save on this device. Try again.','warning');return}
       const btn=document.querySelector('#vipWatchPage [data-vw-action="'+kind+'"]');if(btn){btn.setAttribute('aria-pressed',String(active));btn.querySelector('span').textContent=kind==='liked'?(active?'Liked':'Like'):(active?'Saved':'Save')}
-      if(vipKidsVideoItems.some(x=>x.ytId===id))vipWatchState.kidsChanged=true;vipUpdateVideoShelf();showToast(kind==='saved'?(active?'Saved to your video library':'Removed from saved videos'):(active?'Added to liked videos':'Like removed'),'success');
+      if(vipKidsVideoItems.some(x=>x.ytId===id))vipWatchState.kidsChanged=true;vipUpdateVideoShelf();
     }
     function vipVideoShareUrl(v){return 'https://www.youtube.com/watch?v='+encodeURIComponent(v.ytId)}
     async function vipVideoShare(){
@@ -16969,13 +17037,14 @@ service cloud.firestore {
     async function vipVideoCopy(){
       const sheet=document.querySelector('#vipWatchPage .vw-share-sheet');if(!sheet)return;const input=sheet.querySelector('input'),status=sheet.querySelector('.vw-share-status');let ok=false;
       try{await navigator.clipboard.writeText(input.value);ok=true}catch{input.focus();input.select();try{ok=document.execCommand('copy')}catch{}}
-      status.textContent=ok?'Link copied.':'Select and copy the link above.';
+      const copy=sheet.querySelector('[data-vw-action="copy"]');copy.classList.toggle('is-copied',ok);status.textContent=ok?'':'Select and copy the link above.';
     }
     function vipSetWatchFullscreen(value){
       const page=document.getElementById('vipWatchPage');if(!page||!vipWatchState)return;const scroll=page.querySelector('.vw-scroll'),full=Boolean(value);
       if(full===page.classList.contains('vw-fullscreen'))return;
       if(full)vipWatchState.scrollBefore=scroll.scrollTop;
       page.classList.toggle('vw-fullscreen',full);
+      if(typeof window.vipSetStatusChrome==='function'&&vipIsPhone()){const dark=document.body.classList.contains('dark-mode');window.vipSetStatusChrome(full?'#000000':(dark?'#111827':'#f8faf8'),full||dark);}
       const expand=page.querySelector('.vw-expand'),back=page.querySelector('.vw-back');
       expand.innerHTML=vipWatchIcon(full?'shrink':'expand');expand.setAttribute('aria-label',full?'Exit full screen':'Expand video');back.setAttribute('aria-label',full?'Exit full screen':'Back to videos');
       if(!full)scroll.scrollTop=vipWatchState.scrollBefore||0;

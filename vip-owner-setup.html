@@ -1,4 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#58cc02"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./vip-icon.png"><title>VIP English Academy 2.0.1</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./vip-icon.png">
+<meta name="theme-color" content="#f9f9f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="vip-chrome-first-paint">
+@media(max-width:767px){
+ html[data-vip-chrome] {background-color:var(--vip-status-fill,#f9f9f8)!important}
+ html[data-vip-chrome="dark"] {color-scheme:dark}
+ html[data-vip-chrome="light"] {color-scheme:light}
+ /* Paint only the physical safe-area, never add a decorative or scrollable bar. */
+ html[data-vip-chrome]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--vip-status-fill,#f9f9f8);z-index:2147483000;pointer-events:none}
+ body.vip-mobile-shell:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#f9f9f8!important;transition:none!important}
+ body.vip-mobile-shell.dark-mode:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#151917!important;transition:none!important}
+}
+</style>
+<script id="vip-chrome-early">
+(function(){
+ const colors=new Set(['#f9f9f8','#151917','#111827','#f8faf8','#000000','#121a13','#f7f9f4']);
+ window.vipSetStatusChrome=function(color,dark){
+   if(!colors.has(color))return;
+   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+   root.dataset.vipChrome=dark?'dark':'light';root.style.setProperty('--vip-status-fill',color);
+   if(matchMedia('(max-width:767px)').matches)root.style.setProperty('background-color',color,'important');else root.style.removeProperty('background-color');
+   if(meta&&meta.content!==color)meta.content=color;
+   try{if(window.parent!==window&&typeof window.parent.vipSetOuterChrome==='function')window.parent.vipSetOuterChrome(color,Boolean(dark))}catch{}
+ };
+ const mq=matchMedia('(prefers-color-scheme:dark)');const shellTheme=()=>window.vipSetStatusChrome(mq.matches?'#121a13':'#f7f9f4',mq.matches);
+ shellTheme();
+ window.vipSetOuterChrome=(color,dark)=>{const frame=document.getElementById('lessonFrame');if(frame&&!frame.hidden)window.vipSetStatusChrome(color,dark)};
+ const restoreShell=()=>{const frame=document.getElementById('lessonFrame');if(!frame||frame.hidden)shellTheme()};
+ mq.addEventListener?.('change',restoreShell);document.addEventListener('DOMContentLoaded',()=>{const frame=document.getElementById('lessonFrame');if(frame)new MutationObserver(restoreShell).observe(frame,{attributes:true,attributeFilter:['hidden']})});
+})();
+</script>
+<title>VIP English Academy 2.0.1</title>
 <style>:root{color-scheme:light dark;--bg:#f7f9f4;--card:#fff;--ink:#19321c;--muted:#536858;--brand:#347a12;--green:#58cc02;--line:#dce6d7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));min-height:100dvh}main{max-width:820px;margin:auto}header{display:flex;align-items:center;gap:12px;margin:0 0 24px}.brand{height:48px;width:48px;display:grid;place-items:center;background:var(--green);color:#173c08;border-radius:14px;font-weight:900;letter-spacing:-1px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}h1{font-size:36px;line-height:1.09;letter-spacing:-.045em;margin:.35em 0}h2{font-size:20px;letter-spacing:-.02em;margin:0 0 .6em}p{color:var(--muted);margin:.5em 0 1em}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 4px 20px #19321c08}label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select,textarea,button{font:inherit;min-width:0;max-width:100%;width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--card);color:var(--ink)}button{min-height:48px;font-weight:700;cursor:pointer;background:var(--brand);color:white;border:0;margin:7px 0;transition:opacity .15s,transform .15s}button:active{transform:scale(.985)}button:disabled{opacity:.55;cursor:wait}button.secondary{background:var(--bg);color:var(--ink);border:1px solid var(--line)}button.danger{background:#a72727}button.link{background:transparent;color:var(--brand);padding:5px;margin:0;font-size:14px}form{margin:0}.row{display:flex;gap:8px}.row>*{flex:1}details summary{cursor:pointer;font-weight:750;padding:6px 0}details{border-top:1px solid var(--line);padding:10px 0}#notice{padding:10px 13px;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:42px;font-size:14px;word-break:break-word}#lessonFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg);z-index:10}#lessonFrame[hidden], [hidden]{display:none!important}.tag{color:var(--brand);font-size:13px;font-weight:800}.switch{display:flex;align-items:center;gap:8px}.switch input{width:20px;min-width:20px;height:20px}output{display:block;white-space:pre-wrap;word-break:break-word;font:14px system-ui}footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 0}@media(prefers-color-scheme:dark){:root{--bg:#121a13;--card:#202b21;--ink:#e7f2e3;--muted:#b4c7b6;--brand:#397e20;--line:#354738}}@media(min-width:680px){#auth{max-width:480px;margin:auto}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
 <style id="vip-studio-design">
 :root{--studio-ink:#18241e;--studio-card:rgba(255,255,255,.96);--studio-muted:#66746a;--studio-line:#e0e7e0;--studio-accent:#54c91b;--studio-tint:#e9f5e5;--studio-control:#f0f3f0}
@@ -60,6 +93,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,
 @media(prefers-color-scheme:dark){:root{--studio-ink:#eef4ee;--studio-card:rgba(31,39,34,.97);--studio-muted:#a4b4a9;--studio-line:#354239;--studio-tint:#24402a;--studio-control:#2c3630}.studio-avatar{color:#a9e795}}
 @media(max-width:767px){body{padding:calc(9px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-left,0px)) calc(17px + env(safe-area-inset-bottom,0px))}.studio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-layout{grid-template-columns:1fr}.studio-hero{padding:19px;border-radius:21px}.studio-panel{padding:14px}.studio-people{max-height:440px}.studio-person{min-height:57px}.studio-stat-number{font-size:25px}.studio-panel-head h3{font-size:16px}.studio-file{align-items:flex-start}}
 </style>
+
+<style id="vip-native-quiet-1231-6">
+/* Routine app actions change their control state, not the viewport or an overlay. */
+#toastContainer{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.vip-inline-issue{position:static!important;display:block;font-size:13px;line-height:1.45;font-weight:600;color:#a82125;background:#fff5f4;border:0;border-radius:10px;padding:9px 12px;margin:8px 0;overflow-wrap:anywhere}
+body.dark-mode .vip-inline-issue{background:#321c26;color:#ffc2bd}
+.vip-inline-issue[data-kind="next"]{background:rgba(88,204,2,.10);color:inherit}
+#vipWatchPage .vw-share-sheet button.is-copied{outline:1px solid #58cc02;outline-offset:2px}
+#vipWatchPage .vw-share-sheet button.is-copied:after{content:"";display:inline-block;width:8px;height:4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:7px;vertical-align:3px}
+@media (max-width:767px),(pointer:coarse) {
+ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
+ button,a,[role="button"],[role="switch"],summary,label,input:not([type="range"]),select,textarea{touch-action:manipulation}
+ #vipWatchPage,.vw-scroll,.vw-player,.vw-player iframe{touch-action:pan-x pan-y}
+ #vipWatchPage .vw-grab,canvas,[data-vip-drag]{touch-action:none}
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),textarea,select{font-size:16px!important}
+}
+</style>
+<script id="vip-viewport-gesture-guard">
+(function(){
+ const touchDevice=()=>matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;
+ function guardPinch(e){if(touchDevice()&&e.cancelable&&(e.type.startsWith('gesture')||(e.touches&&e.touches.length>1)))e.preventDefault()}
+ // WebKit emits gesture events for page-level pinch even where viewport scale preferences are ignored.
+ for(const event of ['gesturestart','gesturechange','gestureend','touchstart','touchmove'])document.addEventListener(event,guardPinch,{capture:true,passive:false});
+ // Suppress browser double-tap zoom default without intercepting either click.
+ document.addEventListener('dblclick',e=>{if(touchDevice()&&e.cancelable&&e.target.closest?.('button,a,[role="button"],[role="switch"],summary'))e.preventDefault()},{capture:true,passive:false});
+})();
+</script>
 </head><body><main id="shell"><header><span class="brand">VIP</span><div><div class="eyebrow">English Academy</div><strong>Student &amp; teacher portal</strong></div></header><section id="intro"><h1>Keep learning,<br>wherever you are.</h1><p>Your lessons, videos, pronunciation and progress, together in one account.</p></section><p id="notice" role="status" aria-live="polite">Connecting securely…</p>
 <section class="card" id="auth" hidden><h2>Sign in to your academy</h2><form id="login"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="6"><button type="submit">Sign in</button><button class="secondary" type="button" id="create">Create account</button><button class="link" type="button" id="reset">Forgot password?</button></form><div class="row"><button class="secondary" id="google">Google</button><button class="secondary" id="apple">Apple</button></div><p>Accounts are free to create. Paid lesson access needs an active subscription or an invitation.</p></section>
 <section class="card" id="account" hidden><h2 id="accountTitle">Your account</h2><p id="accountEmail"></p><div id="verify" hidden><p>Verify your email before continuing.</p><button id="sendVerify">Send verification email</button><button class="secondary" id="recheck">I've verified it</button></div><div id="membership" hidden><p id="membershipStatus"></p><button id="enter" hidden>Open your learning app</button><button id="redeem" class="secondary" hidden>Redeem invitation</button><button id="refresh" class="secondary">Check access again</button><p id="paymentInstructions"></p></div><button class="secondary" id="signout">Sign out</button></section>
@@ -91,5 +151,5 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,
 <details><summary>Initialize protected learning content</summary><p>The release file is verified before upload. Existing data is not overwritten.</p><input id="seed" type="file" accept=".html,text/html"><button id="seedUpload">Upload verified course release</button></details>
 </div></section><footer>VIP Academy 2.0.1 · Private study vault · Owner Studio</footer></main><iframe id="lessonFrame" title="VIP learning workspace" allow="microphone; camera; fullscreen" hidden></iframe>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
-const CONFIG={"apiKey": "AIzaSyCwaCViqjRSq_e4p78vVk1kGHwY3QjE57Q", "authDomain": "vipenglishacademy.firebaseapp.com", "projectId": "vipenglishacademy", "storageBucket": "vipenglishacademy.firebasestorage.app", "messagingSenderId": "133501240023", "appId": "1:133501240023:web:6b9be857c72a3cf571a692", "measurementId": "G-RTJ07SS221"};const EXPECTED_SHA="f8be4c1a577630777c4bc51ce1df37a51ab1c51c5b5493a8904a389a0feb6c43";
+const CONFIG={"apiKey": "AIzaSyCwaCViqjRSq_e4p78vVk1kGHwY3QjE57Q", "authDomain": "vipenglishacademy.firebaseapp.com", "projectId": "vipenglishacademy", "storageBucket": "vipenglishacademy.firebasestorage.app", "messagingSenderId": "133501240023", "appId": "1:133501240023:web:6b9be857c72a3cf571a692", "measurementId": "G-RTJ07SS221"};const EXPECTED_SHA="e75b671c7fae3de48d4effad7cdb99b135b3bbad4166a3767c4205ddb9639071";
 </script><script src="./vip-secure.js"></script></body></html>
