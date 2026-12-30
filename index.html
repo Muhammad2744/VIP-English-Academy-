@@ -1510,6 +1510,17 @@
 #vipWatchPage .vw-extra p{margin:8px 0;line-height:1.5}
 #vipWatchPage .vw-extra a{display:inline-block;color:inherit;font-size:13px;text-decoration:none;font-weight:650;padding:8px 0}
 #vipWatchPage .vw-next{min-width:0}
+#vipWatchPage .vw-filter{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(120,120,128,.13);margin-bottom:12px}
+#vipWatchPage .vw-filter button{flex:1;min-width:0;white-space:nowrap;padding:8px 6px;border-radius:9px;border:0;background:transparent;color:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background .15s,box-shadow .15s}
+#vipWatchPage .vw-filter button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 5px #0002;font-weight:750}
+#vipWatchPage .vw-filter button:active{opacity:.75}
+#vipWatchPage .vw-filter-wrap{background:#fff}
+body.dark-mode #vipWatchPage .vw-filter-wrap{background:#111}
+body.dark-mode #vipWatchPage .vw-filter button[aria-pressed="true"]{background:#424247;color:#fff}
+#vipWatchPage .vw-empty{font-size:14px;color:inherit;opacity:.7;padding:12px}
+.vip-video-room .vip-video-search{border-radius:12px;background:rgba(120,120,128,.13)}
+.vip-video-room .vip-video-chips button{border-radius:10px}
+@media(prefers-reduced-motion:reduce){#vipWatchPage button{transition:none!important}}
 #vipWatchPage .vw-next h3{font-size:17px;font-weight:800;margin:0 0 12px}
 #vipWatchPage .vw-cards{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px}
 #vipWatchPage .vw-card{width:100%;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(100px,42%) minmax(0,1fr);gap:12px;align-items:start;text-align:left;border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
@@ -1525,9 +1536,14 @@ body.dark-mode #vipWatchPage .vw-byline,body.dark-mode #vipWatchPage .vw-card-by
 body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
 @media(max-width:767px){
  #vipWatchPage .vw-layout{display:block;padding:0;max-width:none}
- #vipWatchPage .vw-player{border-radius:0;margin:0}
+ #vipWatchPage .vw-main{display:contents}
+ #vipWatchPage .vw-scroll{scroll-padding-top:calc(56.25vw + 48px)}
+ #vipWatchPage .vw-player{position:sticky;top:0;z-index:5;border-radius:0;margin:0}
  #vipWatchPage .vw-meta{padding:12px 13px 10px}
- #vipWatchPage .vw-next h3{padding:0 13px;margin:8px 0 12px}
+ #vipWatchPage .vw-next h3{padding:0 13px;margin:8px 0 8px}
+ #vipWatchPage .vw-filter-wrap{position:sticky;top:56.25vw;z-index:4;padding:5px 13px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ body.dark-mode #vipWatchPage .vw-filter-wrap{background:rgba(17,17,17,.92)}
+ #vipWatchPage .vw-filter{margin:0}
  #vipWatchPage .vw-cards{gap:17px}
  #vipWatchPage .vw-card{display:block}
  #vipWatchPage .vw-thumb{border-radius:0}
@@ -16363,14 +16379,18 @@ service cloud.firestore {
     function vipWatchRelated(v){
       const pool=vipKidsVideoItems.some(x=>x.ytId===v.ytId)?vipKidsVideoItems:vipVideoItems;
       const key=x=>x.module||x.cat||'';
-      const available=pool.filter(x=>x.ytId!==v.ytId);
+      let available=pool.filter(x=>x.ytId!==v.ytId);
+      const mode=vipWatchState?.filter||'all';
+      if(mode==='topic')available=available.filter(x=>key(x)===key(v));
+      if(mode==='publisher')available=available.filter(x=>(x.author||x.channel)===(v.author||v.channel));
       // Preserve audience; prefer the current topic, then other valid lessons.
       return [...available.filter(x=>key(x)===key(v)),...available.filter(x=>key(x)!==key(v))];
     }
     function vipWatchCards(){
       const pane=document.getElementById('vipWatchRecommendations');if(!pane||!vipWatchState)return;
       const items=vipWatchRelated(vipWatchState.video),visible=items.slice(0,vipWatchState.limit);
-      pane.innerHTML=visible.map(v=>`<button type="button" class="vw-card" data-video-id="${esc(v.ytId)}"><span class="vw-thumb"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg" alt="" onerror="this.hidden=true"></span><span class="vw-card-text"><span class="vw-card-title">${esc(v.title)}</span><span class="vw-card-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||v.cat||'')}</span></span></button>`).join('')+(items.length>visible.length?'<button type="button" class="vw-more">More videos</button>':'');
+      for(const button of document.querySelectorAll('#vipWatchPage [data-watch-filter]'))button.setAttribute('aria-pressed',String(button.dataset.watchFilter===vipWatchState.filter));
+      pane.innerHTML=(!visible.length?'<p class="vw-empty">No more videos matching this filter.</p>':'')+visible.map(v=>`<button type="button" class="vw-card" data-video-id="${esc(v.ytId)}"><span class="vw-thumb"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg" alt="" onerror="this.hidden=true"></span><span class="vw-card-text"><span class="vw-card-title">${esc(v.title)}</span><span class="vw-card-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||v.cat||'')}</span></span></button>`).join('')+(items.length>visible.length?'<button type="button" class="vw-more">More videos</button>':'');
     }
     function vipCloseWatch(){
       const page=document.getElementById('vipWatchPage');if(!page||!vipWatchState)return;
@@ -16386,12 +16406,12 @@ service cloud.firestore {
       stopNativeVideo();stopShadowTimer();
       let page=document.getElementById('vipWatchPage');
       if(!page){
-        vipWatchState={overflow:document.body.style.overflow,focus:document.activeElement,video:v,limit:12};
+        vipWatchState={overflow:document.body.style.overflow,focus:document.activeElement,video:v,limit:12,filter:'all'};
         page=document.createElement('section');page.id='vipWatchPage';page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');page.setAttribute('aria-label','Video lesson');
         document.body.append(page);document.body.style.overflow='hidden';document.addEventListener('keydown',vipWatchKeyDown);
-        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back'))vipCloseWatch();else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
-      }else{vipWatchState.video=v;vipWatchState.limit=12}
-      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="vw-meta"><h2>${esc(v.title)}</h2><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p><details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
+        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back'))vipCloseWatch();else if(btn.dataset.watchFilter){vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
+      }else{vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
+      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="vw-meta"><h2>${esc(v.title)}</h2><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p><details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
       vipWatchCards();page.querySelector('.vw-scroll').scrollTop=0;
       page.querySelector('.vw-back').focus({preventScroll:true});
     }
