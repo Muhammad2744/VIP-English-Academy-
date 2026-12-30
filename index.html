@@ -1783,6 +1783,108 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
  .vip-compact-legacy button{min-height:42px}
 }
 </style>
+
+<style id="vip-immersive-mobile">
+.vip-lesson-body{display:contents}
+.vip-phone-only{display:none!important}
+@media(max-width:767px){
+ html:has(body.vip-mobile-shell){background:#f8faf8!important}
+ html:has(body.vip-mobile-shell.dark-mode){background:#151917!important;color-scheme:dark}
+ html:has(body.vip-immersive-open){background:#f8faf8!important}
+ html:has(body.vip-immersive-dark){background:#111827!important;color-scheme:dark}
+ body.vip-immersive-open>#vipTopBar,body.vip-immersive-open>nav.vip-root-dock,body.vip-immersive-open>#appContainer{visibility:hidden!important;pointer-events:none!important}
+ #modalBackdrop.vip-phone-modal:not(.hidden){
+   position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
+   display:flex!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;
+   width:100%!important;height:100dvh!important;max-height:none!important;max-width:none!important;padding:0!important;margin:0!important;
+   border:0!important;border-radius:0!important;box-shadow:none!important;background:#f8faf8!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:99000!important
+ }
+ body.vip-immersive-dark #modalBackdrop.vip-phone-modal:not(.hidden){background:#111827!important}
+ #modalBackdrop.vip-phone-modal>#modalContent{
+   position:relative!important;display:block!important;flex:1 1 0!important;width:100%!important;max-width:none!important;min-width:0!important;
+   height:100%!important;max-height:100%!important;min-height:0!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px)!important;
+   border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;transform:none!important;
+   background:#f8faf8!important;color:#172020!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch
+ }
+ body.vip-immersive-dark #modalBackdrop.vip-phone-modal>#modalContent{background:#111827!important;color:#f2f5f8!important}
+ #modalBackdrop.vip-phone-modal>#modalContent[data-vip-kind="reader"],
+ #modalBackdrop.vip-phone-modal>#modalContent[data-vip-kind="lesson"],
+ #modalBackdrop.vip-phone-modal>#modalContent[data-vip-kind="settings"]{
+   padding:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important
+ }
+ body.vip-immersive-open #toastContainer{z-index:100001!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+ #modalBackdrop.vip-phone-modal #btnModalFullscreen{display:none!important}
+ .vip-phone-only{display:flex!important}
+ .vip-desktop-modal{display:none!important}
+ .vip-inner-screen{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important;overflow:hidden}
+ .vip-inner-screen>*{margin-top:0!important;margin-bottom:0!important}
+ .vip-inner-nav{
+   flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+   padding:calc(env(safe-area-inset-top,0px) + 8px) 13px 8px;min-height:49px;background:inherit!important;color:inherit;
+   border:0!important;box-shadow:none!important
+ }
+ .vip-inner-back,.vip-inner-icon{
+   width:40px!important;height:40px!important;min-height:40px!important;min-width:40px!important;padding:0!important;flex:none;
+   display:grid!important;place-items:center;border:0!important;border-radius:50%!important;background:rgba(122,132,129,.13)!important;color:inherit!important;box-shadow:none!important;
+   font-weight:650;font-size:13px
+ }
+ .vip-inner-icon svg,.vip-inner-back svg{width:20px;height:20px}
+ .vip-inner-back:active,.vip-inner-icon:active{opacity:.7}
+ .vip-inner-heading{flex:1;min-width:0;text-align:left;line-height:1.15}
+ .vip-inner-heading strong{font-size:17px;display:block;font-weight:740;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .vip-inner-heading small{font-size:11px;display:block;opacity:.65;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .vip-inner-done{background:#58cc02!important;color:#173200!important;border:0!important;min-height:38px;padding:8px 13px;border-radius:18px!important;font-size:13px;font-weight:700}
+ .vip-inner-toolbar{flex:none;display:flex;align-items:center;gap:7px;padding:4px 13px 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .vip-inner-toolbar .vip-inner-icon{border-radius:12px!important}
+ .vip-inner-toolbar .vip-inner-icon.is-active{background:#58cc0230!important;color:#58cc02!important}
+ .vip-inner-toolbar .vip-inner-seg{flex:1;min-width:0;display:flex;gap:3px;background:rgba(122,132,129,.13);padding:3px;border-radius:13px}
+ .vip-inner-seg button{flex:1;min-width:0;min-height:35px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:12px;font-weight:650;white-space:nowrap;padding:5px 8px}
+ .vip-inner-seg button[aria-pressed=true]{background:#fff;color:#172020;box-shadow:0 1px 5px #0002}
+ body.vip-immersive-dark .vip-inner-seg button[aria-pressed=true]{background:#374151;color:#fff}
+ .vip-lesson-body{display:block;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 13px calc(env(safe-area-inset-bottom,0px) + 15px);scroll-padding-bottom:18px}
+ .vip-lesson-body .rounded-3xl{border-radius:19px!important;box-shadow:none!important}
+ .vip-lesson-body h3{font-size:23px!important;font-weight:750!important;line-height:1.22!important;letter-spacing:-.025em}
+ .vip-lesson-body .font-black{font-weight:680!important}
+ .vip-lesson-body .min-h-\[400px\],.vip-lesson-body .min-h-\[420px\],.vip-lesson-body .min-h-\[460px\]{min-height:0!important}
+ .vip-lesson-body button{max-width:100%}
+ .vip-reader-screen .vip-reader-cover{width:30px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+ .vip-reader-options{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 13px 9px;flex:none;min-height:38px}
+ .vip-reader-options[hidden]{display:none!important}
+ .vip-reader-options button{border-radius:12px!important;min-height:35px;color:inherit;font-size:13px;font-weight:650}
+ .vip-reader-options button.vip-swatch{border-radius:50%!important;min-height:28px;width:28px;height:28px;min-width:28px}
+ .vip-reader-aux{flex:none;max-height:30dvh;overflow:auto;padding:0 13px 6px}
+ .vip-reader-tip{font-size:11px;font-weight:500;line-height:1.25;opacity:.55;padding:0 13px 6px}
+ .vip-reader-screen .v18-page-flip{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;
+   margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 17px calc(env(safe-area-inset-bottom,0px) + 20px)!important;display:block!important;overscroll-behavior:contain}
+ .vip-reader-screen .v18-page-flip .font-serif{line-height:1.65!important;font-weight:400!important;overflow-wrap:anywhere}
+ .vip-reader-screen .book-word-span{font-weight:inherit;line-height:inherit}
+ .vip-reader-screen .vip-reader-page-footer{padding-top:14px!important;margin-top:18px!important}
+ .vip-reader-screen .vip-reader-page-footer button{min-height:42px!important;max-width:37%;padding:8px 10px!important;font-size:12px!important}
+ .vip-reader-screen .vip-reader-page-footer,.vip-lesson-body .vip-deck-pager-desktop{display:none!important}
+ .vip-inner-footer{display:flex!important;flex:none;align-items:center;gap:9px;justify-content:space-between;padding:8px 13px calc(env(safe-area-inset-bottom,0px) + 8px);min-height:54px;background:inherit}
+ .vip-inner-footer button{border:0;border-radius:13px;min-height:40px;padding:8px 14px;background:rgba(122,132,129,.15);color:inherit;font-size:13px;font-weight:650;white-space:nowrap}
+ .vip-inner-footer button.vip-forward{background:#58cc02;color:#142700;font-weight:730}
+ .vip-inner-footer button:disabled{opacity:.35;cursor:default}
+ .vip-inner-footer span{font-size:11px;opacity:.65;line-height:1.2;text-align:center}
+ .vip-reader-finish{padding-bottom:env(safe-area-inset-bottom,0px)}
+ #vipWatchPage.vip-reconciled{background:#f8faf8!important}
+ body.dark-mode #vipWatchPage.vip-reconciled{background:#111827!important}
+ .vip-build-caption{font-size:11px;opacity:.55;text-align:center;padding:16px 0 6px}
+ .vip-settings-screen{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden}
+ .vip-settings-screen .vip-inner-nav{background:inherit!important}
+ .vip-settings-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+ .vip-settings-body .vip-screen{padding:0;gap:15px}
+ .vip-settings-body .vip-row{font-weight:600}
+ .vip-settings-body .vip-row-icon{height:34px;width:34px}
+ .vip-settings-body .vip-row-title{font-size:15px}
+ .vip-settings-body .vip-row-detail{font-size:12px}
+ .vip-settings-body input:not([type=checkbox]):not([type=radio]),.vip-settings-body textarea,.vip-settings-body select{font-size:16px!important}
+ .vip-settings-body button{border-radius:12px}
+ .vip-generic-back{position:sticky;top:0;z-index:5;margin-bottom:10px}
+ .vip-phone-modal #modalContent pre{max-width:100%;overflow:auto}
+ .vip-phone-modal #modalContent img{max-width:100%}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -2611,12 +2713,48 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
       return lessonNum <= maxFree;
     }
 
+
+    function vipImmersiveIcon(name){
+      const p={
+        back:'<path d="m15 6-6 6 6 6"/>',chapters:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1"/>',
+        play:'<path d="m9 5 12 7-12 7z"/>',read:'<path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+        slow:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>',
+        font:'<path d="M3 19 9 5l6 14M5 14h8m5 5v-7m-3 3h6"/>',chevron:'<path d="m9 18 6-6-6-6"/>',
+        lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+      };
+      return `<svg class="vip-ios-icon" viewBox="0 0 24 24" aria-hidden="true">${p[name]||p.chevron}</svg>`;
+    }
+    function vipInnerButton(icon,label,action,active=false){return `<button type="button" class="vip-inner-icon${active?' is-active':''}" aria-label="${esc(label)}" title="${esc(label)}" onclick="${action}">${vipImmersiveIcon(icon)}</button>`}
+    function vipInnerBack(action,label='Back'){return `<button type="button" class="vip-inner-back" aria-label="${esc(label)}" onclick="${action}">${vipImmersiveIcon('back')}</button>`}
+    function vipApplyImmersiveChrome(kind,dark){
+      const body=document.body,root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+      body.classList.toggle('vip-immersive-open',!!kind);body.classList.toggle('vip-immersive-dark',!!kind&&dark);
+      if(meta)meta.content=kind?(dark?'#111827':'#f8faf8'):(body.classList.contains('dark-mode')?'#151917':'#f9f9f8');
+    }
+    function vipToggleReaderOptions(){const box=document.getElementById('vipReaderOptions');if(box){box.hidden=!box.hidden;const b=document.getElementById('vipReaderOptionsBtn');if(b)b.setAttribute('aria-expanded',String(!box.hidden));}}
+
     function openModal(html, startFullScreen = false) {
       const backdrop = document.getElementById('modalBackdrop');
       const content = document.getElementById('modalContent');
       if (!backdrop || !content) return;
+      const mobile=vipIsPhone();
+      const oldReader=content.querySelector('.vip-reader-screen'),oldPage=oldReader?.querySelector('.v18-page-flip');
+      const prevKey=oldReader?.dataset.readerPage,prevScroll=oldPage?.scrollTop||0;
+      const prevReaderOptions=oldReader?.querySelector('#vipReaderOptions'),optionsWereOpen=prevReaderOptions&&!prevReaderOptions.hidden;
       content.innerHTML = html;
-      setModalFullscreenState(startFullScreen);
+      const reader=content.querySelector('.vip-reader-screen'),lesson=content.querySelector('.vip-lesson-screen'),settings=content.querySelector('.vip-settings-screen');
+      const kind=reader?'reader':lesson?'lesson':settings?'settings':'generic';
+      backdrop.classList.toggle('vip-phone-modal',mobile);
+      content.dataset.vipKind=kind;
+      setModalFullscreenState(mobile?true:startFullScreen);
+      if(mobile){
+        const dark=lesson?lesson.dataset.lessonTheme==='dark':document.body.classList.contains('dark-mode');
+        vipApplyImmersiveChrome(kind,dark);
+        if(reader&&prevKey===reader.dataset.readerPage){const page=reader.querySelector('.v18-page-flip');if(page)requestAnimationFrame(()=>page.scrollTop=prevScroll);if(optionsWereOpen){const opts=reader.querySelector('#vipReaderOptions');if(opts)opts.hidden=false;reader.querySelector('#vipReaderOptionsBtn')?.setAttribute('aria-expanded','true');}}
+        if(kind==='generic'&&!content.querySelector('button[onclick*="closeModal"]')){
+          const back=document.createElement('div');back.className='vip-generic-back';back.innerHTML=vipInnerBack('closeModal()');content.prepend(back);
+        }
+      }
       backdrop.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       if (window.lucide) lucide.createIcons();
@@ -2650,7 +2788,8 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
     function closeModal() {
       try { stopAllSpeech(); stopNativeVideo(); } catch (e) {}
       const backdrop = document.getElementById('modalBackdrop');
-      if (backdrop) backdrop.classList.add('hidden');
+      if (backdrop) {backdrop.classList.add('hidden');backdrop.classList.remove('vip-phone-modal');}
+      vipApplyImmersiveChrome(null,false);
       setModalFullscreenState(false);
       document.body.style.overflow = '';
       if (window._slideKeyHandler) {
@@ -5104,7 +5243,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
                   <button type="button" onclick="window._v18DeckToggleTheme()" class="px-3 py-1 rounded-xl ${deckDark?'bg-white/10 text-white':'bg-slate-100 text-gray-800'} text-xs font-black cursor-pointer">${deckDark?'☀️ Light':'🌙 Dark'}</button>
                 </div>
                 <div class="my-auto py-5">${slideInner}</div>
-                <div class="flex items-center justify-between pt-3 border-t ${deckDark?'border-white/10':'border-gray-100'}">
+                <div class="vip-deck-pager-desktop flex items-center justify-between pt-3 border-t ${deckDark?'border-white/10':'border-gray-100'}">
                   <button type="button" onclick="window._v18DeckStep(-1)" class="adult-touch-48 px-4 py-2 rounded-xl ${deckDark?'bg-white/10':'bg-gray-100'} text-xs font-black cursor-pointer ${slideIdx===0?'opacity-35':''}">← Prev</button>
                   <div class="flex gap-1.5">${slides.map((_, i) => `<button type="button" onclick="window._v18DeckJump(${i})" class="h-2.5 rounded-full cursor-pointer ${i===slideIdx?'w-7 bg-[#58CC02]':'w-2.5 bg-gray-400/50'}"></button>`).join('')}</div>
                   ${slideIdx < slides.length - 1
@@ -5212,8 +5351,22 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
         }
 
         openModal(`
-          <div class="flex flex-col h-full max-w-5xl w-full mx-auto space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+          <div class="vip-lesson-screen vip-inner-screen flex flex-col h-full max-w-5xl w-full mx-auto space-y-4" data-lesson-theme="${deckDark?'dark':'light'}">
+            
+            <div class="vip-inner-nav vip-phone-only">
+              ${vipInnerBack('closeModal()','Back to Learn')}
+              <div class="vip-inner-heading"><strong>Lesson ${lessonNum}</strong><small>${esc(topic)}</small></div>
+              <button type="button" class="vip-inner-done" onclick="markLessonComplete('${code}');closeModal()">${isDone?'Done':'Finish'}</button>
+            </div>
+            <div class="vip-inner-toolbar vip-phone-only">
+              <div class="vip-inner-seg" role="group" aria-label="Lesson mode">
+                <button type="button" aria-pressed="${mode==='deck'}" onclick="window._v18SwitchMode('deck')">Presentation</button>
+                <button type="button" aria-pressed="${mode==='lab'}" onclick="window._v18SwitchMode('lab')">Practice lab</button>
+              </div>
+              ${vipInnerButton('read','Narrate slide','window._speakCurrentSlide && window._speakCurrentSlide(false)')}
+              ${vipInnerButton('stop','Stop narration','stopAllSpeech()')}
+            </div>
+<div class="vip-desktop-modal flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
               <div class="flex items-center gap-2">
                 <button type="button" onclick="window._v18SwitchMode('deck')" class="px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer ${mode==='deck'?'btn-duo-green':'bg-slate-100 text-gray-700'}">🖥️ Presentation</button>
                 <button type="button" onclick="window._v18SwitchMode('lab')" class="px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer ${mode==='lab'?'btn-duo-green':'bg-slate-100 text-gray-700'}">⚡ 6-Stage Lab</button>
@@ -5226,7 +5379,8 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
                 <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-xl bg-gray-100 text-xs font-black cursor-pointer">✕</button>
               </div>
             </div>
-            ${mainBody}
+            <div class="vip-lesson-body">${mainBody}</div>
+            <div class="vip-inner-footer vip-phone-only">${mode==='deck'?`<button ${slideIdx===0?'disabled':''} type="button" aria-label="Previous slide" onclick="window._v18DeckStep(-1)">‹ Previous</button><span>Slide ${slideIdx+1} of ${slides.length}</span><button class="vip-forward" type="button" aria-label="${slideIdx<slides.length-1?'Next slide':'Start practice lab'}" onclick="${slideIdx<slides.length-1?'window._v18DeckStep(1)':"window._v18SwitchMode('lab')"}">${slideIdx<slides.length-1?'Next ›':'Practice ›'}</button>`:`<button ${labStage===1?'disabled':''} type="button" aria-label="Previous practice stage" onclick="window._v18LabStage(${Math.max(1,labStage-1)})">‹ Previous</button><span>Stage ${labStage} of 6</span><button class="vip-forward" type="button" aria-label="${labStage<6?'Next practice stage':'Complete lesson'}" onclick="${labStage<6?"window._v18LabStage("+Math.min(6,labStage+1)+")":"markLessonComplete('"+code+"');closeModal()"}">${labStage<6?'Next ›':'Finish'}</button>`}</div>
           </div>
         `, { fullscreen: isFull });
       }
@@ -6129,9 +6283,28 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
         const selAnn = selectedToken ? (anns[selectedToken.key] || {}) : {};
 
         openModal(`
-          <div class="flex flex-col h-full max-w-5xl w-full mx-auto space-y-3">
+          <div class="vip-reader-screen vip-inner-screen flex flex-col h-full max-w-5xl w-full mx-auto space-y-3" data-reader-page="${esc(book.id)}:${chIdx}">
+
+            <div class="vip-inner-nav vip-phone-only">
+              ${vipInnerBack('closeModal()','Back to library')}
+              <img class="vip-reader-cover" src="${esc(book.cover||'')}" onerror="this.hidden=true" alt="">
+              <div class="vip-inner-heading"><strong>${esc(book.title)}</strong><small>${esc(book.author)} · Page ${chIdx+1}/${book.chapters.length}</small></div>
+              <button type="button" class="vip-inner-icon" id="vipReaderOptionsBtn" aria-label="Reading appearance" aria-expanded="false" onclick="vipToggleReaderOptions()">Aa</button>
+            </div>
+            <div class="vip-inner-toolbar vip-phone-only">
+              ${vipInnerButton('chapters','Chapters','window._v18BookToc()',showToc)}
+              ${vipInnerButton('read','Read aloud','window._speakCurrentBookChapter(false)')}
+              ${vipInnerButton('slow','Read slowly','window._speakCurrentBookChapter(true)')}
+              ${vipInnerButton('stop','Stop reading','stopAllSpeech()')}
+              <span style="flex:1;font-size:12px;opacity:.65;text-align:right">${chIdx+1} of ${book.chapters.length}</span>
+            </div>
+            <div id="vipReaderOptions" class="vip-phone-only vip-reader-options" hidden>
+              <button class="vip-inner-icon" type="button" onclick="window._v18BookFont(-2)" aria-label="Decrease text size">A−</button>
+              <button class="vip-inner-icon" type="button" onclick="window._v18BookFont(2)" aria-label="Increase text size">A+</button>
+              ${[['day','#fff','Light'],['sepia','#fbf4e4','Sepia'],['night','#101827','Dark']].map(([theme,color,label])=>`<button class="vip-swatch" type="button" aria-label="${label} reading theme" aria-pressed="${readerTheme===theme}" onclick="window._v18BookTheme('${theme}')" style="background:${color};border:2px solid ${readerTheme===theme?'#58cc02':'#8b9299'}"></button>`).join('')}
+            </div>
             <!-- Top Reader Bar: Chapters, Read Aloud, Themes, Font, Full Screen / Minimize -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-gray-100">
+            <div class="vip-desktop-modal flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-gray-100">
               <div class="flex items-center gap-2.5">
                 <img src="${esc(book.cover)}" onerror="this.onerror=null; this.src='${fallbackCover}';"
                   alt="${esc(book.title)}" class="w-9 h-12 object-cover rounded-lg border border-gray-200 shrink-0" />
@@ -6156,14 +6329,14 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
             </div>
 
             ${showToc ? `
-              <div class="bg-slate-50 border-2 border-gray-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
+              <div class="vip-reader-aux bg-slate-50 border-2 border-gray-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
                 ${book.chapters.map((c, i) => `<button type="button" onclick="window._v18BookJump(${i})" class="p-2 rounded-xl text-left text-xs font-black cursor-pointer ${i===chIdx?'bg-green-100 text-[#46A302]':'bg-white text-gray-700'}">Page ${i+1}: ${esc(c.title)}</button>`).join('')}
               </div>
             ` : ''}
 
             <!-- Interactive Word Study & Annotation Bar (Speak, Underline, Circle, Highlight, Save) -->
             ${selectedToken ? `
-              <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-[#58CC02] flex flex-wrap items-center justify-between gap-2">
+              <div class="vip-reader-aux p-3 rounded-2xl bg-emerald-50 border-2 border-[#58CC02] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-black text-gray-900 capitalize">"${esc(selectedToken.word)}"</span>
                   <span class="text-[11px] font-bold text-[#46A302]">Tap any tool to mark or save:</span>
@@ -6177,7 +6350,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
                   <button type="button" onclick="window._v18SaveBookWord()" class="px-3 py-1.5 rounded-xl btn-duo-green text-xs font-black cursor-pointer">⭐ Save Vocab</button>
                 </div>
               </div>
-            ` : `<div class="text-[11px] font-bold text-gray-500 px-1">👆 Tap any word on the page to hear it speak, underline it, circle it, or highlight it • Swipe left/right to flip pages</div>`}
+            ` : `<div class="vip-reader-tip text-[11px] font-bold text-gray-500 px-1">👆 Tap any word on the page to hear it speak, underline it, circle it, or highlight it • Swipe left/right to flip pages</div>`}
 
             <!-- Swipeable Page-Flipping Book Surface (or Embedded PDF/Drive Reader) -->
             ${book.embedUrl ? `
@@ -6210,7 +6383,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
                 </div>
               </div>
 
-              <div class="space-y-2.5 pt-6 mt-6 border-t border-current/10">
+              <div class="vip-reader-page-footer space-y-2.5 pt-6 mt-6 border-t border-current/10">
                 <div class="h-1.5 bg-current/10 rounded-full overflow-hidden"><div class="h-full bg-[#58CC02]" style="width:${pct}%"></div></div>
                 <div class="flex items-center justify-between gap-2">
                   <button type="button" onclick="window._v18BookStep(-1)" class="adult-touch-48 px-4 py-2 rounded-2xl bg-current/10 text-xs font-black cursor-pointer ${chIdx===0?'opacity-35':''}">← Previous Page</button>
@@ -6220,6 +6393,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
               </div>
             </div>
             `}
+            ${!book.embedUrl?`<div class="vip-inner-footer vip-phone-only"><button type="button" aria-label="Previous page" ${chIdx===0?'disabled':''} onclick="window._v18BookStep(-1)">‹ Previous</button><span>Page ${chIdx+1} of ${book.chapters.length} · ${pct}%</span><button class="vip-forward" type="button" aria-label="Next page" ${chIdx>=book.chapters.length-1?'disabled':''} onclick="window._v18BookStep(1)">Next ›</button></div>`:''}
           </div>
         `, { fullscreen: isFull });
       }
@@ -6706,7 +6880,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
 
     // Restored Complete Settings & Control Center Modal
     function openSettingsModal(initialTab = 'account') {
-      let t = initialTab;
+      let t = vipIsPhone()&&initialTab==='account'?'root':initialTab;
       const isOwner = state.role === 'owner';
 
       const firestoreRules = `rules_version = '2';
@@ -7063,6 +7237,17 @@ service cloud.firestore {
           `;
         }
 
+
+        if(vipIsPhone()){
+          const names={account:'Account',security:'Privacy & Security',cloud:'Firebase Cloud',qr:'Payments & QR codes',viplinks:'VIP invite links',integrations:'Connected services',notifications:'Inbox',backup:'Backup & Drive'};
+          const descriptions={account:'Your account and profile',security:'Privacy and protection',cloud:'Cloud connection and synchronization',qr:'Payment instructions',viplinks:'Manage private invitations',integrations:'Zoom, Drive and Notion',notifications:'Academy notifications',backup:'Back up and restore your progress'};
+          const icons={account:'profile',security:'settings',cloud:'settings',qr:'settings',viplinks:'settings',integrations:'settings',notifications:'inbox',backup:'books'};
+          openModal(`<div class="vip-settings-screen"><div class="vip-inner-nav">
+            ${vipInnerBack(t==='root'?'closeModal()':"window._setSettingsTab('root')",t==='root'?'Back to app':'Back to Settings')}
+            <div class="vip-inner-heading"><strong>${esc(t==='root'?'Settings':names[t]||'Settings')}</strong><small>${t==='root'?'VIP Academy':'Settings'}</small></div>
+            <button type="button" aria-label="Close settings" class="vip-inner-icon" onclick="closeModal()">${vipIOSIcon('close')}</button>
+          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.3</p></div>`:panel}</div></div>`,true);
+        }else 
         openModal(`
           <div class="vip-settings-header flex items-center justify-between mb-4">
             <h2 class="text-xl font-black text-gray-900">Settings &amp; Control Center</h2>
@@ -13504,7 +13689,7 @@ service cloud.firestore {
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
         if (sw) { sw.classList.toggle('is-dark', isDark);sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(isDark)); }
-        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=isDark?'#151917':'#f9f9f8';
+        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta&&!document.body.classList.contains('vip-immersive-open'))themeMeta.content=isDark?'#151917':'#f9f9f8';
         if (knob) knob.textContent = isDark ? '🌙' : '☀️';
 
         ['classic', 'frosted', 'liquid'].forEach(mode => {
@@ -13745,7 +13930,7 @@ service cloud.firestore {
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
         if (sw) { sw.classList.toggle('is-dark', isDark);sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(isDark)); }
-        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=isDark?'#151917':'#f9f9f8';
+        const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta&&!document.body.classList.contains('vip-immersive-open'))themeMeta.content=isDark?'#151917':'#f9f9f8';
         if (knob) knob.innerHTML = isDark ? _v25MoonSvg : _v25SunSvg;
 
         ['classic', 'frosted', 'liquid'].forEach(mode => {
@@ -16716,7 +16901,7 @@ service cloud.firestore {
     function vipCloseWatch(){
       const page=document.getElementById('vipWatchPage');if(!page||!vipWatchState)return;
       const previous=vipWatchState;vipWatchState=null;
-      stopShadowTimer();page.remove();document.body.style.overflow=previous.overflow;
+      stopShadowTimer();page.remove();if(vipIsPhone())vipApplyImmersiveChrome(null,false);document.body.style.overflow=previous.overflow;
       document.removeEventListener('keydown',vipWatchKeyDown);
       if(previous.focus&&previous.focus.isConnected)previous.focus.focus({preventScroll:true});
     }
@@ -16733,7 +16918,7 @@ service cloud.firestore {
         page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back'))vipCloseWatch();else if(btn.dataset.watchFilter){vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
       }else{vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
       page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="vw-meta"><h2>${esc(v.title)}</h2><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p><details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
-      vipWatchCards();page.querySelector('.vw-scroll').scrollTop=0;
+      vipWatchCards();if(vipIsPhone()){page.classList.add('vip-reconciled');vipApplyImmersiveChrome('watch',document.body.classList.contains('dark-mode'));}page.querySelector('.vw-scroll').scrollTop=0;
       page.querySelector('.vw-back').focus({preventScroll:true});
     }
     openVideoPreviewModal=function(id){vipRealVideo(id)};
