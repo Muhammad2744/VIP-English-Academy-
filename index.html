@@ -1552,6 +1552,54 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
  #vipWatchPage .vw-more{margin:0 13px 12px}
 }
 </style>
+
+<style id="vip-mobile-stable-glass">
+/* Mobile scroll layers: preserve wallpaper colors without live blur or
+   animated full-screen compositing during momentum scrolling. */
+@media(max-width:767px){
+  body.bg-surface-frosted,body.bg-surface-liquid{
+    isolation:isolate;
+    background-color:#edf2f5!important;
+  }
+  body.dark-mode.bg-surface-frosted,body.dark-mode.bg-surface-liquid{
+    background-color:#10101e!important;
+  }
+  body.bg-surface-frosted #v22WallpaperBackdrop,
+  body.bg-surface-liquid #v22WallpaperBackdrop{
+    inset:0!important;
+    animation:none!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+  body.bg-surface-frosted header,
+  body.bg-surface-liquid header,
+  body.bg-surface-frosted main .bg-white,
+  body.bg-surface-frosted main .v19-pron-card,
+  body.bg-surface-frosted main .v19-res-card,
+  body.bg-surface-liquid main .bg-white,
+  body.bg-surface-liquid main .v19-pron-card,
+  body.bg-surface-liquid main .v19-res-card,
+  body.dark-mode.bg-surface-frosted main .bg-white,
+  body.dark-mode.bg-surface-frosted main .v19-pron-card,
+  body.dark-mode.bg-surface-frosted main .v19-res-card,
+  body.dark-mode.bg-surface-liquid main .bg-white,
+  body.dark-mode.bg-surface-liquid main .v19-pron-card,
+  body.dark-mode.bg-surface-liquid main .v19-res-card,
+  nav[aria-label="Adult Mobile Navigation"]{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  #vipWatchPage .vw-filter-wrap{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    background:#fff!important;
+  }
+  body.dark-mode #vipWatchPage .vw-filter-wrap{background:#111!important}
+  #appContainer .ux-smooth{transition-property:opacity,background-color,color!important}
+  #appContainer{overflow-x:clip;overflow-anchor:auto}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -2797,7 +2845,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
             isApplyingRemote = false;
             updateCloudBadgeUI('Cloud Synced', 'connected');
-            renderApp();
+            renderApp({fromCloud:true});
           } else if (state.role === 'owner') {
             academyRef.set(buildAcademyCloudPayload(), { merge: true })
               .then(() => updateCloudBadgeUI('Cloud Synced', 'connected'))
@@ -2859,7 +2907,7 @@ body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         isApplyingRemote = false;
         updateCloudBadgeUI('Cloud Synced', 'connected');
-        renderApp();
+        renderApp({fromCloud:true});
       }, (err) => {
         if (err && err.code === 'permission-denied') {
           updateCloudBadgeUI('Check Rules', 'error');
@@ -7079,13 +7127,16 @@ service cloud.firestore {
     /*************************************************************************
      * 8. MAIN RENDER LOOP & INITIAL BOOT
      *************************************************************************/
-    function renderApp() {
+    function renderApp(options) {
       try {
         updateHeaderControls();
         const container = document.getElementById('appContainer');
         if (!container) return;
         document.body.classList.toggle('has-mobile-dock', state.role !== 'guest');
-        container.innerHTML = state.role === 'guest' ? renderLandingPage() : renderLoggedInWorkspace();
+        const markup = state.role === 'guest' ? renderLandingPage() : renderLoggedInWorkspace();
+        if(options?.fromCloud && container._vipLastMarkup===markup && container.childElementCount) return;
+        container.innerHTML = markup;
+        container._vipLastMarkup = markup;
         if (window.lucide) lucide.createIcons();
       } catch (err) {
         const container = document.getElementById('appContainer');
@@ -13243,14 +13294,15 @@ service cloud.firestore {
 
       try {
         document.body.classList.toggle('dark-mode', isDark);
-        document.body.classList.remove('bg-surface-classic', 'bg-surface-frosted', 'bg-surface-liquid');
-        if (state.activeTab !== 'kids') {
-          document.body.classList.add('bg-surface-' + surface);
-        } else {
-          document.body.classList.add('bg-surface-classic');
+        const selectedSurface = state.activeTab === 'kids' ? 'classic' : surface;
+        for(const mode of ['classic','frosted','liquid']) {
+          const cls='bg-surface-'+mode, wanted=mode===selectedSurface;
+          if(document.body.classList.contains(cls)!==wanted)document.body.classList.toggle(cls,wanted);
         }
-        V22_WALLPAPERS.forEach(name => document.body.classList.remove('wp-' + name));
-        document.body.classList.add('wp-' + wp);
+        V22_WALLPAPERS.forEach(name => {
+          const cls='wp-'+name, wanted=name===wp;
+          if(document.body.classList.contains(cls)!==wanted)document.body.classList.toggle(cls,wanted);
+        });
 
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
@@ -13407,8 +13459,8 @@ service cloud.firestore {
         else if (!state.bgWallpaper) state.bgWallpaper = 'aurora';
       } catch (e) {}
       const _origRenderAppV22 = renderApp;
-      renderApp = function() {
-        _origRenderAppV22();
+      renderApp = function(options) {
+        _origRenderAppV22(options);
         syncV22HeaderThemeUi();
       };
       syncV22HeaderThemeUi();
@@ -13481,14 +13533,15 @@ service cloud.firestore {
 
       try {
         document.body.classList.toggle('dark-mode', isDark);
-        document.body.classList.remove('bg-surface-classic', 'bg-surface-frosted', 'bg-surface-liquid');
-        if (state.activeTab !== 'kids') {
-          document.body.classList.add('bg-surface-' + surface);
-        } else {
-          document.body.classList.add('bg-surface-classic');
+        const selectedSurface = state.activeTab === 'kids' ? 'classic' : surface;
+        for(const mode of ['classic','frosted','liquid']) {
+          const cls='bg-surface-'+mode, wanted=mode===selectedSurface;
+          if(document.body.classList.contains(cls)!==wanted)document.body.classList.toggle(cls,wanted);
         }
-        V22_WALLPAPERS.forEach(name => document.body.classList.remove('wp-' + name));
-        document.body.classList.add('wp-' + wp);
+        V22_WALLPAPERS.forEach(name => {
+          const cls='wp-'+name, wanted=name===wp;
+          if(document.body.classList.contains(cls)!==wanted)document.body.classList.toggle(cls,wanted);
+        });
 
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
