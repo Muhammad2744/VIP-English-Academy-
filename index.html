@@ -1477,7 +1477,66 @@
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 }
 </style><style>.vip-video-room{display:flex;flex-direction:column;gap:16px}.vip-video-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:static!important;background:none!important;border:0!important;padding:0!important}.vip-video-head h2{font-size:clamp(22px,5.8vw,29px);font-weight:800;letter-spacing:-.04em;line-height:1.15}.vip-video-head p,.vip-video-meta p,.vip-video-caption{font-size:12px;line-height:1.4;opacity:.66}.vip-video-head>span{font-size:12px;font-weight:700;white-space:nowrap}.vip-video-search{display:flex;align-items:center;gap:9px;padding:0 12px;background:rgba(130,136,130,.11);border-radius:15px;min-height:46px}.vip-video-search svg{width:20px;height:20px;flex:none;opacity:.7}.vip-video-search input{background:transparent!important;border:0!important;outline:0!important;font-size:16px!important;flex:1;min-width:0;padding:10px 0!important}.vip-video-search:focus-within{outline:2px solid #58cc02;outline-offset:2px}.vip-video-chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;min-height:44px;align-items:center}.vip-video-chips button{white-space:nowrap;flex:none;padding:9px 14px;border-radius:100px;font-weight:650;font-size:13px;background:rgba(130,136,130,.12);cursor:pointer;min-height:38px;border:0}.vip-video-chips button.is-selected{background:#58cc02;color:#173400}.vip-video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 16px}.vip-real-video{width:100%;padding:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;text-align:left;color:inherit;min-width:0;transition:transform .12s ease}.vip-real-video:active{transform:scale(.985)}.vip-real-video:focus-visible,.vip-video-actions button:focus-visible,.vip-video-actions a:focus-visible{outline:3px solid #58cc02;outline-offset:3px}.vip-video-thumb{aspect-ratio:16/9;border-radius:15px;overflow:hidden;position:relative;background:#25312a}.vip-video-thumb img{height:100%;width:100%;object-fit:cover}.vip-play-symbol{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:rgba(0,0,0,.62);color:white;font-size:18px}.vip-level{position:absolute;bottom:7px;right:7px;color:white;background:rgba(0,0,0,.76);font-size:10px;line-height:15px;font-weight:700;padding:3px 6px;border-radius:6px}.vip-video-meta{padding:9px 1px}.vip-video-meta h3{font-size:15px;font-weight:750;line-height:1.28;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.vip-more-videos,.vip-empty-videos{grid-column:1/-1;text-align:center;padding:13px 20px;border-radius:14px}.vip-more-videos{background:rgba(88,204,2,.14);font-weight:700}.vip-video-modal{display:flex;flex-direction:column;gap:14px;width:100%;max-width:1080px;margin:auto;padding:8px 0}.vip-player{aspect-ratio:16/9;width:100%;background:black;overflow:hidden;border-radius:13px}.vip-player iframe{border:0;display:block;width:100%;height:100%}.vip-video-modal h2{font-size:clamp(18px,4.5vw,26px);font-weight:800;line-height:1.2;overflow-wrap:anywhere}.vip-video-modal p{line-height:1.5}.vip-video-actions,.vip-video-timer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vip-video-actions a,.vip-video-actions button,.vip-video-timer button{padding:9px 13px;border-radius:12px;min-height:42px;font-weight:650;text-decoration:none!important;border:0;background:rgba(110,132,110,.14)}.vip-video-actions button{background:#58cc02;color:#173400}.vip-video-practice{padding:14px;border-radius:15px;background:rgba(110,132,110,.10)}#vipVerifiedSources a{text-decoration:none!important;display:block;border-radius:10px;padding:8px 10px;background:rgba(88,204,2,.07)}@media(max-width:767px){.vip-video-grid{grid-template-columns:1fr;gap:17px}.vip-video-modal .vip-player{border-radius:10px}.vip-video-meta h3{font-size:16px}.vip-video-head{flex-wrap:wrap}.vip-video-chips{margin-inline:-14px;padding-inline:14px}.vip-video-search input{font-size:16px!important}}
-</style><link rel="apple-touch-icon" href="vip-icon.png"><link rel="manifest" href="manifest.webmanifest"></head>
+</style><link rel="apple-touch-icon" href="vip-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style id="vip-watch-style">
+@media(max-width:767px){
+#appContainer:has(.vip-video-room){padding-inline:0!important}
+.vip-video-room{gap:12px}
+.vip-video-room .vip-video-head,.vip-video-room .vip-video-search{margin-inline:13px}
+.vip-video-room .vip-video-chips{margin-inline:0;padding-inline:13px}
+.vip-video-room .vip-video-grid{gap:16px;grid-template-columns:minmax(0,1fr)}
+.vip-video-room .vip-video-thumb{border-radius:0;width:100%;aspect-ratio:16/9}
+.vip-video-room .vip-video-meta{padding:9px 13px 0}
+.vip-video-room .vip-video-meta h3{font-size:16px!important;line-height:1.3}
+.vip-video-room .vip-real-video:active{transform:none}
+.vip-video-room .vip-play-symbol{display:none}
+.vip-video-room .vip-more-videos{margin-inline:13px}
+}
+
+#vipWatchPage{position:fixed;inset:0;z-index:99999;background:#fff;color:#17202c;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;text-align:left}
+#vipWatchPage[hidden]{display:none!important}
+#vipWatchPage .vw-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}
+#vipWatchPage .vw-layout{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:24px;padding:20px;align-items:start}
+#vipWatchPage .vw-main{min-width:0}
+#vipWatchPage .vw-player{position:relative;aspect-ratio:16/9;background:#000;width:100%;overflow:hidden}
+#vipWatchPage .vw-player iframe{display:block;width:100%;height:100%;border:0}
+#vipWatchPage .vw-back{position:absolute;top:9px;left:9px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#111b;color:white;cursor:pointer}
+#vipWatchPage .vw-back svg{width:23px;height:23px}
+#vipWatchPage .vw-meta{padding:13px 0 16px}
+#vipWatchPage h2{font-size:clamp(18px,2.2vw,25px);font-weight:800;line-height:1.25;margin:0;overflow-wrap:anywhere}
+#vipWatchPage .vw-byline{font-size:13px;color:#66717d;margin:7px 0 0;line-height:1.45}
+#vipWatchPage .vw-extra{margin-top:12px;font-size:14px}
+#vipWatchPage .vw-extra summary{cursor:pointer;display:inline-block;color:#507d21;font-weight:700;padding:5px 0;min-height:32px}
+#vipWatchPage .vw-extra p{margin:8px 0;line-height:1.5}
+#vipWatchPage .vw-extra a{display:inline-block;color:inherit;font-size:13px;text-decoration:none;font-weight:650;padding:8px 0}
+#vipWatchPage .vw-next{min-width:0}
+#vipWatchPage .vw-next h3{font-size:17px;font-weight:800;margin:0 0 12px}
+#vipWatchPage .vw-cards{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px}
+#vipWatchPage .vw-card{width:100%;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(100px,42%) minmax(0,1fr);gap:12px;align-items:start;text-align:left;border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
+#vipWatchPage .vw-thumb{display:block;aspect-ratio:16/9;width:100%;background:#17202c;overflow:hidden;border-radius:8px}
+#vipWatchPage .vw-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+#vipWatchPage .vw-card-text{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#vipWatchPage .vw-card-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;font-weight:750;line-height:1.3}
+#vipWatchPage .vw-card-byline{display:block;font-size:12px;color:#66717d;margin-top:5px;line-height:1.35}
+#vipWatchPage .vw-more{background:rgba(88,204,2,.13);border:0;color:inherit;padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
+#vipWatchPage button:focus-visible,#vipWatchPage summary:focus-visible,#vipWatchPage a:focus-visible{outline:2px solid #58cc02;outline-offset:2px}
+body.dark-mode #vipWatchPage{background:#111;color:#eef1f5}
+body.dark-mode #vipWatchPage .vw-byline,body.dark-mode #vipWatchPage .vw-card-byline{color:#a4adb7}
+body.dark-mode #vipWatchPage .vw-extra summary{color:#91d84f}
+@media(max-width:767px){
+ #vipWatchPage .vw-layout{display:block;padding:0;max-width:none}
+ #vipWatchPage .vw-player{border-radius:0;margin:0}
+ #vipWatchPage .vw-meta{padding:12px 13px 10px}
+ #vipWatchPage .vw-next h3{padding:0 13px;margin:8px 0 12px}
+ #vipWatchPage .vw-cards{gap:17px}
+ #vipWatchPage .vw-card{display:block}
+ #vipWatchPage .vw-thumb{border-radius:0}
+ #vipWatchPage .vw-card-text{display:block;padding:10px 13px 0}
+ #vipWatchPage .vw-card-title{font-size:16px;-webkit-line-clamp:2}
+ #vipWatchPage .vw-more{margin:0 13px 12px}
+}
+</style>
+</head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
@@ -16299,7 +16358,43 @@ service cloud.firestore {
     const vipKidsVideoItems=[...REAL_KIDS_YT_VIDEOS];
     let vipVideoModule='All',vipSearch='',vipVisible=24;
     function vipFindVideo(id){return [...vipVideoItems,...vipKidsVideoItems].find(v=>v.ytId===id||v.id===id)}
-    function vipRealVideo(id){const v=vipFindVideo(id);if(!v){showToast('This video is not currently verified. Please choose one from the Academy video library.','warning');return}stopNativeVideo();openModal(`<article class="vip-video-modal"><div class="vip-player"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.ytId)}?playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h2>${esc(v.title)}</h2><p>${esc(v.author||v.channel||"Original publisher")} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p>${v.prompt?`<section class="vip-video-practice"><strong>Speaking practice</strong><p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">${shadowingSeconds}s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div></section>`:''}<div class="vip-video-actions"><a href="${esc(v.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="vip-video-link">Open original video</a><button type="button" onclick="stopShadowTimer();closeModal()">Done</button></div><p class="vip-video-caption">Official YouTube player. Internet connection and regional availability are required. No simulated playback is used.</p></article>`,true)}
+
+    let vipWatchState=null;
+    function vipWatchRelated(v){
+      const pool=vipKidsVideoItems.some(x=>x.ytId===v.ytId)?vipKidsVideoItems:vipVideoItems;
+      const key=x=>x.module||x.cat||'';
+      const available=pool.filter(x=>x.ytId!==v.ytId);
+      // Preserve audience; prefer the current topic, then other valid lessons.
+      return [...available.filter(x=>key(x)===key(v)),...available.filter(x=>key(x)!==key(v))];
+    }
+    function vipWatchCards(){
+      const pane=document.getElementById('vipWatchRecommendations');if(!pane||!vipWatchState)return;
+      const items=vipWatchRelated(vipWatchState.video),visible=items.slice(0,vipWatchState.limit);
+      pane.innerHTML=visible.map(v=>`<button type="button" class="vw-card" data-video-id="${esc(v.ytId)}"><span class="vw-thumb"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg" alt="" onerror="this.hidden=true"></span><span class="vw-card-text"><span class="vw-card-title">${esc(v.title)}</span><span class="vw-card-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||v.cat||'')}</span></span></button>`).join('')+(items.length>visible.length?'<button type="button" class="vw-more">More videos</button>':'');
+    }
+    function vipCloseWatch(){
+      const page=document.getElementById('vipWatchPage');if(!page||!vipWatchState)return;
+      const previous=vipWatchState;vipWatchState=null;
+      stopShadowTimer();page.remove();document.body.style.overflow=previous.overflow;
+      document.removeEventListener('keydown',vipWatchKeyDown);
+      if(previous.focus&&previous.focus.isConnected)previous.focus.focus({preventScroll:true});
+    }
+    function vipWatchKeyDown(e){if(e.key==='Escape'&&vipWatchState){e.preventDefault();vipCloseWatch()}}
+    function vipRealVideo(id){
+      const v=vipFindVideo(id);
+      if(!v||!/^[A-Za-z0-9_-]{11}$/.test(v.ytId)){showToast('This video is unavailable. Choose another lesson.','warning');return}
+      stopNativeVideo();stopShadowTimer();
+      let page=document.getElementById('vipWatchPage');
+      if(!page){
+        vipWatchState={overflow:document.body.style.overflow,focus:document.activeElement,video:v,limit:12};
+        page=document.createElement('section');page.id='vipWatchPage';page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');page.setAttribute('aria-label','Video lesson');
+        document.body.append(page);document.body.style.overflow='hidden';document.addEventListener('keydown',vipWatchKeyDown);
+        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back'))vipCloseWatch();else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
+      }else{vipWatchState.video=v;vipWatchState.limit=12}
+      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="vw-meta"><h2>${esc(v.title)}</h2><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p><details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
+      vipWatchCards();page.querySelector('.vw-scroll').scrollTop=0;
+      page.querySelector('.vw-back').focus({preventScroll:true});
+    }
     openVideoPreviewModal=function(id){vipRealVideo(id)};
     openAdultNativeVideoFullscreen=function(id){vipRealVideo(id)};
     playAdultNativeVideoById=function(id){vipRealVideo(id)};
