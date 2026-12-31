@@ -1,16 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./vip-icon.png">
 <meta name="theme-color" content="#f9f9f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="light dark">
 <style id="vip-chrome-first-paint">
+/* Parent sign-in and learning workspace use the actual same opaque canvas.
+   Do not paint a separate pseudo-element in the system status area. */
 @media(max-width:767px){
- html[data-vip-chrome] {background-color:var(--vip-status-fill,#f9f9f8)!important}
- html[data-vip-chrome="dark"] {color-scheme:dark}
- html[data-vip-chrome="light"] {color-scheme:light}
- /* Paint only the physical safe-area, never add a decorative or scrollable bar. */
- html[data-vip-chrome]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--vip-status-fill,#f9f9f8);z-index:2147483000;pointer-events:none}
- body.vip-mobile-shell:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#f9f9f8!important;transition:none!important}
- body.vip-mobile-shell.dark-mode:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:#151917!important;transition:none!important}
+ html[data-vip-chrome],html[data-vip-chrome] body,#lessonFrame{background-color:var(--vip-status-fill,#f7f9f4)!important;background-image:none!important;transition:none!important}
+ html[data-vip-chrome="dark"]{color-scheme:dark}
+ html[data-vip-chrome="light"]{color-scheme:light}
 }
 </style>
 <script id="vip-chrome-early">
@@ -18,17 +16,26 @@
  const colors=new Set(['#f9f9f8','#151917','#111827','#f8faf8','#000000','#121a13','#f7f9f4']);
  window.vipSetStatusChrome=function(color,dark){
    if(!colors.has(color))return;
-   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
-   root.dataset.vipChrome=dark?'dark':'light';root.style.setProperty('--vip-status-fill',color);
-   if(matchMedia('(max-width:767px)').matches)root.style.setProperty('background-color',color,'important');else root.style.removeProperty('background-color');
+   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');
+   const mode=dark?'dark':'light';if(root.dataset.vipChrome!==mode)root.dataset.vipChrome=mode;
+   if(root.style.getPropertyValue('--vip-status-fill')!==color)root.style.setProperty('--vip-status-fill',color);
+   if(matchMedia('(max-width:767px)').matches||/iPhone|iPod/i.test(navigator.userAgent||'')){
+     if(root.dataset.vipPaint!==color){root.style.setProperty('background-color',color,'important');root.dataset.vipPaint=color}
+     if(root.style.colorScheme!==mode)root.style.colorScheme=mode;if(scheme&&scheme.content!==mode)scheme.content=mode;
+   }else{root.style.removeProperty('background-color');root.style.removeProperty('color-scheme');delete root.dataset.vipPaint;if(scheme)scheme.content='light dark'}
    if(meta&&meta.content!==color)meta.content=color;
    try{if(window.parent!==window&&typeof window.parent.vipSetOuterChrome==='function')window.parent.vipSetOuterChrome(color,Boolean(dark))}catch{}
  };
  const mq=matchMedia('(prefers-color-scheme:dark)');const shellTheme=()=>window.vipSetStatusChrome(mq.matches?'#121a13':'#f7f9f4',mq.matches);
  shellTheme();
  window.vipSetOuterChrome=(color,dark)=>{const frame=document.getElementById('lessonFrame');if(frame&&!frame.hidden)window.vipSetStatusChrome(color,dark)};
- const restoreShell=()=>{const frame=document.getElementById('lessonFrame');if(!frame||frame.hidden)shellTheme()};
- mq.addEventListener?.('change',restoreShell);document.addEventListener('DOMContentLoaded',()=>{const frame=document.getElementById('lessonFrame');if(frame)new MutationObserver(restoreShell).observe(frame,{attributes:true,attributeFilter:['hidden']})});
+ const restoreShell=()=>{const frame=document.getElementById('lessonFrame');if(!frame||frame.hidden){shellTheme();return}
+   // Read only the same-origin child's theme; never any account or lesson information.
+   try{const root=frame.contentDocument?.documentElement,color=root?.style.getPropertyValue('--vip-status-fill');if(color&&colors.has(color))window.vipSetStatusChrome(color,root.dataset.vipChrome==='dark')}catch{}
+ };
+ mq.addEventListener?.('change',restoreShell);window.addEventListener('pageshow',restoreShell);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)restoreShell()});
+ document.addEventListener('DOMContentLoaded',()=>{const frame=document.getElementById('lessonFrame');if(frame){new MutationObserver(restoreShell).observe(frame,{attributes:true,attributeFilter:['hidden']});frame.addEventListener('load',restoreShell)}restoreShell()});
 })();
 </script>
 <title>VIP English Academy 2.0.1</title>

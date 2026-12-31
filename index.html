@@ -6,26 +6,18 @@
   
 <meta name="theme-color" content="#f9f9f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="light dark">
 <style id="vip-chrome-first-paint">
-/* The page canvas owns the status-area paint; one opaque color, no gradients. */
+/* One true app canvas. Let the installed browser choose its native status style
+   from the page itself; never paint a synthetic strip over or under the clock. */
 @media(max-width:767px){
- html{background-color:var(--vip-status-fill,#f9f9f8)!important;background-image:none!important}
+ html,body{background-color:var(--vip-status-fill,#f9f9f8)!important;background-image:none!important;transition:none!important}
 }
-html[data-vip-phone-chrome]{background:var(--vip-status-fill,#f9f9f8)!important;transition:none!important}
+html[data-vip-phone-chrome],html[data-vip-phone-chrome] body{background-color:var(--vip-status-fill,#f9f9f8)!important;background-image:none!important;transition:none!important}
 html[data-vip-phone-chrome][data-vip-chrome="dark"]{color-scheme:dark}
 html[data-vip-phone-chrome][data-vip-chrome="light"]{color-scheme:light}
-/* This paints only the real iOS inset underneath OS-drawn status icons.
-   There is no extra height, spacer, border, or second theme state. */
-html[data-vip-phone-chrome]::before{
- content:"";display:block;position:fixed;top:0;left:0;right:0;
- width:100%;height:env(safe-area-inset-top,0px);margin:0;padding:0;
- background:var(--vip-status-fill,#f9f9f8)!important;
- border:0;box-shadow:none;animation:none!important;transition:none!important;
- z-index:2147483000;pointer-events:none;
-}
 @media(max-width:767px){
- body.vip-mobile-shell:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background:var(--vip-status-fill,#f9f9f8)!important;transition:none!important}
+ body.vip-mobile-shell:not(.vip-immersive-open):not(.kid-mode-active)>#vipTopBar{background-color:var(--vip-status-fill,#f9f9f8)!important;background-image:none!important;transition:none!important}
 }
 </style>
 <script id="vip-chrome-early">
@@ -38,14 +30,14 @@ html[data-vip-phone-chrome]::before{
  const browserFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
  function watchOwnsBlack(){
    const watch=appWatch(),native=browserFullscreen();
-   return Boolean(watch&&!watch.hidden&&(watch.classList.contains('vw-fullscreen')||document.documentElement.hasAttribute('data-vip-video-open')||
-      (native&&(native===watch||watch.contains(native)))));
+   return Boolean(watch&&!watch.hidden&&(watch.classList.contains('vw-fullscreen')||
+      (native&&native!==watch&&watch.contains(native))));
  }
  let lastRequested={color:'#f9f9f8',dark:false};
  window.vipSetStatusChrome=function(color,dark){
    if(!colors.has(color))return;
    lastRequested={color,dark:Boolean(dark)};
-   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+   const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');
    const mobile=window.vipUsesPhoneChrome();
    // A fullscreen player's topmost surface always wins over modal or theme
    // refreshes until the player exits fullscreen in the same frame.
@@ -55,14 +47,16 @@ html[data-vip-phone-chrome]::before{
    if(root.style.getPropertyValue('--vip-status-fill')!==color)root.style.setProperty('--vip-status-fill',color);
    if(mobile){
      if(root.dataset.vipPhoneChrome!=='1')root.dataset.vipPhoneChrome='1';
-     // Safari samples the canvas as well as theme-color. Give both the same
-     // opaque background variable; do not write the declaration repeatedly.
-     if(root.style.getPropertyValue('background')!=='var(--vip-status-fill)'||root.style.getPropertyPriority('background')!=='important')
-       root.style.setProperty('background','var(--vip-status-fill)','important');
+     // System sampling sees the actual solid root canvas, not a fixed overlay.
+     // A resolved style plus color-scheme avoids a stale light default.
+     const rgb=color.toLowerCase();
+     if(root.style.background)root.style.removeProperty('background');
+     if(root.dataset.vipPaint!==rgb||root.style.getPropertyPriority('background-color')!=='important'){root.style.setProperty('background-color',rgb,'important');root.dataset.vipPaint=rgb;}
+     if(scheme&&scheme.content!==nextChrome)scheme.content=nextChrome;
      if(root.style.getPropertyValue('color-scheme')!==nextChrome)root.style.setProperty('color-scheme',nextChrome);
    }else{
      if(root.hasAttribute('data-vip-phone-chrome')){
-       delete root.dataset.vipPhoneChrome;root.style.removeProperty('background');root.style.removeProperty('color-scheme');
+       delete root.dataset.vipPhoneChrome;delete root.dataset.vipPaint;root.style.removeProperty('background');root.style.removeProperty('background-color');root.style.removeProperty('color-scheme');if(scheme)scheme.content='light dark';
      }
      if(root.style.getPropertyValue('background-color'))root.style.removeProperty('background-color');
    }
@@ -88,7 +82,7 @@ html[data-vip-phone-chrome]::before{
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.21">
+<meta name="vip-app-build" content="1231.22">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2601,7 +2595,6 @@ html[data-vip-phone-chrome] #vipWatchPage.vw-fullscreen .vw-expand{
  #vipWatchPage .vw-swipe-edge.end{right:0}
  #vipWatchPage.vw-fullscreen .vw-swipe-edge{display:none}
  html[data-vip-video-full],html[data-vip-video-full] body{background:#000!important;background-image:none!important;transition:none!important}
- html[data-vip-video-full]::before{background:#000!important}
  #vipWatchPage.vw-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;overflow:hidden!important;z-index:2147482000!important;background:#000!important;padding:0!important;transform:none!important;contain:none!important}
  #vipWatchPage.vw-fullscreen .vw-scroll{height:100%!important;padding:0!important;overflow:hidden!important;transform:none!important;contain:none!important}
  #vipWatchPage.vw-fullscreen .vw-player{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;transform:none!important;contain:none!important}
@@ -2659,8 +2652,7 @@ html[data-vip-phone-chrome] #vipWatchPage.vw-fullscreen .vw-player :is(iframe,vi
 @media(max-width:767px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
  #vipWatchPage.vip-reconciled:not(.vw-fullscreen){background:#f9f9f8!important;color:#17202c}
  body.dark-mode #vipWatchPage.vip-reconciled:not(.vw-fullscreen){background:#151917!important;color:#eef1f5}
- html[data-vip-video-open]::before{background:#000!important}
- #vipWatchPage:not(.vw-fullscreen){border-top:env(safe-area-inset-top,0px) solid #000;padding-top:0!important}
+ #vipWatchPage:not(.vw-fullscreen){border-top:0!important;padding-top:env(safe-area-inset-top,0px)!important;background:var(--vip-status-fill,#f9f9f8)!important}
  #vipWatchPage .vw-back:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
  #vipWatchPage:focus{outline:none!important}
  #vipWatchPage .vw-back{box-shadow:none!important; -webkit-tap-highlight-color:transparent}
@@ -19462,7 +19454,8 @@ vipVoiceSettingsMarkup=vipDedicatedSettingsMarkup;
     // The app's public shell is prepared automatically on a normal online visit.
     // Never cache login, account, student data, API requests or private query links.
     if ('serviceWorker' in navigator && window.isSecureContext && navigator.onLine!==false){
-      const base=new URL('./',location.href);
+      // Protected owner workspace uses a same-origin srcdoc; resolve against its inherited base.
+      const base=vipVoiceBase();
       let vipAutoVoiceRequested=false;
       const vipWarmWhenIdle=fn=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:2500}):setTimeout(fn,1200);
       const vipAutoVoice=()=>{if(vipAutoVoiceRequested||!navigator.onLine)return;vipAutoVoiceRequested=true;
