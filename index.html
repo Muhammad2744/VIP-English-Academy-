@@ -40,7 +40,7 @@
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.12">
+<meta name="vip-app-build" content="1231.13">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2394,6 +2394,42 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 }
 </style>
 
+<style id="vip-reader-drawer-1231-13">
+@media(max-width:767px){
+ .vip-reader-screen{position:relative!important;isolation:isolate}
+ .vip-reader-screen .vip-reader-clean-nav{display:grid!important;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;min-height:52px;padding-bottom:8px}
+ .vip-reader-clean-nav .vip-reader-page-number{text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .vip-reader-clean-nav .vip-inner-icon:active,.vip-reader-clean-nav .vip-inner-back:active{opacity:1!important}
+ .vip-reader-screen .vip-reader-desktop-only{display:none!important}
+ .vip-reader-screen .v18-page-flip .vip-reader-chapter-heading{display:none!important}
+ .vip-reader-screen .vip-inner-footer{justify-content:space-between}
+ .vip-reader-drawer-layer{position:absolute!important;inset:0;z-index:100;display:block!important;visibility:hidden;pointer-events:none;margins:0;overflow:hidden}
+ .vip-reader-drawer-layer.is-open{visibility:visible;pointer-events:auto}
+ .vip-reader-drawer-scrim{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.38);opacity:0;transition:opacity .19s ease}
+ .vip-reader-drawer-layer.is-open .vip-reader-drawer-scrim{opacity:1}
+ .vip-reader-drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(88%,392px);background:#f8faf8;color:#152015;box-shadow:-8px 0 32px #0002;display:flex;flex-direction:column;overflow:hidden;transform:translateX(102%);transition:transform .22s cubic-bezier(.2,.75,.25,1);border-radius:22px 0 0 22px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .vip-reader-drawer-layer.is-open .vip-reader-drawer-panel{transform:translateX(0)}
+ body.dark-mode .vip-reader-drawer-panel,body.vip-immersive-dark .vip-reader-drawer-panel{background:#191e1b;color:#f7faf7}
+ .vip-reader-drawer-head{flex:none;display:flex;align-items:flex-start;gap:8px;padding:14px 14px 12px}
+ .vip-reader-drawer-head>div{flex:1;min-width:0}
+ .vip-reader-drawer-head h2{font-size:19px;font-weight:750;line-height:1.18;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}
+ .vip-reader-drawer-head small{font-size:12px;opacity:.65;display:block;margin-top:5px}
+ .vip-reader-drawer-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px 18px}
+ .vip-reader-drawer-label{font-size:12px;opacity:.62;font-weight:700;margin:14px 1px 7px}
+ .vip-reader-chapter-list{display:flex;flex-direction:column;gap:2px}
+ .vip-reader-chapter-link{display:flex;gap:10px;align-items:center;width:100%;min-height:45px;text-align:left;color:inherit;border:0;background:transparent;padding:10px 8px;border-radius:12px;box-shadow:none}
+ .vip-reader-chapter-link strong{font-size:13px;line-height:1.35;flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere}
+ .vip-reader-chapter-link span{font-size:11px;white-space:nowrap;opacity:.65;font-variant-numeric:tabular-nums}
+ .vip-reader-chapter-link[aria-current=true]{background:#58cc021b;color:inherit}
+ .vip-reader-chapter-link[aria-current=true] span{color:#489b0d;opacity:1;font-weight:700}
+ body.dark-mode .vip-reader-chapter-link[aria-current=true] span{color:#8de833}
+ .vip-reader-drawer-tools{display:flex;flex-wrap:wrap;gap:7px;padding:2px}
+ .vip-reader-drawer-tools button{min-height:40px;min-width:40px;border:0;border-radius:11px;color:inherit;background:rgba(122,132,129,.14);font-size:12px;font-weight:650;padding:8px 10px}
+ .vip-reader-drawer-tools button[aria-pressed=true]{outline:2px solid #58cc02}
+ .vip-reader-edition-note{font-size:11px;opacity:.65;line-height:1.4;margin:14px 1px 0}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.vip-reader-drawer-panel,.vip-reader-drawer-scrim{transition:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -6791,7 +6827,21 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       if(resumeKey){try{chIdx=Math.max(0,Math.min(book.chapters.length-1,Number(localStorage.getItem(resumeKey))||0))}catch{}}
       let fontSize = 19;
       let readerTheme = vipIsPhone()?(state.darkMode?'night':'day'):'sepia'; // phone inherits the app theme
-      let showToc = false;
+      let showToc = false, readerDrawerOpen=false;
+      const chapterEntries=book.chapters.map((c,i)=>({title:String(c.title||'Chapter '+(i+1)).replace(/ · \d+\/\d+$/,''),i})).filter(c=>!full||book.chapters[c.i].chapterStart);
+      function setReaderDrawer(open){
+        readerDrawerOpen=Boolean(open);
+        const root=document.querySelector('.vip-reader-screen');
+        if(!root)return;
+        const layer=root.querySelector('.vip-reader-drawer-layer'),menu=root.querySelector('#vipReaderMenuBtn');
+        if(!layer||!menu)return;
+        layer.classList.toggle('is-open',readerDrawerOpen);
+        layer.setAttribute('aria-hidden',String(!readerDrawerOpen));layer.inert=!readerDrawerOpen;
+        menu.setAttribute('aria-expanded',String(readerDrawerOpen));
+        for(const child of root.children)if(child!==layer)child.inert=readerDrawerOpen;
+        if(readerDrawerOpen){const active=layer.querySelector('[aria-current="true"]');if(active){const scroll=layer.querySelector('.vip-reader-drawer-scroll');const delta=active.getBoundingClientRect().top-scroll.getBoundingClientRect().top;if(delta>scroll.clientHeight-60)scroll.scrollTop=delta-80;}layer.querySelector('.vip-reader-drawer-close')?.focus({preventScroll:true});}
+        else menu.focus({preventScroll:true});
+      }
       let selectedToken = null; // { key, word }
       let touchStartX = 0;
       const fallbackCover = `https://placehold.co/240x360/${book.fallbackBg || '0f172a'}/ffffff?text=${encodeURIComponent(book.title).replace(/'/g,'%27')}`;
@@ -6813,23 +6863,10 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         openModal(`
           <div class="vip-reader-screen vip-inner-screen flex flex-col h-full max-w-5xl w-full mx-auto space-y-3" data-reader-page="${esc(book.id)}:${chIdx}">
 
-            <div class="vip-inner-nav vip-phone-only">
+            <div class="vip-inner-nav vip-phone-only vip-reader-clean-nav">
               ${vipInnerBack('closeModal()','Back to library')}
-              <img class="vip-reader-cover" src="${esc(book.cover||'')}" onerror="this.hidden=true" alt="">
-              <div class="vip-inner-heading"><strong>${esc(book.title)}</strong><small>${esc(book.author)} · Page ${chIdx+1}/${book.chapters.length}</small></div>
-              <button type="button" class="vip-inner-icon" id="vipReaderOptionsBtn" aria-label="Reading appearance" aria-expanded="false" onclick="vipToggleReaderOptions()">Aa</button>
-            </div>
-            <div class="vip-inner-toolbar vip-phone-only">
-              ${vipInnerButton('chapters','Chapters','window._v18BookToc()',showToc)}
-              ${vipInnerButton('read','Read aloud','window._speakCurrentBookChapter(false)')}
-              ${vipInnerButton('slow','Read slowly','window._speakCurrentBookChapter(true)')}
-              ${vipInnerButton('stop','Stop reading','stopAllSpeech()')}
-              <span style="flex:1;font-size:12px;opacity:.65;text-align:right">${chIdx+1} of ${book.chapters.length}</span>
-            </div>
-            <div id="vipReaderOptions" class="vip-phone-only vip-reader-options" hidden>
-              <button class="vip-inner-icon" type="button" onclick="window._v18BookFont(-2)" aria-label="Decrease text size">A−</button>
-              <button class="vip-inner-icon" type="button" onclick="window._v18BookFont(2)" aria-label="Increase text size">A+</button>
-              ${[['day','#fff','Light'],['sepia','#fbf4e4','Sepia'],['night','#101827','Dark']].map(([theme,color,label])=>`<button class="vip-swatch" type="button" aria-label="${label} reading theme" aria-pressed="${readerTheme===theme}" onclick="window._v18BookTheme('${theme}')" style="background:${color};border:2px solid ${readerTheme===theme?'#58cc02':'#8b9299'}"></button>`).join('')}
+              <div class="vip-reader-page-number" aria-label="Page ${chIdx+1} of ${book.chapters.length}">Page ${chIdx+1} of ${book.chapters.length}</div>
+              <button type="button" class="vip-inner-icon" id="vipReaderMenuBtn" aria-label="Reader menu" aria-expanded="${readerDrawerOpen}" aria-haspopup="dialog" onclick="window._vipReaderDrawer(true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
             </div>
             <!-- Top Reader Bar: Chapters, Read Aloud, Themes, Font, Full Screen / Minimize -->
             <div class="vip-desktop-modal flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-gray-100">
@@ -6856,19 +6893,19 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
               </div>
             </div>
 
-            ${showToc ? `
+            ${showToc && !vipIsPhone() ? `
               <div class="vip-reader-aux bg-slate-50 border-2 border-gray-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
                 ${book.chapters.map((c, i) => full&&!c.chapterStart?'':`<button type="button" onclick="window._v18BookJump(${i})" class="p-2 rounded-xl text-left text-xs font-black cursor-pointer ${i===chIdx?'bg-green-100 text-[#46A302]':'bg-white text-gray-700'}">Page ${i+1}: ${esc(c.title)}</button>`).join('')}
               </div>
             ` : ''}
 
-            ${full?'<div class="text-[11px] opacity-75 px-1" data-full-edition>'+esc(book.edition)+' · '+book.wordCount.toLocaleString()+' words · Unabridged text edition</div>':/^b[1-8]$/.test(book.id)?'<div class="text-[11px] opacity-75 px-1" data-study-guide>Academy study companion — not the original full book. Full edition requires permission from the rights holder.</div>':''}
+            ${full?'<div class="vip-reader-desktop-only text-[11px] opacity-75 px-1" data-full-edition>'+esc(book.edition)+' · '+book.wordCount.toLocaleString()+' words · Unabridged text edition</div>':/^b[1-8]$/.test(book.id)?'<div class="vip-reader-desktop-only text-[11px] opacity-75 px-1" data-study-guide>Academy study companion — not the original full book. Full edition requires permission from the rights holder.</div>':''}
             <!-- Interactive Word Study & Annotation Bar (Speak, Underline, Circle, Highlight, Save) -->
             ${selectedToken ? `
               <div class="vip-reader-aux vip-reader-annotation p-3 rounded-2xl bg-emerald-50 border-2 border-[#58CC02] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="vip-annotation-word text-sm font-black text-gray-900 capitalize">"${esc(selectedToken.word)}"</span>
-                  <span class="vip-annotation-tip text-[11px] font-bold text-[#46A302]">Tap a tool to mark or save</span>
+                  <span class="vip-reader-desktop-only vip-annotation-tip text-[11px] font-bold text-[#46A302]">Tap a tool to mark or save</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="speakWord('${escJs(selectedToken.word)}', false)" class="px-3 py-1.5 rounded-xl btn-duo-blue text-xs font-black cursor-pointer">🔊 Speak</button>
@@ -6879,7 +6916,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
                   <button type="button" onclick="window._v18SaveBookWord()" class="px-3 py-1.5 rounded-xl btn-duo-green text-xs font-black cursor-pointer">⭐ Save Vocab</button>
                 </div>
               </div>
-            ` : `<div class="vip-reader-tip text-[11px] font-bold text-gray-500 px-1">👆 Tap any word on the page to hear it speak, underline it, circle it, or highlight it • Swipe left/right to flip pages</div>`}
+            ` : vipIsPhone()?'':`<div class="vip-reader-tip text-[11px] font-bold text-gray-500 px-1">👆 Tap any word on the page to hear it speak, underline it, circle it, or highlight it • Swipe left/right to flip pages</div>`}
 
             <!-- Swipeable Page-Flipping Book Surface (or Embedded PDF/Drive Reader) -->
             ${book.embedUrl ? `
@@ -6894,7 +6931,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
             <div ontouchstart="window._v18BookTouchStart(event)" ontouchend="window._v18BookTouchEnd(event)"
               class="v18-page-flip ${themeCls} flex-1 rounded-3xl border-2 border-gray-200 shadow-inner p-6 sm:p-10 overflow-y-auto flex flex-col justify-between min-h-[340px]">
               <div>
-                <div class="text-xs font-black uppercase opacity-60 mb-3 pb-2 border-b border-current/10">${esc(ch.title)}</div>
+                <div class="vip-reader-chapter-heading text-xs font-black uppercase opacity-60 mb-3 pb-2 border-b border-current/10">${esc(ch.title)}</div>
                 <div class="font-serif leading-loose" style="font-size:${fontSize}px;">
                   ${tokens.map((tok, wIdx) => {
                     const key = `${chIdx}_${wIdx}`;
@@ -6922,15 +6959,37 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
               </div>
             </div>
             `}
-            ${!book.embedUrl?`<div class="vip-inner-footer vip-phone-only"><button type="button" aria-label="Previous page" ${chIdx===0?'disabled':''} onclick="window._v18BookStep(-1)">‹ Previous</button><span>Page ${chIdx+1} of ${book.chapters.length} · ${pct}%</span><button class="vip-forward" type="button" aria-label="Next page" ${chIdx>=book.chapters.length-1?'disabled':''} onclick="window._v18BookStep(1)">Next ›</button></div>`:''}
+            ${!book.embedUrl?`<div class="vip-inner-footer vip-phone-only"><button type="button" aria-label="Previous page" ${chIdx===0?'disabled':''} onclick="window._v18BookStep(-1)">‹ Previous</button><button class="vip-forward" type="button" aria-label="Next page" ${chIdx>=book.chapters.length-1?'disabled':''} onclick="window._v18BookStep(1)">Next ›</button></div>`:''}
+            ${vipIsPhone()?`
+            <div class="vip-reader-drawer-layer ${readerDrawerOpen?'is-open':''}" aria-hidden="${!readerDrawerOpen}" ${readerDrawerOpen?'':'inert'}>
+              <button type="button" class="vip-reader-drawer-scrim" tabindex="-1" aria-label="Dismiss reader menu" onclick="window._vipReaderDrawer(false)"></button>
+              <aside class="vip-reader-drawer-panel" role="dialog" aria-modal="true" aria-label="Reader contents" onkeydown="if(event.key==='Escape'){event.preventDefault();window._vipReaderDrawer(false)}">
+                <header class="vip-reader-drawer-head"><div><h2>${esc(book.title)}</h2><small>${esc(book.author||'')}</small></div><button type="button" class="vip-inner-icon vip-reader-drawer-close" aria-label="Close reader menu" onclick="window._vipReaderDrawer(false)">✕</button></header>
+                <div class="vip-reader-drawer-scroll">
+                  <h3 class="vip-reader-drawer-label">${chapterEntries.length===1?'Contents':'Chapters'}</h3>
+                  <div class="vip-reader-chapter-list">${chapterEntries.map((c,i)=>`<button type="button" class="vip-reader-chapter-link" data-chapter-page="${c.i+1}" aria-current="${chIdx>=c.i&&chIdx<(chapterEntries[i+1]?.i??book.chapters.length)}" onclick="window._v18BookJump(${c.i})"><strong>${esc(c.title)}</strong><span>Page ${c.i+1}</span></button>`).join('')}</div>
+                  <h3 class="vip-reader-drawer-label">Reading tools</h3><div class="vip-reader-drawer-tools">
+                  <button type="button" onclick="window._vipReaderDrawer(false);window._speakCurrentBookChapter(false)">Read aloud</button>
+                  <button type="button" onclick="window._vipReaderDrawer(false);window._speakCurrentBookChapter(true)">Read slowly</button>
+                  <button type="button" onclick="stopAllSpeech()">Stop</button></div>
+                  <h3 class="vip-reader-drawer-label">Appearance</h3><div class="vip-reader-drawer-tools">
+                  <button type="button" aria-label="Decrease text size" onclick="window._v18BookFont(-2)">A−</button><button type="button" aria-label="Increase text size" onclick="window._v18BookFont(2)">A+</button>
+                  ${[['day','Light'],['sepia','Sepia'],['night','Dark']].map(([theme,label])=>`<button type="button" aria-label="${label} reading theme" aria-pressed="${readerTheme===theme}" onclick="window._v18BookTheme('${theme}')">${label}</button>`).join('')}
+                  </div>
+                  ${full?`<p class="vip-reader-edition-note">${esc(book.edition)} · ${book.wordCount.toLocaleString()} words · Complete text</p>`:/^b[1-8]$/.test(book.id)?'<p class="vip-reader-edition-note">Academy study companion, not the licensed full edition.</p>':''}
+                </div>
+              </aside>
+            </div>`:''}
           </div>
         `, { fullscreen: isFull });
+        if(vipIsPhone()&&readerDrawerOpen)setReaderDrawer(true);
       }
 
-      window._v18BookToc = () => { showToc = !showToc; drawReader(); };
+      window._vipReaderDrawer=setReaderDrawer;
+      window._v18BookToc = () => { if(vipIsPhone())return setReaderDrawer(!readerDrawerOpen);showToc = !showToc; drawReader(); };
       window._v18BookFont = (d) => { fontSize = Math.max(15, Math.min(28, fontSize + d)); drawReader(); };
       window._v18BookTheme = (t) => { readerTheme = t; drawReader(); };
-      window._v18BookJump = (i) => { stopAllSpeech(); chIdx = i; showToc = false; selectedToken = null; drawReader(); };
+      window._v18BookJump = (i) => { stopAllSpeech(); chIdx = i; showToc = false; readerDrawerOpen=false; selectedToken = null; drawReader(); };
       window._v18BookStep = (d) => {
         stopAllSpeech();
         const nxt = Math.max(0, Math.min(book.chapters.length - 1, chIdx + d));
