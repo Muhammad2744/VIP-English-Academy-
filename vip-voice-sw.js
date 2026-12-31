@@ -2,8 +2,8 @@
 const V='vip-voice-static-v1';
 const MODEL='vip-kokoro-q8-1';
 const GUIDE='vip-guide-voices-v1';
-const SHELL='vip-academy-shell-1231-23';
-const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js", "vip-firebase-app-10.12.2.js", "vip-firebase-firestore-10.12.2.js", "vip-firebase-auth-10.12.2.js", "vip-firebase-analytics-10.12.2.js", "vip-inter-font.css", "vip-inter-1.woff2", "vip-inter-2.woff2", "vip-inter-3.woff2", "vip-inter-4.woff2", "vip-inter-5.woff2", "vip-inter-6.woff2", "vip-inter-7.woff2", "manifest.webmanifest", "vip-icon.png", "vip-guide-manifest.json", "vip-reader-dictionary.js", "vip-reader-dictionary-v2.js", "vip-reader-dictionary-v2-license.txt", "vip-reader-ipa.js", "vip-reader-ipa-license.txt", "vip-media-WR9_nsLyaEY.jpg", "vip-media-IEA9LMy-N3M.jpg", "vip-media-1-U7o9xjWQc.jpg", "vip-media-Z5PF-vJdUdc.jpg", "vip-media-lDaZB5BBw7M.jpg", "vip-media-T3AJ29_2IX8.jpg"]);
+const SHELL='vip-academy-shell-1231-24';
+const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js","vip-firebase-app-10.12.2.js","vip-firebase-firestore-10.12.2.js","vip-firebase-auth-10.12.2.js","vip-firebase-analytics-10.12.2.js","vip-inter-font.css","vip-inter-1.woff2","vip-inter-2.woff2","vip-inter-3.woff2","vip-inter-4.woff2","vip-inter-5.woff2","vip-inter-6.woff2","vip-inter-7.woff2","manifest.webmanifest","vip-icon.png","vip-guide-manifest.json","vip-reader-dictionary.js","vip-reader-dictionary-v2.js","vip-reader-dictionary-v2-license.txt","vip-reader-ipa.js","vip-reader-ipa-license.txt","vip-media-WR9_nsLyaEY.jpg","vip-media-IEA9LMy-N3M.jpg","vip-media-1-U7o9xjWQc.jpg","vip-media-Z5PF-vJdUdc.jpg","vip-media-lDaZB5BBw7M.jpg","vip-media-T3AJ29_2IX8.jpg","vip-media-IEA9LMy-N3M-v2.jpg","vip-media-x9MqYQYAGdA-v2.jpg","vip-media-1-U7o9xjWQc-v2.jpg","vip-media-cyRaZA9ZD08-v2.jpg","vip-media-91sCUUVTDV8-v2.jpg","vip-media-ZfdNbSe7Prw-v2.jpg","vip-media--e3XRPYy-ig-v2.jpg","vip-media-lDaZB5BBw7M-v2.jpg","vip-media-4XaAE5NRHVM-v2.jpg","vip-media-yJ5fpEFx6j8-v2.jpg","vip-media-Z5PF-vJdUdc-v2.jpg","vip-media-4Xn1Ysdmuvg-v2.jpg","vip-media-sp0cwcd1fGE-v2.jpg","vip-media-xokbf-np33Q-v2.jpg","vip-media-a7X5ftOnp74-v2.jpg","vip-media-1Lo_ICJYxZI-v2.jpg","vip-media-WR9_nsLyaEY-v2.jpg","vip-media-T3AJ29_2IX8-v2.jpg","vip-media-Ka33lX-kbMg-v2.jpg","vip-media-5xdLrGkmbcg-v2.jpg"]);
 const root=new URL('./',self.location.href);
 const voicePattern=/^(?:vip-voice-(?:worker\.mjs|manifest\.json|config\.json|tokenizer\.json|tokenizer_config\.json|af_heart\.bin|bf_emma\.bin|model-\d\d\.bin|license\.txt|preview-(?:us|uk)\.mp3)|vip-kokoro-runtime\.mjs|ort-wasm-simd-threaded\.jsep\.(?:mjs|wasm))$/;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  // Only public, version-pinned app files. All exact script/font files must be
  // present before marking the first online visit ready for offline use.
  const required=['index.html',...SHELL_ASSETS].filter(n=>n!=='vip-guide-manifest.json');
- await cache.addAll(required.map(n=>new URL(n,root).href));
+ for(let i=0;i<required.length;i+=3)await cache.addAll(required.slice(i,i+3).map(n=>new URL(n,root).href));
  await self.skipWaiting();
 })()));
 let guideWarmup=null;
@@ -51,7 +51,7 @@ self.addEventListener('message',event=>{
  if(event.data?.type==='vip-warm-voice-pack')event.waitUntil(warmVoicePack().then(()=>event.source?.postMessage({type:'vip-voice-pack-cached'})).catch(()=>event.source?.postMessage({type:'vip-voice-pack-pending'})));
 });
 
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(k.startsWith('vip-academy-shell-')&&k!==SHELL)await caches.delete(k)})()));
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);
 
@@ -67,6 +67,30 @@ self.addEventListener('fetch',event=>{
  }
  if(r.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
  const filename=u.pathname.slice(root.pathname.length);
+
+ const local=/^__vip_cached_media__\/([0-9a-f]{64})\/([A-Za-z0-9_-]{11})\.mp4$/.exec(filename);
+ if(local){
+  event.respondWith((async()=>{
+   const key=new URL('/__vip_offline_video__/'+local[1]+'/'+local[2]+'.mp4',root).href;
+   const cache=await caches.open('vip-approved-video-files-v1'),res=await cache.match(key);
+   if(!res?.ok)return new Response(null,{status:404});
+   const len=Number(res.headers.get('X-VIP-Video-Length'));
+   if(!Number.isSafeInteger(len)||len<1024||len>25*1024*1024)return new Response(null,{status:404});
+   const range=r.headers.get('Range'),headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Cache-Control':'no-store'};
+   if(!range)return new Response(res.body,{status:200,headers:{...headers,'Content-Length':String(len)}});
+   const parts=/^bytes=(\d*)-(\d*)$/.exec(range);
+   if(!parts||(!parts[1]&&!parts[2]))return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+len}});
+   const start=parts[1]?Number(parts[1]):Math.max(0,len-Number(parts[2])),end=parts[1]&&parts[2]?Math.min(len-1,Number(parts[2])):len-1;
+   if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<start||start>=len)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+len}});
+   const blob=await res.blob();
+   if(blob.size!==len)return new Response(null,{status:404});
+   return new Response(blob.slice(start,end+1,'video/mp4'),{status:206,headers:{...headers,'Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+len}});
+  })());return;
+ }
+ // Publisher-specific posters are safe public static content, not user data.
+ if(/^vip-media-[A-Za-z0-9_-]{11}(?:-v2)?\.jpg$/.test(filename)){
+  event.respondWith((async()=>{const c=await caches.open('vip-video-posters-1231-24');const hit=await c.match(u.href);if(hit)return hit;const response=await fetch(r);if(response.ok)await c.put(u.href,response.clone());return response})());return;
+ }
  if(SHELL_ASSETS.has(filename)){
   event.respondWith((async()=>{
    const cache=await caches.open(SHELL);
