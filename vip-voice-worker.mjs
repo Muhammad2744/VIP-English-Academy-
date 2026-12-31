@@ -60,10 +60,10 @@ function chunks(text){
  for(const sentence of (text.match(/[^.!?]+[.!?]*\s*|[.!?]+/g)||[text])){
   for(const word of sentence.trim().split(/\s+/)){
    if(!word)continue;
-   if(current.length+word.length+1>185){if(current)out.push(current);current=''}
+   if(current.length+word.length+1>(out.length===0?64:145)){if(current)out.push(current);current=''}
    current+=(current?' ':'')+word;
   }
-  if(current.length>=75&&/[.!?]$/.test(current)){out.push(current);current=''}
+  if(current.length>=(out.length===0?40:75)&&/[.!?]$/.test(current)){out.push(current);current=''}
  }
  if(current)out.push(current);return out;
 }
