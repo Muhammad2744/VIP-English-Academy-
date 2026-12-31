@@ -82,7 +82,7 @@ html[data-vip-phone-chrome][data-vip-chrome="light"]{color-scheme:light}
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.25">
+<meta name="vip-app-build" content="1231.26">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -19997,6 +19997,470 @@ window.vipProgressQueueReady=true;
  const start=()=>{if('requestIdleCallback'in window)requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,500)};
  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
  window.addEventListener('online',()=>setTimeout(warm,300));
+})();
+</script>
+
+
+<!-- Kids experience: isolated mobile layout, original curriculum and click handlers retained. -->
+<style id="vip-kids-native-123126">
+@media(max-width:767px){
+ body.kid-mode-active{--kid-bg:#f9f9f8;--kid-card:#fff;--kid-ink:#172118;--kid-muted:#67736b;--kid-green:#287a11;--kid-line:#e7eae5;--kid-soft:#edf7e7;--kid-primary:#41ac12}
+ body.kid-mode-active #appContainer{padding:0 13px 14px!important;scroll-padding-bottom:12px!important}
+ .vip-kids-shell{min-height:0!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:16px;color:var(--kid-ink);max-width:640px;margin-inline:auto!important}
+ .vip-kids-shell>*{margin:0!important}
+ .vip-kids-shell .vip-kids-head{background:var(--kid-bg)!important;display:flex!important;gap:8px!important;padding:11px 0 9px!important;align-items:center!important;box-shadow:none!important;border:0!important;border-radius:0!important;position:sticky!important;top:0!important;max-width:none!important;z-index:20!important;backdrop-filter:none!important}
+ .vip-kids-head>div:first-child{gap:7px!important;min-width:0;flex:1}
+ .vip-kids-head>div:first-child>svg{width:34px!important;height:34px!important;flex:none}
+ .vip-kids-head>div:first-child>div>div:first-child{font-size:16px!important;font-weight:750!important;letter-spacing:-.025em;line-height:1.05!important;white-space:nowrap;color:var(--kid-ink)!important}
+ .vip-kids-head>div:first-child>div>div:last-child{font-size:11px!important;font-weight:600!important;color:var(--kid-muted)!important;margin-top:3px}
+ .vip-kids-head>div:last-child{gap:5px!important;flex:none}
+ .vip-kids-head>div:last-child>span{font-size:12px!important;font-weight:700!important;white-space:nowrap;padding:6px 7px!important;min-height:34px;display:flex;align-items:center;border:0!important;border-radius:12px!important}
+ .vip-kids-head>div:last-child>button{font-size:11px!important;font-weight:650!important;white-space:nowrap;border:0!important;border-radius:12px!important;min-height:42px;padding:7px!important}
+ .vip-kids-main{padding:0!important;min-width:0;transition:none!important}
+ .vip-kids-main>*{max-width:none!important;margin:0!important;display:flex;flex-direction:column;gap:14px}
+ .vip-kids-main>*>*{margin:0!important}
+ .vip-kids-pagehead{display:flex;flex-direction:column;gap:4px;margin:0 1px 2px}
+ .vip-kids-pagehead h2{font-size:26px!important;font-weight:780!important;line-height:1.12!important;letter-spacing:-.04em;text-align:left!important;margin:0;color:var(--kid-ink)!important}
+ .vip-kids-pagehead p{font-size:13px!important;line-height:1.4;font-weight:550;color:var(--kid-muted)!important;margin:0}
+ .vip-kids-back{align-self:flex-start;display:inline-flex!important;align-items:center;gap:7px!important;min-width:0!important;min-height:44px!important;padding:9px 13px!important;border:0!important;border-radius:18px!important;background:#e9eeeb!important;color:#203025!important;font-weight:650!important;font-size:14px!important;box-shadow:none!important}
+ .vip-kid-icon{width:23px;height:23px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .vip-kids-section-title{font-size:12px;font-weight:700;color:var(--kid-muted);letter-spacing:.045em;text-transform:uppercase;margin:2px 1px -5px!important}
+ body.vip-mobile-shell.kid-mode-active>nav.vip-root-dock[aria-label="Kid Mode Navigation"]{display:block!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;margin:4px 10px calc(env(safe-area-inset-bottom,0px) + 7px)!important;width:auto!important;max-width:none!important;min-height:59px!important;height:auto!important;padding:5px!important;border:1px solid var(--kid-line)!important;border-radius:23px!important;box-shadow:0 4px 15px #1721180b!important;background:var(--kid-card)!important;overflow:hidden!important}
+ body.kid-mode-active nav[aria-label="Kid Mode Navigation"]>div{max-width:none!important;gap:4px!important}
+ body.kid-mode-active nav[aria-label="Kid Mode Navigation"] button{min-width:0!important;min-height:54px!important;padding:6px 4px!important;gap:3px!important;border-radius:18px!important;box-shadow:none!important;border:0!important;color:var(--kid-muted)!important;background:transparent!important;font-size:11px!important;font-weight:650!important;line-height:1.05!important}
+ body.kid-mode-active nav[aria-label="Kid Mode Navigation"] button[aria-current="page"]{background:#e5f6dc!important;color:#287a11!important}
+ body.kid-mode-active nav[aria-label="Kid Mode Navigation"] button .vip-kid-icon{width:24px;height:24px;margin:0!important}
+ .vip-kids-main .vip-kids-activity-grid{gap:10px!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .vip-kids-main .vip-kids-activity-grid>button{min-width:0!important;min-height:105px!important;border-radius:18px!important;padding:15px 10px!important;box-shadow:none!important;border:1px solid #ffffff60!important;line-height:1.25!important}
+ .vip-kids-main .vip-kids-activity-grid>button>div:first-child{font-size:31px!important;line-height:1.1!important;margin-bottom:6px!important}
+ .vip-kids-main .vip-kids-activity-grid>button>div:last-child{font-size:15px!important;font-weight:720!important;letter-spacing:-.01em}
+ .vip-kids-main .vip-kids-activity-grid>.kids-tile-green{background:#e3f6d7!important;color:#276b12!important}
+ .vip-kids-main .vip-kids-activity-grid>.kids-tile-purple{background:#f2e5ff!important;color:#6c2e95!important}
+ .vip-kids-main .vip-kids-activity-grid>.kids-tile-blue{background:#e3f3ff!important;color:#16648d!important}
+ .vip-kids-main .vip-kids-activity-grid>.kids-tile-gold{background:#fff2c8!important;color:#825b07!important}
+ .vip-kids-main .vip-kids-activity-grid:not(.vip-kids-quickgames)>button{background:var(--kid-card)!important;border:1px solid var(--kid-line)!important;color:var(--kid-ink)!important;box-shadow:none!important;min-height:99px!important;text-align:left}
+ .vip-kids-main .vip-kids-activity-grid:not(.vip-kids-quickgames)>button[data-videos]{grid-column:1/-1!important;display:flex!important;align-items:center!important;gap:13px;min-height:68px!important}
+ .vip-kids-main .vip-kids-activity-grid:not(.vip-kids-quickgames)>button[data-videos]>div{margin:0!important}
+ .vip-kids-main .vip-kids-word-grid{display:grid!important;gap:9px!important;padding:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .vip-kids-main .vip-kids-word-grid>button{min-width:0!important;min-height:104px!important;border-radius:16px!important;padding:10px 4px!important;border:1px solid var(--kid-line)!important;box-shadow:none!important;background:var(--kid-card)!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important}
+ .vip-kids-main .vip-kids-word-grid>button>*{margin:0!important}
+ .vip-kids-main .vip-kids-word-grid>button:active{background:var(--kid-soft)!important;border-color:#8acf67!important}
+ .vip-kids-main .vip-kids-word-grid>button>div:first-child{font-size:32px!important;font-weight:750!important;line-height:1.1!important;color:#409c17!important}
+ .vip-kids-main .vip-kids-word-grid>button>div:nth-child(2){font-size:30px!important;line-height:1.1!important}
+ .vip-kids-main .vip-kids-word-grid>button>div:last-child{font-size:12px!important;font-weight:650!important;line-height:1.25!important;color:var(--kid-ink)!important;overflow-wrap:anywhere}
+ .vip-kids-shell:not([data-screen="phonics"]) .vip-kids-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .vip-kids-shell:not([data-screen="phonics"]) .vip-kids-word-grid>button>div:first-child{font-size:35px!important}
+ .vip-kids-shell:not([data-screen="phonics"]) .vip-kids-word-grid>button>div:nth-child(2){font-size:15px!important;font-weight:700!important}
+ .vip-kids-main .vip-kids-word-grid>button:focus-visible{outline:2px solid #58cc02;outline-offset:2px}
+ .vip-kids-main .vip-kids-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;display:grid!important}
+ .vip-kids-main .vip-kids-story-grid>button{min-width:0!important;border:1px solid var(--kid-line)!important;border-radius:20px!important;box-shadow:none!important;background:var(--kid-card)!important;overflow:hidden}
+ .vip-kids-story-grid>button>div:first-child{padding:17px 6px!important;font-size:43px!important;line-height:1.25!important;min-height:92px;display:grid;place-items:center}
+ .vip-kids-story-grid>button>div:last-child{padding:11px!important}
+ .vip-kids-story-grid>button>div:last-child>div:first-child{font-size:14px!important;line-height:1.3!important;font-weight:720!important;overflow-wrap:anywhere}
+ .vip-kids-story-grid>button>div:last-child>div:last-child{font-size:11px!important;font-weight:650!important;margin-top:6px!important}
+ .vip-kids-main .vip-kids-map-card{border-radius:23px!important;border:0!important;box-shadow:none!important}
+ .vip-kids-map-card .vip-kids-map-banner{padding:13px!important;gap:9px!important}
+ .vip-kids-map-card .vip-kids-map-banner>div{padding:13px!important;border-radius:16px!important;box-shadow:none!important;min-width:0}
+ .vip-kids-map-card .vip-kids-map-banner>button{min-height:56px!important;font-size:16px!important;border:0!important;box-shadow:none!important;border-radius:16px!important;padding:11px!important}
+ .vip-kids-map-card .vip-kids-map-path{padding:9px 10px 22px!important;gap:10px!important}
+ .vip-kids-map-card .vip-kids-map-path>div{gap:9px!important;max-width:100%!important;margin:0!important}
+ .vip-kids-map-card .vip-kids-map-path>div button.kids-path-stone{min-width:50px!important;min-height:50px!important;width:50px!important;height:50px!important;box-shadow:0 3px 0 #0002!important}
+ .vip-kids-map-card .vip-kids-map-path>div button.kids-path-stone>span{font-size:24px!important}
+ .vip-kids-map-card .vip-kids-map-path>div>button{min-width:0!important;width:min(190px,48vw)!important;min-height:49px;padding:9px 10px!important;border-radius:14px!important;border-width:1px!important;box-shadow:none!important}
+ .vip-kids-map-card .vip-kids-map-path>div>button>div:first-child{font-weight:700!important;font-size:11px!important}
+ .vip-kids-map-card .vip-kids-map-path>div>button>div:last-child{font-size:13px!important;font-weight:700!important;line-height:1.22!important;white-space:normal!important;overflow-wrap:anywhere}
+ .vip-kids-map-card .kids-start-bubble{top:-15px!important;left:50%!important;transform:translateX(-50%)!important;animation:none!important;font-size:9px!important;padding:2px 5px!important;border:1px solid #88cf6f!important;box-shadow:none!important}
+ .vip-kids-main .vip-kids-rewards>*:not(.vip-kids-pagehead){border:1px solid var(--kid-line)!important;border-radius:20px!important;margin:0!important;padding:15px!important;box-shadow:none!important;min-height:66px!important}
+ .vip-kids-main .vip-kids-rewards>button>div>span{font-size:29px!important}
+ .vip-kids-main .vip-kids-rewards>button>div>div>div:first-child{font-size:16px!important;font-weight:730!important}
+ .vip-kids-main .vip-kids-rewards>button>div>div>div:last-child{font-size:12px!important;font-weight:550!important;color:var(--kid-muted)!important}
+ #modalContent[data-vip-kids-modal]{--kid-card:#fff;--kid-line:#e7eae5;--kid-ink:#172118;--kid-muted:#67736b;--kid-soft:#edf7e7;color:var(--kid-ink)!important}
+ #modalContent[data-vip-kids-modal] .vip-generic-back{position:relative!important;top:auto!important;margin:0 0 10px!important;z-index:auto!important}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-back{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;flex-direction:row!important;gap:7px!important;width:auto!important;height:auto!important;white-space:nowrap!important;font-size:14px;font-weight:650!important;color:#203025;background:#e9eeeb;border-radius:18px;border:0!important;min-height:42px;padding:8px 12px}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-back .vip-kid-icon{width:19px;height:19px}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-body{max-width:590px;margin:0 auto!important;width:100%;display:flex;flex-direction:column;gap:15px;min-width:0}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-body>*{margin:0!important}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-body h3{font-size:24px!important;font-weight:760!important;line-height:1.17!important;letter-spacing:-.035em}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-body button{min-height:44px}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head{display:flex!important;align-items:flex-start!important;flex-direction:column!important;gap:7px!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head>span:first-child{padding:0!important;background:transparent!important;color:var(--kid-ink)!important;font-size:23px!important;font-weight:760!important;line-height:1.16!important;border:0!important;letter-spacing:-.025em}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head>span:nth-child(2){font-size:12px!important;color:var(--kid-muted)!important;font-weight:650!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head progress{appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#e1e7df;overflow:hidden}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head progress::-webkit-progress-bar{background:#e1e7df;border-radius:6px}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head progress::-webkit-progress-value{background:#4ab21c;border-radius:6px}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-head progress::-moz-progress-bar{background:#4ab21c;border-radius:6px}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-art{min-height:145px!important;position:relative;overflow:hidden;border-radius:20px!important;box-shadow:none!important;display:grid!important;place-items:center;padding:19px 10px!important;background-color:#d9f4e1}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 12%,#ffffff70,transparent 37%),radial-gradient(circle at 77% 91%,#ffffff35,transparent 52%);mix-blend-mode:screen}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-art>div{position:relative;z-index:1;font-size:clamp(35px,11vw,51px)!important;letter-spacing:.08em!important;line-height:1.25!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-copy{background:var(--kid-card)!important;border:1px solid var(--kid-line)!important;border-radius:19px!important;padding:15px!important;box-shadow:none!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-copy>p{font-size:19px!important;font-weight:650!important;color:var(--kid-ink)!important;line-height:1.53!important;letter-spacing:-.01em}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-copy>div{gap:7px!important;padding-top:4px!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-copy>div>span{font-size:11px!important;letter-spacing:.04em!important;font-weight:700!important;color:var(--kid-muted)!important;flex-basis:100%}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-copy button{min-height:40px!important;border:0!important;border-radius:13px!important;padding:7px 11px!important;font-weight:660!important;font-size:14px!important;background:#e5f4fc!important;color:#175f82!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-actions>div{display:flex!important;gap:8px!important;width:100%}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-actions button{min-width:0!important;flex:1!important;min-height:47px!important;border:0!important;box-shadow:none!important;border-radius:15px!important;font-size:15px!important;font-weight:700!important;padding:10px!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-actions>div:first-child>button:first-child{background:#dff2ff!important;color:#125f89!important}
+ #modalContent[data-vip-kids-modal="story"] .vip-kids-story-actions>div:last-child>button:last-child{background:#42ad14!important;color:white!important;min-height:52px!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:9px!important;padding:0!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div{margin:0!important;min-height:72px;gap:10px!important;border:1px solid var(--kid-line)!important;border-radius:17px!important;padding:12px 10px!important;background:#fff!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>div:first-child{flex:1!important;min-width:0!important;gap:8px!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>div:first-child>span{font-size:22px!important;background:#f1f5ef;border-radius:11px;width:37px;height:37px;display:grid;place-items:center;flex:none}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>div:first-child>div{min-width:0!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>div:first-child>div>div:first-child{font-size:13px!important;font-weight:720!important;line-height:1.23!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>div:first-child>div>div:last-child{font-size:11px!important;font-weight:550!important;line-height:1.35!important;margin-top:3px!important;color:var(--kid-muted)!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div>button{flex:none!important;min-width:56px!important;padding:7px!important;border-radius:12px!important;font-size:11px!important;font-weight:700!important;box-shadow:none!important;min-height:41px!important}
+ #modalContent[data-vip-kids-modal="saga"] .vip-kids-saga-list>div[data-locked=true]>button{background:#f0f2ed!important;color:#516058!important}
+ #modalContent[data-vip-kids-modal] .vip-kids-modal-body>button:last-child{border:0!important;border-radius:16px!important;box-shadow:none!important;font-size:15px!important;font-weight:700!important}
+ @media(max-width:360px){.vip-kids-head>div:first-child>svg{width:29px!important;height:29px!important}.vip-kids-head>div:first-child>div>div:first-child{font-size:14px!important}.vip-kids-head>div:last-child>span{padding:5px!important;font-size:11px!important}.vip-kids-head>div:last-child>button{padding:5px!important}.vip-kids-main .vip-kids-word-grid>button{min-height:91px!important}.vip-kids-main .vip-kids-word-grid>button>div:first-child{font-size:27px!important}.vip-kids-main .vip-kids-word-grid>button>div:nth-child(2){font-size:27px!important}}
+}
+</style>
+<script id="vip-kids-native-123126-js">
+(()=>{if(window.vipKidsNativeUiInstalled)return;window.vipKidsNativeUiInstalled=true;
+const phone=()=>typeof vipIsPhone==='function'?vipIsPhone():matchMedia('(max-width:767px)').matches;
+const svg=(n)=>'<svg class="vip-kid-icon" viewBox="0 0 24 24" aria-hidden="true">'+({map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/>',games:'<rect x="2.5" y="6.5" width="19" height="12" rx="5"/><path d="M8 10v5m-2.5-2.5h5m6-1h.01m2 3h.01"/>',rewards:'<path d="M7 3h10v6a5 5 0 0 1-10 0V3Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 3.5V19m-4 2h8"/><path d="M8 19h8"/>',back:'<path d="m15 5-7 7 7 7"/>'}[n]||'')+'</svg>';
+function pageHead(parent,title,subtitle){const h=document.createElement('header');h.className='vip-kids-pagehead';const t=document.createElement('h2');t.textContent=title;const p=document.createElement('p');p.textContent=subtitle;h.append(t,p);parent.prepend(h);return h;}
+function sectionBefore(parent,node,label){const h=document.createElement('h3');h.className='vip-kids-section-title';h.textContent=label;parent.insertBefore(h,node);}
+function decorateShell(root){
+ if(!root||root.classList.contains('vip-kids-shell'))return;const header=root.firstElementChild,main=header?.nextElementSibling,nav=root.querySelector('nav[aria-label="Kid Mode Navigation"]');if(!header||!main||!nav)return;
+ const tab=window._kidTab||'map',view=tab==='games'?(window._kidGameView||'menu'):tab;root.classList.add('vip-kids-shell');root.dataset.screen=view;header.classList.add('vip-kids-head');main.classList.add('vip-kids-main');
+ [...nav.querySelectorAll('button')].forEach((b,i)=>{const icon=b.firstElementChild;if(icon)icon.outerHTML=svg(['map','games','rewards'][i]);});
+ const content=main.firstElementChild;if(!content)return;
+ if(tab==='map'){
+  pageHead(content,'Your adventure','Follow the map, play a lesson and collect stars.');
+  const map=content.querySelector('.kids-adventure-map-bg');if(map){map.classList.add('vip-kids-map-card');const b=map.querySelector(':scope > div');b?.classList.add('vip-kids-map-banner');b?.nextElementSibling?.classList.add('vip-kids-map-path');b?.nextElementSibling?.querySelectorAll(':scope > div').forEach(x=>{const m=x.style.transform?.match(/translateX\((-?\d+)px\)/);if(m)x.style.transform='translateX('+Math.round(+m[1]*.22)+'px)'})}
+ }else if(tab==='rewards'){content.classList.add('vip-kids-rewards');content.querySelector(':scope > h2')?.remove();pageHead(content,'My rewards','See your stars, daily goal and story gems.');}
+ else if(view==='menu'){content.querySelector(':scope > h2')?.remove();pageHead(content,'Play & explore','Choose a quick activity to practise English.');const grids=content.querySelectorAll(':scope > div.grid');grids.forEach((g,i)=>{g.classList.add('vip-kids-activity-grid');if(i===0){g.classList.add('vip-kids-quickgames');sectionBefore(content,g,'Mini games')}else{sectionBefore(content,g,'Explore & learn');g.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Kids Videos'))b.dataset.videos='true'})}});}
+ else{const back=content.querySelector('button[onclick*="_kidGameView=\'menu\'"]');if(back){back.classList.add('vip-kids-back');back.setAttribute('aria-label','Back to games');back.innerHTML=svg('back')+'<span>Games</span>';}
+ const labels={phonics:['A–Z Phonics','Tap a letter to hear its sound and a word.'],animals:['Animals','Tap an animal to hear it and practise speaking.'],stories:['Storybooks','Read along, listen and complete a short quiz.'],vocab:['100 words','Pick a topic and listen to a word.'],videos:['Kids videos','Watch and learn from the video collection.']};
+ const info=labels[view];if(info){const h=pageHead(content,...info);if(back&&back.parentElement===content)content.insertBefore(back,h);else if(back&&back.parentElement?.parentElement===content)content.insertBefore(back.parentElement,h);}
+ const grid=content.querySelector(':scope > div.grid');if(grid&&['phonics','animals','vocab'].includes(view))grid.classList.add('vip-kids-word-grid');if(grid&&view==='stories')grid.classList.add('vip-kids-story-grid');
+ }
+}
+const originalRender=typeof renderKidsZoneModule==='function'?renderKidsZoneModule:null;
+if(originalRender)renderKidsZoneModule=function(...args){const html=originalRender.apply(this,args);if(!phone()||typeof html!=='string')return html;const t=document.createElement('template');t.innerHTML=html;decorateShell(t.content.firstElementChild);return t.innerHTML;};
+const originalModal=typeof openModal==='function'?openModal:null;
+if(originalModal)openModal=function(html,...args){
+ const content=document.getElementById('modalContent');if(content)delete content.dataset.vipKidsModal;
+ const result=originalModal.call(this,html,...args);
+ if(!phone()||!document.body.classList.contains('kid-mode-active')||!content||typeof html!=='string')return result;
+ const view=html.includes('Tap a word to hear it:')?'story':html.includes("10-Land Adventure Saga")?'saga':html.includes('STORY QUIZ')?'quiz':html.includes('Story Complete!')?'complete':html.includes('Friendly Kids Leaderboard')?'league':html.includes('Meet the VIP Adventure Squad')?'cast':null;
+ if(!view)return result;
+ content.dataset.vipKidsModal=view;
+ const root=[...content.children].find(x=>!x.classList.contains('vip-generic-back'));if(!root)return result;
+ root.classList.add('vip-kids-modal-body');
+ const close=content.querySelector('.vip-generic-back');if(close){const bb=close.querySelector('button');if(bb){bb.classList.add('vip-kids-modal-back');bb.innerHTML=svg('back')+'<span>'+(['story','quiz','complete'].includes(view)?'Stories':'Back')+'</span>';}}
+ else{const h=document.createElement('div');h.className='vip-generic-back';const b=document.createElement('button');b.type='button';b.className='vip-kids-modal-back';b.setAttribute('aria-label','Close');b.innerHTML=svg('back')+'<span>Back</span>';b.addEventListener('click',()=>closeModal());h.append(b);content.prepend(h);}
+ if(view==='story'){
+ const [head,art,copy,actions]=root.children;if(head&&art&&copy&&actions){head.classList.add('vip-kids-story-head');art.classList.add('vip-kids-story-art');copy.classList.add('vip-kids-story-copy');actions.classList.add('vip-kids-story-actions');const m=head.textContent.match(/Page\s+(\d+)\s+of\s+(\d+)/i);if(m){const progress=document.createElement('progress');progress.max=+m[2];progress.value=+m[1];progress.setAttribute('aria-label','Page '+m[1]+' of '+m[2]);head.append(progress);}}
+ }else if(view==='saga'){const list=root.querySelector('div.max-h-80');if(list){list.classList.add('vip-kids-saga-list');[...list.children].forEach(row=>{const btn=row.querySelector('button');if(btn?.textContent.includes('Preview'))row.dataset.locked='true';})}}
+ return result;
+};
+if(phone()&&document.body.classList.contains('kid-mode-active')){try{renderApp()}catch{}}
+})();
+</script>
+
+<!-- VIP Academy: verified family/adult placement, local-only child preferences. -->
+<style id="vip-family-onboarding-style">
+.vip-family-setup{--family-accent:#347d10;--family-bg:#f7f8f7;--family-card:#fff;--family-ink:#18251b;--family-secondary:#69756a;--family-edge:#e4e8e3;max-width:620px;margin:0 auto;width:100%;color:var(--family-ink)}
+body.dark-mode .vip-family-setup,html[data-theme="dark"] .vip-family-setup{--family-bg:#111811;--family-card:#1c271e;--family-ink:#eef5ee;--family-secondary:#a9b8aa;--family-edge:#334336;--family-accent:#8bd85c}
+.vip-family-setup .vip-family-content{padding:14px 20px max(24px,env(safe-area-inset-bottom,0px));color:var(--family-ink);background:var(--family-bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.vip-family-progress{display:flex;gap:6px;align-items:center;margin:1px 0 20px}
+.vip-family-progress span{flex:1;height:4px;background:var(--family-edge);border-radius:8px}
+.vip-family-progress .is-active{background:var(--family-accent)}
+.vip-family-eyebrow{color:var(--family-accent);font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase}
+.vip-family-setup h1{font-size:clamp(25px,7vw,32px);line-height:1.1;letter-spacing:-.035em;font-weight:750;margin:8px 0 9px;color:var(--family-ink)}
+.vip-family-setup .vip-family-intro{font-size:15px;font-weight:400;line-height:1.5;margin:0 0 24px;color:var(--family-secondary)}
+.vip-family-role{display:flex;align-items:center;gap:13px;width:100%;min-height:86px;padding:15px 14px;background:var(--family-card);border:1px solid var(--family-edge);border-radius:19px;text-align:start;margin-bottom:12px;color:var(--family-ink);box-shadow:0 3px 12px #152b1110;-webkit-tap-highlight-color:transparent}
+.vip-family-role:active{background:var(--family-edge)}
+.vip-family-symbol{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:#e5f3df;color:#397d13}
+.vip-family-symbol svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.vip-family-role-body{flex:1;min-width:0}.vip-family-role strong{font-size:16px;font-weight:700;display:block;line-height:1.3}
+.vip-family-role small{display:block;color:var(--family-secondary);font-size:13px;line-height:1.4;margin-top:4px}
+.vip-family-chev{font-size:22px;font-weight:400;color:var(--family-secondary)}
+.vip-family-language{display:flex;justify-content:flex-end;gap:4px;margin-bottom:14px}
+.vip-family-language button{padding:7px 12px;border:1px solid var(--family-edge);border-radius:12px;color:var(--family-secondary);font-size:13px;background:var(--family-card);font-weight:600}
+.vip-family-language button[aria-pressed="true"]{color:var(--family-ink);border-color:var(--family-accent);background:color-mix(in srgb,var(--family-accent) 11%,var(--family-card))}
+.vip-family-question{border:0;padding:0;margin:0 0 18px;min-width:0}
+.vip-family-question legend,.vip-family-question>label{display:block;margin:0 0 10px;color:var(--family-ink);font-size:15px;font-weight:700}
+.vip-family-choices{display:flex;flex-wrap:wrap;gap:8px}
+.vip-family-choice{position:relative;display:block}
+.vip-family-choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.vip-family-choice span{display:block;border:1px solid var(--family-edge);padding:11px 13px;background:var(--family-card);border-radius:14px;color:var(--family-ink);font-weight:560;font-size:14px;line-height:1.25;min-height:44px}
+.vip-family-choice input:checked+span{background:color-mix(in srgb,var(--family-accent) 11%,var(--family-card));border-color:var(--family-accent);color:var(--family-accent);font-weight:700}
+.vip-family-choice input:focus-visible+span{outline:3px solid var(--family-accent);outline-offset:2px}
+.vip-family-select{font:inherit;font-size:15px!important;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--family-edge);border-radius:14px;background:var(--family-card);color:var(--family-ink);-webkit-appearance:menulist}
+.vip-family-note{font-size:12px;line-height:1.55;color:var(--family-secondary);font-weight:400;margin:10px 0 14px}
+.vip-family-submit{display:block;width:100%;border-radius:16px;background:var(--family-accent);color:white;font-weight:680;min-height:51px;font-size:16px;padding:13px 16px}
+body.dark-mode .vip-family-submit,html[data-theme="dark"] .vip-family-submit{color:#13220f}
+.vip-family-status{min-height:1.2em;font-size:13px;color:#b9472d;line-height:1.4;font-weight:550}
+.vip-family-entry{display:none}
+@media(max-width:767px){
+.vip-family-entry{display:flex;width:100%;flex-direction:column;gap:12px;padding:15px 16px;border-radius:19px;border:1px solid #dce9d6;background:linear-gradient(135deg,#f1f8ed,#fbfdf9);color:#1b3221;margin:0 0 14px;box-sizing:border-box}
+body.dark-mode .vip-family-entry{background:#1b2b1c;color:#edf6eb;border-color:#304632}
+.vip-family-entry-top{display:flex;align-items:center;gap:12px}
+.vip-family-entry-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#dcefd2;color:#397d13;flex:none}
+.vip-family-entry-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.vip-family-entry-title{font-size:16px;font-weight:730;letter-spacing:-.01em;line-height:1.2;margin:0}
+.vip-family-entry-subtitle{font-size:13px;line-height:1.4;color:#5c715d;margin:3px 0 0;font-weight:450}
+body.dark-mode .vip-family-entry-subtitle{color:#a5b9a5}
+.vip-family-entry-actions{display:flex;align-items:center;gap:10px}
+.vip-family-entry-actions button{min-height:42px;border-radius:12px;padding:9px 13px;font-size:14px;font-weight:650;text-align:center}
+.vip-family-entry-actions .family-launch{flex:1;background:#397d13;color:#fff}
+.vip-family-entry-actions .family-edit{background:transparent;color:#397d13}
+body.dark-mode .vip-family-entry-actions .family-edit{color:#a4db8c}
+}
+@media(prefers-reduced-motion:reduce){.vip-family-role,.vip-family-entry button{transition:none!important}}
+</style>
+<script id="vip-family-onboarding-logic">
+(function(){
+  'use strict';
+  if(window.vipFamilyOnboardingInstalled)return;
+  window.vipFamilyOnboardingInstalled=true;
+  const baseOpen=vipOpenLearnerPlan, baseLearn=vipMobileLearn, baseBand=getKidAgeBand, baseSetBand=setKidAgeBand, baseParentSettings=openParentSettingsModal, baseLogin=completeStudentLogin, baseClose=closeModal, baseRender=renderApp;
+  let activeFamilyUID='';
+  const tiers=['3-5','6-8','9-12','13-17'];
+  const abilities=['new','words','phrases','reader'];
+  const goals=['phonics','talk','school','reading','confidence','unsure'];
+  const langs=['en','zh','zh-Hant','ur','ar','es','fr','hi','ja','ko','other'];
+  const copy={
+    en:{choose:'Who will be learning?',chooseIntro:'We’ll build the right English-learning journey for you or your child.',adult:'I’m learning for myself',adultSub:'A personal course tailored to your goals and English level.',parent:'I’m a parent or guardian',parentSub:'Build an age-appropriate learning plan for my child.',journey:'Your learning journey',plan:'Your child’s learning plan',planIntro:'A few choices help us recommend the right place to begin. You can change them later.',age:'How old is your child?',ageLabels:['3–5 years','6–8 years','9–12 years','13–17 years'],ability:'How is your child’s English now?',abilityLabels:['Just starting','Knows some words','Uses short phrases','Reads simple stories'],goal:'What would you like them to learn?',goalLabels:['Letters & phonics','Speaking & listening','School English','Reading','Build confidence','Not sure yet'],support:'Preferred support language',languageLabels:['English','简体中文','繁體中文','اردو','العربية','Español','Français','हिन्दी','日本語','한국어','Other / no preference'],note:'Only learning preferences are saved on this device for your verified account. No child name, birthday or extra personal details are requested. English lessons remain in English.',teen:'Kids Zone is designed for ages 3–12. Teenagers use the standard placement plan next.',save:'Start learning',saveFailed:'Unable to save preferences on this device. Please try again.',required:'Please choose an age, level and goal.',kid:'Kids learning',kidDesc:'Games, stories and guided English for ages 3–12.',continue:'Continue Kids',setup:'Open Kids',edit:'Set up plan',editPlan:'Edit plan',close:'Close',back:'Back',localOnly:'Learning preferences are kept on this device.',parentEdit:'Edit child’s learning plan'},
+    zh:{choose:'谁将使用学习课程？',chooseIntro:'我们将为您或您的孩子选择合适的英语学习路径。',adult:'我为自己学习',adultSub:'根据您的学习目标和英语水平制定课程。',parent:'我是家长或监护人',parentSub:'为孩子制定适合年龄的学习计划。',journey:'您的学习路径',plan:'孩子的学习计划',planIntro:'请选择几个选项，帮助我们推荐合适的起点。之后仍可修改。',age:'您的孩子多大？',ageLabels:['3–5岁','6–8岁','9–12岁','13–17岁'],ability:'孩子目前的英语水平如何？',abilityLabels:['刚开始学习','认识一些单词','能说简单短语','能读简单故事'],goal:'您希望孩子学习什么？',goalLabels:['字母与自然拼读','口语与听力','学校英语','阅读','建立自信','暂不确定'],support:'辅助语言偏好',languageLabels:['English','简体中文','繁體中文','اردو','العربية','Español','Français','हिन्दी','日本語','한국어','其他 / 无偏好'],note:'仅为已验证的账户在此设备保存学习偏好，不要求孩子姓名、出生日期或其他个人信息。英语课程仍以英语授课。',teen:'儿童专区适合 3–12 岁。青少年将继续标准水平定位。',save:'开始学习',saveFailed:'无法在此设备保存偏好，请重试。',required:'请选择年龄、水平及学习目标。',kid:'儿童英语',kidDesc:'适合 3–12 岁的英语游戏、故事与学习课程。',continue:'继续儿童课程',setup:'打开儿童专区',edit:'制定计划',editPlan:'编辑计划',close:'关闭',back:'返回',localOnly:'学习偏好仅存储在此设备。',parentEdit:'编辑孩子的学习计划'}
+  };
+  const icon=(kind)=>kind==='parent'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M2.7 20v-2.5a5.3 5.3 0 0 1 10.6 0V20m1.5 0v-1.4a3.8 3.8 0 0 1 7 0V20"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.7"/><path d="M4.8 21v-2.4a7.2 7.2 0 0 1 14.4 0V21"/></svg>';
+  const uid=()=>{try{return vipProgressVerifiedUID()||''}catch{return ''}};
+  const key=(u)=>'vip.learning-family.v1:uid:'+encodeURIComponent(u);
+  const language=()=>{try{return vipLearnerRead()?.language==='zh'||String(navigator.language||'').startsWith('zh')?'zh':'en'}catch{return 'en'}};
+  function read(){const u=uid();if(!u)return null;try{const p=JSON.parse(localStorage.getItem(key(u))||'null');return p?.kind==='adult'?{kind:'adult'}:p?.kind==='parent'&&tiers.includes(p.age)&&abilities.includes(p.ability)&&goals.includes(p.goal)&&langs.includes(p.support)?p:null}catch{return null}}
+  function write(u,p){if(!u||u!==uid())return false;try{localStorage.setItem(key(u),JSON.stringify(p));return true}catch{return false}}
+  function clearMarker(u){try{localStorage.removeItem(vipLearnerSignupMarker(u))}catch{}}
+  function visibleModal(){const m=document.getElementById('modalBackdrop');return !!m&&!m.classList.contains('hidden')}
+  function enterKids(p){
+    const u=uid();if(p&&(!u||read()?.kind!=='parent'))return;
+    if(p?.age==='13-17'){state.activeTab='path';renderApp({force:true});baseOpen();return}
+    // Keep completed work and locks. Never grant an unlocked chapter for a new preference.
+    if(p){const target=p.ability==='new'?0:p.ability==='words'?1:p.ability==='phrases'?3:6;
+      let best=0;try{for(let i=0;i<=target;i++)if(isKidsChapterUnlocked(i))best=i}catch{}
+      window._kidsActiveChapterIdx=best;
+    }
+    window._kidTab='map';window._kidGameView='menu';
+    closeModal();setWorkspaceTab('kids');
+  }
+  function shell(lang,step,content,onBack){
+    const t=copy[lang];activeFamilyUID=uid();
+    openModal('<section class="vip-settings-screen vip-family-setup" aria-label="'+esc(t.journey)+'"><div class="vip-inner-nav">'+(onBack?'<button type="button" class="vip-inner-icon" data-family-back aria-label="'+esc(t.back)+'">'+vipImmersiveIcon('back')+'</button>':'<span style="width:36px"></span>')+'<div class="vip-inner-heading"><strong>'+esc(t.journey)+'</strong></div><button type="button" class="vip-inner-icon" aria-label="'+esc(t.close)+'" onclick="closeModal()">'+vipIOSIcon('close')+'</button></div><div class="vip-settings-body vip-family-content"><div class="vip-family-progress" aria-hidden="true"><span class="is-active"></span><span class="'+(step===2?'is-active':'')+'"></span></div><div class="vip-family-language" role="group" aria-label="Language"><button data-family-lang="en" aria-pressed="'+(lang==='en')+'">English</button><button data-family-lang="zh" aria-pressed="'+(lang==='zh')+'">中文</button></div>'+content+'</div></section>');
+    document.querySelector('[data-family-back]')?.addEventListener('click',onBack||(()=>{}));
+  }
+  function bindLang(draw){document.querySelectorAll('[data-family-lang]').forEach(b=>b.addEventListener('click',()=>draw(b.dataset.familyLang)))}
+  function choose(lang=language()){
+    const u=uid();if(!u)return baseOpen.apply(this,arguments);
+    const t=copy[lang];
+    shell(lang,1,'<div class="vip-family-eyebrow">01 / 02</div><h1>'+esc(t.choose)+'</h1><p class="vip-family-intro">'+esc(t.chooseIntro)+'</p>'+['adult','parent'].map(kind=>'<button type="button" class="vip-family-role" data-family-role="'+kind+'"><span class="vip-family-symbol">'+icon(kind)+'</span><span class="vip-family-role-body"><strong>'+esc(t[kind])+'</strong><small>'+esc(t[kind+'Sub'])+'</small></span><span class="vip-family-chev" aria-hidden="true">›</span></button>').join('')+'<p class="vip-family-note">'+esc(t.localOnly)+'</p>');
+    bindLang(choose);
+    document.querySelector('[data-family-role=adult]').addEventListener('click',()=>{if(u===uid()){write(u,{kind:'adult'});baseOpen();const field=document.getElementById('vipLearnerLang');if(field&&field.value!==lang){field.value=lang;field.dispatchEvent(new Event('change'))}}});
+    document.querySelector('[data-family-role=parent]').addEventListener('click',()=>parentPlan(lang));
+  }
+  function parentPlan(lang=language(),draft=read()?.kind==='parent'?read():null){
+    const u=uid();if(!u)return;
+    const p={age:draft?.age||'',ability:draft?.ability||'',goal:draft?.goal||'',support:draft?.support||lang};
+    const t=copy[lang];
+    const radios=(name,values,labels,title)=>'<fieldset class="vip-family-question"><legend>'+esc(title)+'</legend><div class="vip-family-choices">'+values.map((v,i)=>'<label class="vip-family-choice"><input type="radio" required name="'+name+'" value="'+v+'" '+(p[name]===v?'checked':'')+'><span>'+esc(labels[i])+'</span></label>').join('')+'</div></fieldset>';
+    shell(lang,2,'<div class="vip-family-eyebrow">02 / 02</div><h1>'+esc(t.plan)+'</h1><p class="vip-family-intro">'+esc(t.planIntro)+'</p><form id="vipFamilyPlanForm">'+radios('age',tiers,t.ageLabels,t.age)+radios('ability',abilities,t.abilityLabels,t.ability)+radios('goal',goals,t.goalLabels,t.goal)+'<div class="vip-family-question"><label for="vipFamilySupport">'+esc(t.support)+'</label><select class="vip-family-select" id="vipFamilySupport" name="support">'+langs.map((v,i)=>'<option value="'+v+'" '+(p.support===v?'selected':'')+'>'+esc(t.languageLabels[i])+'</option>').join('')+'</select></div><p class="vip-family-note" id="vipFamilyTeen" '+(p.age==='13-17'?'':'hidden')+'>'+esc(t.teen)+'</p><p class="vip-family-note">'+esc(t.note)+'</p><p id="vipFamilyStatus" class="vip-family-status" role="status"></p><button type="submit" class="vip-family-submit">'+esc(t.save)+'</button></form>',()=>choose(lang));
+    const f=document.getElementById('vipFamilyPlanForm');
+    function getDraft(){const d=new FormData(f);return {age:d.get('age')||'',ability:d.get('ability')||'',goal:d.get('goal')||'',support:d.get('support')||lang}}
+    bindLang(next=>parentPlan(next,getDraft()));
+    f.addEventListener('change',()=>{document.getElementById('vipFamilyTeen').hidden=getDraft().age!=='13-17'});
+    f.addEventListener('submit',e=>{e.preventDefault();if(u!==uid())return;
+      const d=getDraft(),status=document.getElementById('vipFamilyStatus');
+      if(!tiers.includes(d.age)||!abilities.includes(d.ability)||!goals.includes(d.goal)||!langs.includes(d.support)){status.textContent=t.required;return}
+      const record={kind:'parent',...d};if(!write(u,record)){status.textContent=t.saveFailed;return}clearMarker(u);enterKids(record);
+    });
+  }
+  // Never leave a previous account's local family preferences in a closed modal.
+  closeModal=function(){
+    const form=document.querySelector('#modalContent .vip-family-setup'),result=baseClose.apply(this,arguments);
+    if(form&&form.isConnected)form.remove();activeFamilyUID='';return result;
+  };
+  renderApp=function(){
+    if(activeFamilyUID&&activeFamilyUID!==uid())closeModal();return baseRender.apply(this,arguments);
+  };
+  // Existing profiles and progress are left intact. For a new verified account the
+  // original adult placement still runs, but only after the role choice.
+  vipOpenLearnerPlan=function(){
+    const family=read();if(family?.kind==='parent')return family.age==='13-17'?baseOpen.apply(this,arguments):parentPlan();
+    if(family?.kind==='adult'||vipLearnerRead()||!uid())return baseOpen.apply(this,arguments);
+    return choose();
+  };
+  vipLearnerMaybeAutoSetup=function(){
+    const u=uid();if(!u||read()?.kind==='parent'||vipLearnerRead()||visibleModal()||vipLearnerSignupOffered.has(u))return;
+    let marked=false;
+    try{marked=localStorage.getItem(vipLearnerSignupMarker(u))==='1'}catch{}
+    // Social signup can be identified by Firebase's own first-login metadata.
+    const user=typeof fbAuth!=='undefined'&&fbAuth?.currentUser;
+    const creation=Date.parse(user?.metadata?.creationTime||''),last=Date.parse(user?.metadata?.lastSignInTime||'');
+    const justCreated=Number.isFinite(creation)&&Number.isFinite(last)&&Math.abs(last-creation)<60000&&Date.now()-creation>=0&&Date.now()-creation<15*60000;
+    if(!marked&&!justCreated)return;
+    vipLearnerSignupOffered.add(u);vipOpenLearnerPlan();
+  };
+  // Use the parent's account-local age preference while keeping the existing
+  // kidsProgress object and chapter state untouched by this new setup.
+  getKidAgeBand=function(){const p=read();return p?.kind==='parent'&&tiers.slice(0,3).includes(p.age)?p.age:baseBand.apply(this,arguments)};
+  setKidAgeBand=function(band){
+    const p=read(),u=uid();if(p?.kind!=='parent'||!tiers.slice(0,3).includes(band))return baseSetBand.apply(this,arguments);
+    if(!write(u,{...p,age:band}))return;
+    window._kidsActiveChapterIdx=0;renderApp({force:true});
+  };
+  window.vipFamilyOpenKids=function(){
+    const p=read();if(p?.kind==='parent'&&p.age==='13-17')return parentPlan();
+    if(uid()&&p?.kind!=='parent')return parentPlan();
+    return enterKids(p);
+  };
+  window.vipFamilyEditPlan=function(){if(uid())return parentPlan();return enterKids(null)};
+  vipMobileLearn=function(){
+    const result=baseLearn.apply(this,arguments);if(!vipIsPhone()||state.role==='guest')return result;
+    const p=read(),t=copy[language()],canEdit=!!uid(),parent=p?.kind==='parent'&&p.age!=='13-17';
+    const card='<section class="vip-family-entry" aria-label="'+esc(t.kid)+'"><div class="vip-family-entry-top"><div class="vip-family-entry-icon">'+icon('parent')+'</div><div><h2 class="vip-family-entry-title">'+esc(t.kid)+'</h2><p class="vip-family-entry-subtitle">'+esc(t.kidDesc)+'</p></div></div><div class="vip-family-entry-actions"><button type="button" class="family-launch" onclick="vipFamilyOpenKids()">'+esc(parent?t.continue:t.setup)+'</button>'+(canEdit?'<button type="button" class="family-edit" onclick="vipFamilyEditPlan()">'+esc(parent?t.editPlan:t.edit)+'</button>':'')+'</div></section>';
+    return result.replace(/<\/header>/,'</header>'+card);
+  };
+  openParentSettingsModal=function(){
+    const out=baseParentSettings.apply(this,arguments);if(!uid())return out;
+    const host=document.getElementById('modalContent')?.firstElementChild;if(!host)return out;
+    const button=document.createElement('button');button.type='button';button.textContent=copy[language()].parentEdit;button.className='vip-family-submit';button.style.maxWidth='100%';button.onclick=()=>parentPlan();
+    const h=host.firstElementChild;if(h)h.insertAdjacentElement('afterend',button);else host.prepend(button);return out;
+  };
+  completeStudentLogin=async function(){
+    const out=await baseLogin.apply(this,arguments),p=read();
+    if(p?.kind==='parent'&&p.age!=='13-17'&&state.activeTab==='path'&&!visibleModal())enterKids(p);
+    return out;
+  };
+  // Kept deliberately read-only; profile data cannot be accessed without the
+  // current account's matching, verified Firebase identity.
+  window.vipFamilyCurrentPlan=read;
+})();
+</script>
+
+<script>window.VIP_TRANSLATOR_ENDPOINT_ENABLED=true;</script>
+<style id="vip-translator-v2-style">
+.vip-translator-v2{--tx-ink:var(--vip-ink,#182323);--tx-muted:var(--vip-muted,#6d7774);--tx-card:var(--vip-surface,#fff);--tx-line:var(--vip-outline,#e2e9e6);--tx-fill:var(--vip-control,#f1f5f2);--tx-accent:#357850;max-width:840px;margin:0 auto;padding:2px 0 18px;display:grid;gap:12px;color:var(--tx-ink);font-family:inherit}
+.dark-mode .vip-translator-v2{--tx-ink:var(--vip-ink,#f2f6f4);--tx-muted:var(--vip-muted,#a2b0a9);--tx-card:var(--vip-surface,#1b2421);--tx-line:var(--vip-outline,#35453d);--tx-fill:var(--vip-control,#25312a);--tx-accent:#84d69c}
+.vip-translator-v2 *{box-sizing:border-box}
+.vip-translator-v2 h2,.vip-translator-v2 p,.vip-translator-v2 h3{margin:0;color:inherit}
+.vip-translator-v2 .tx-intro{font-size:13px;color:var(--tx-muted);line-height:1.5}
+.vip-translator-v2 .tx-title{font-size:24px;font-weight:760;letter-spacing:-.035em;margin:0 0 4px}
+.vip-translator-v2 .tx-panel{border:1px solid var(--tx-line);background:var(--tx-card);border-radius:20px;overflow:hidden;padding:15px;display:grid;gap:12px}
+.vip-translator-v2 .tx-languages{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end;gap:7px}
+.vip-translator-v2 label{font-size:12px;font-weight:650;color:var(--tx-muted)}
+.vip-translator-v2 select{appearance:auto;width:100%;min-width:0;max-width:100%;border:0;border-radius:12px;background:var(--tx-fill);color:var(--tx-ink);font:inherit;font-size:15px;min-height:44px;padding:9px;display:block;margin-top:5px}
+.vip-translator-v2 button{font-family:inherit;border:0;color:inherit;cursor:pointer;min-height:42px;font-size:14px;font-weight:650;line-height:1.1;touch-action:manipulation}
+.vip-translator-v2 button:disabled{color:var(--tx-muted);cursor:default;opacity:.65}
+.vip-translator-v2 .tx-icon{width:44px;min-width:44px;border-radius:22px;background:var(--tx-fill);font-size:21px}
+.vip-translator-v2 .tx-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vip-translator-v2 .tx-text{width:100%;border:0;resize:vertical;min-height:126px;max-height:290px;border-radius:13px;background:var(--tx-fill);color:var(--tx-ink);padding:13px;line-height:1.55;font:inherit;font-size:16px;outline-offset:2px}
+.vip-translator-v2 .tx-small{font-size:12px;color:var(--tx-muted);line-height:1.45}
+.vip-translator-v2 .tx-primary{min-height:48px;width:100%;background:#247044;color:#fff;border-radius:14px;font-size:16px;font-weight:720}
+.vip-translator-v2 .tx-mini{background:var(--tx-fill);border-radius:12px;padding:10px 13px}
+.vip-translator-v2 .tx-output{white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px;line-height:1.6;font-size:18px;font-weight:550}
+.vip-translator-v2 .tx-status{font-size:13px;line-height:1.45;color:var(--tx-muted)}
+.vip-translator-v2 .tx-consent{display:flex;align-items:flex-start;gap:10px;color:var(--tx-ink);font-size:13px;line-height:1.5;padding:11px;background:var(--tx-fill);border-radius:12px}
+.vip-translator-v2 .tx-consent input{flex:0 0 20px;width:20px;height:20px;accent-color:#247044;margin:1px 0 0}
+.vip-translator-v2 .tx-history{border:0;background:none;color:var(--tx-muted);text-decoration:none;font-size:12px}
+@media(max-width:767px){.vip-translator-v2{padding:0 0 18px;gap:12px}.vip-translator-v2 .tx-title{font-size:22px}.vip-translator-v2 .tx-panel{padding:13px;border-radius:19px}.vip-translator-v2 .tx-output{font-size:17px}.vip-translator-v2 .tx-languages{gap:6px}}
+</style>
+<script id="vip-translator-v2">
+(()=>{
+'use strict';
+const CODES='af am ar ast az ba be bg bn br bs ca ceb cs cy da de el en es et fa ff fi fr fy ga gd gl gu ha he hi hr ht hu hy id ig ilo is it ja jv ka kk km kn ko lb lg ln lo lt lv mg mk ml mn mr ms my ne nl no ns oc or pa pl ps pt ro ru sd si sk sl so sq sr ss su sv sw ta th tl tn tr uk ur uz vi wo xh yi yo zh zu'.split(' ');
+const TIPS={en:'English',zh:'Chinese (中文)',ur:'Urdu (اردو)',ps:'Pashto (پښتو)',ar:'Arabic (العربية)',ja:'Japanese (日本語)',ko:'Korean (한국어)',hi:'Hindi (हिन्दी)'};
+const names=(()=>{try{return new Intl.DisplayNames(['en'],{type:'language'})}catch{return null}})();
+const label=c=>TIPS[c]||names?.of(c)||c;
+const ordered=CODES.slice().sort((a,b)=>label(a).localeCompare(label(b)));
+const SAMPLE='I want to improve my English speaking so I can get a better job.';
+const PHRASES=[
+  {en:SAMPLE,zh:'我想提高我的英语口语水平，以便找到一份更好的工作。',ur:'میں اپنی انگریزی بولنے کی صلاحیت بہتر کرنا چاہتا ہوں تاکہ مجھے بہتر نوکری مل سکے۔',es:'Quiero mejorar mi inglés hablado para conseguir un trabajo mejor.',fr:'Je veux améliorer mon anglais oral pour trouver un meilleur emploi.',ar:'أريد تحسين مهارتي في التحدث باللغة الإنجليزية حتى أتمكن من الحصول على وظيفة أفضل.',de:'Ich möchte mein gesprochenes Englisch verbessern, damit ich eine bessere Arbeit finden kann.',ja:'もっと良い仕事に就けるように、英語のスピーキング力を伸ばしたいです。',ko:'더 좋은 직장을 얻을 수 있도록 영어 말하기 실력을 향상시키고 싶어요.',hi:'मैं अपनी अंग्रेज़ी बोलने की क्षमता सुधारना चाहता हूँ ताकि मुझे बेहतर नौकरी मिल सके।'},
+  {en:'Hello',zh:'你好',ur:'السلام علیکم',es:'Hola',fr:'Bonjour',ar:'مرحبًا',de:'Hallo',ja:'こんにちは',ko:'안녕하세요',hi:'नमस्ते'},
+  {en:'Thank you',zh:'谢谢',ur:'شکریہ',es:'Gracias',fr:'Merci',ar:'شكرًا',de:'Danke',ja:'ありがとう',ko:'감사합니다',hi:'धन्यवाद'},
+  {en:'Nice to meet you.',zh:'很高兴认识你。',ur:'آپ سے مل کر خوشی ہوئی۔',es:'Mucho gusto.',fr:'Ravi de vous rencontrer.',ar:'سعيد بلقائك.',de:'Schön, Sie kennenzulernen.',ja:'はじめまして。',ko:'만나서 반가워요.',hi:'आपसे मिलकर खुशी हुई।'},
+  {en:'Please speak slowly.',zh:'请说慢一点。',ur:'براہ کرم آہستہ بولیں۔',es:'Por favor, hable despacio.',fr:'Parlez lentement, s’il vous plaît.',ar:'من فضلك، تحدث ببطء.',de:'Bitte sprechen Sie langsam.',ja:'ゆっくり話してください。',ko:'천천히 말해 주세요.',hi:'कृपया धीरे बोलिए।'},
+  {en:'I do not understand.',zh:'我不明白。',ur:'مجھے سمجھ نہیں آئی۔',es:'No entiendo.',fr:'Je ne comprends pas.',ar:'لا أفهم.',de:'Ich verstehe nicht.',ja:'分かりません。',ko:'이해하지 못했어요.',hi:'मुझे समझ नहीं आया।'}
+];
+const norm=x=>String(x||'').trim().replace(/\s+/g,' ').toLocaleLowerCase().replace(/[.!?。！？]+$/u,'');
+const esc91=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const onlineOn=()=>window.VIP_TRANSLATOR_ENDPOINT_ENABLED===true;
+const endpoint='https://vip-academy-translation.mazzam1065.workers.dev/translate';
+function identity(){try{return typeof vipPersonalIdentity==='function'?vipPersonalIdentity():null}catch{return null}}
+function knownChild(){try{const p=typeof vipLearnerRead==='function'?vipLearnerRead():null,family=typeof window.vipFamilyCurrentPlan==='function'?window.vipFamilyCurrentPlan():null;return Boolean(family?.kind==='parent'||['u13','13to17','child','minor'].includes(p?.age)||document.body.classList.contains('kid-mode-active')||state.activeTab==='kids'||state.currentUser?.isChild||window.vipKidsProfileActive===true)}catch{return true}}
+let session=null,requestNumber=0,controller=null;
+function key(){const i=identity(),v=i?.verified;return v&&v.uid?'uid:'+v.uid:i?.key?'session:'+i.key:'guest'}
+function storageKey(){return !session?.id?.startsWith('uid:')?null:'vip-translator-v2.cache:'+session.id}
+function ensure(){let id=key();if(!session||id!==session.id){requestNumber++;controller?.abort();let prior=[];try{if(id.startsWith('uid:'))prior=JSON.parse(localStorage.getItem('vip-translator-v2.cache:'+id)||'[]');if(!Array.isArray(prior))prior=[]}catch{}session={id,source:'en',target:'zh',input:SAMPLE,output:'',status:'',kind:'',busy:false,consent:false,cache:prior.slice(0,50),upgrade:''}}return session}
+function save(s,text,source,target,out){if(s!==session||s.id!==key())return;const cacheKey=[source,target,text].join('\u001e');s.cache=[{key:cacheKey,out},...s.cache.filter(i=>i.key!==cacheKey)].slice(0,50);try{const k=storageKey();if(k)localStorage.setItem(k,JSON.stringify(s.cache))}catch{}}
+function cached(s,t,f,to){return s.cache.find(i=>i.key===[f,to,t].join('\u001e'))?.out}
+function sensitive(t){return /(?:[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b\d(?:[\s().-]*\d){6,}\b|password|passcode|passport|credit card|身份证|密码|银行卡|电话|住址)/iu.test(t)}
+function get(id){return document.querySelector('[data-vtr="'+id+'"]')}
+function show(){if(!get('root'))return;let s=ensure();get('result').textContent=s.output||'Your translation appears here.';get('result').setAttribute('dir','auto');get('kind').textContent=s.kind||label(s.target);get('status').textContent=s.status||'Choose two languages and translate.';get('translate').disabled=s.busy||!s.input.trim()||s.source===s.target;get('translate').textContent=s.busy?'Translating…':'Translate';get('copy').disabled=!s.output;get('listen').disabled=!s.output||s.target!=='en';get('listen').title=s.target==='en'?'Listen in English':'Dedicated audio is not available for this language';get('counter').textContent=s.input.length+'/1000';get('upgrade-output').textContent=s.upgrade;get('upgrade').disabled=s.busy||s.source!=='en'||!s.input.trim();get('clear-history').disabled=!s.cache.length;}
+function reset(){let s=ensure();requestNumber++;controller?.abort();s.output='';s.kind='';s.status='';s.upgrade='';s.busy=false;s.consent=false;if(get('consent'))get('consent').checked=false;return s}
+function language(code){return CODES.includes(code)}
+window.vipTranslatorChange=(field,value)=>{if(!['source','target'].includes(field)||!language(value))return;const s=reset();s[field]=value;show()};
+window.vipTranslatorInput=value=>{const s=reset();s.input=String(value).slice(0,1000);show()};
+window.vipTranslatorClear=()=>{const s=reset();s.input='';if(get('input'))get('input').value='';show()};
+window.vipTranslatorSwap=()=>{const s=ensure(),translated=s.output;reset();[s.source,s.target]=[s.target,s.source];s.input=translated||'';get('source').value=s.source;get('target').value=s.target;get('input').value=s.input;show()};
+window.vipTranslatorConsent=v=>{const s=ensure();s.consent=Boolean(v)};
+window.vipTranslatorCopy=async()=>{const s=ensure();if(!s.output)return;try{await navigator.clipboard.writeText(s.output);s.status='Copied.'}catch{s.status='Select the translated text and copy it.'}show()};
+window.vipTranslatorListen=()=>{let s=ensure();if(s.target!=='en'||!s.output)return;if(typeof speakCrystalClear==='function')speakCrystalClear(s.output);else{s.status='English audio is unavailable.';show()}};
+window.vipTranslatorClearHistory=()=>{const s=ensure();s.cache=[];try{const k=storageKey();if(k)localStorage.removeItem(k)}catch{}s.status='Saved translations cleared on this device.';show()};
+function nativePair(a,b){return{sourceLanguage:a,targetLanguage:b}}
+function timed(p,ms){let timer;return Promise.race([p,new Promise(resolve=>timer=setTimeout(()=>resolve(null),ms))]).finally(()=>clearTimeout(timer))}
+async function browserTranslate(t,f,to){const api=window.Translator;if(!api||typeof api.availability!=='function'||typeof api.create!=='function')return null;let tr;try{const n=nativePair(f,to);const status=await timed(api.availability(n),1500);if(status!=='available')return null;tr=await timed(api.create(n),3000);if(!tr)return null;return (await timed(tr.translate(t),8000))?.trim()||null}catch{return null}finally{try{tr?.destroy()}catch{}}}
+function validResult(out,t){return typeof out==='string'&&out.trim()&&out.length<=12000&&norm(out)!==norm(t)&&!/^\[[^\]]+\]:/u.test(out)}
+window.runAiTranslate=async()=>{
+  const s=ensure(),t=s.input.trim(),f=s.source,to=s.target;
+  if(s.busy||!t||f===to)return;
+  const n=++requestNumber;
+  const current=()=>n===requestNumber&&session===s&&s.id===key();
+  function finish(out,kind,message){if(!current())return;s.output=out||'';s.kind=kind||'';s.status=message;s.busy=false;show()}
+  const phrase=PHRASES.find(p=>p[f]&&norm(p[f])===norm(t)&&p[to]);
+  if(phrase){finish(phrase[to],'Offline phrasebook','Available on this device without network access.');return}
+  const prev=cached(s,t,f,to);
+  if(prev){finish(prev,'Saved translation','Previously translated and saved on this device.');return}
+  s.busy=true;s.output='';s.status='Checking on-device translation…';s.kind='';show();
+  const local=await browserTranslate(t,f,to);
+  if(!current())return;
+  if(validResult(local,t)){if(!sensitive(t))save(s,t,f,to,local);finish(local,'On-device translation','Translated on this device.');return}
+  if(!navigator.onLine){finish('','','Offline: this sentence is not in the built-in or saved translations.');return}
+  if(!onlineOn()){finish('','','General translation is currently unavailable. Built-in and saved phrases still work offline.');return}
+  if(knownChild()){finish('','','Online translation is not available in Kids mode. Ask a parent or teacher for help.');return}
+  const auth=identity()?.verified;
+  if(!auth?.uid||!auth.emailVerified){finish('','','Sign in with a verified adult account for online translation.');return}
+  if(sensitive(t)){finish('','','Remove personal or sensitive details before online translation.');return}
+  if([...t].length>500){finish('','','Online translation supports up to 500 characters at a time.');return}
+  if(!s.consent){finish('','','Confirm below that this is non-sensitive learning text before translating online.');return}
+  s.consent=false;if(get('consent'))get('consent').checked=false;
+  controller=new AbortController();const activeController=controller,timer=setTimeout(()=>activeController.abort(),16000);
+  s.status='Translating online…';show();
+  try{
+    const token=await auth.getIdToken();
+    if(!current())return;
+    const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},credentials:'omit',referrerPolicy:'no-referrer',signal:activeController.signal,body:JSON.stringify({text:t,source_lang:f,target_lang:to})});
+    if(!current())return;
+    if(!r.ok){const e=await r.json().catch(()=>({}));finish('','',r.status===429||/free translation capacity/i.test(e.error||'')?'Free translation capacity is used up. Try again after the daily reset.':'Online translation unavailable. Try again later.');return}
+    const d=await r.json(),out=d?.translated_text?.trim();
+    if(!validResult(out,t)||d?.source_lang!==f||d?.target_lang!==to){finish('','','No valid translation was returned. Try a different sentence.');return}
+    save(s,t,f,to,out);finish(out,'Online translation','Saved on this device for offline access.');
+  }catch{finish('','','Online translation unavailable. Try again later.')}finally{clearTimeout(timer)}
+};
+window.runAiC1Upgrade=()=>{const s=ensure();s.upgrade=s.source==='en'&&norm(s.input)===norm(SAMPLE)?'Offline example: I aim to improve my spoken English to broaden my career prospects.':'Advanced rewriting is unavailable until a dedicated language-model service is connected. No result has been guessed.';show()};
+function opts(c){return ordered.map(x=>'<option value="'+x+'"'+(x===c?' selected':'')+'>'+esc91(label(x))+'</option>').join('')}
+renderTranslatorModule=function(){
+ const s=ensure(),eligible=onlineOn()&&!knownChild(),status=s.status||'Choose two languages and translate.';
+ return '<section class="vip-translator-v2" data-vtr="root"><div><h2 class="tx-title">Translator</h2><p class="tx-intro">Understand a sentence, learn its meaning and save translations automatically on this device.</p></div>'
+ +'<div class="tx-panel"><div class="tx-languages"><label>From<select aria-label="Source language" data-vtr="source" onchange="vipTranslatorChange(\'source\',this.value)">'+opts(s.source)+'</select></label><button type="button" class="tx-icon" aria-label="Swap languages" onclick="vipTranslatorSwap()">⇄</button><label>To<select aria-label="Target language" data-vtr="target" onchange="vipTranslatorChange(\'target\',this.value)">'+opts(s.target)+'</select></label></div>'
+ +'<div class="tx-row"><label for="vip-tx-input">Your text</label><button type="button" class="tx-history" onclick="vipTranslatorClear()">Clear</button></div><textarea id="vip-tx-input" data-vtr="input" aria-label="Text to translate" class="tx-text" dir="auto" maxlength="1000" spellcheck="false" oninput="vipTranslatorInput(this.value)">'+esc91(s.input)+'</textarea><div class="tx-small tx-row"><span>Select the source language.</span><span data-vtr="counter">'+s.input.length+'/1000</span></div>'
+ +(eligible?'<label class="tx-consent"><input type="checkbox" data-vtr="consent" onchange="vipTranslatorConsent(this.checked)" '+(s.consent?'checked':'')+'><span>I am an adult or parent, and this is non-sensitive learning text. If on-device translation is unavailable, this text and language pair will be sent to VIP Academy’s Cloudflare translation service using my verified account token. Online use may be limited. Do not enter private information.</span></label>':'')
+ +'<button type="button" data-vtr="translate" class="tx-primary" onclick="runAiTranslate()" '+(s.busy||!s.input.trim()||s.source===s.target?'disabled':'')+'>'+(s.busy?'Translating…':'Translate')+'</button></div>'
+ +'<div class="tx-panel"><div class="tx-row"><label data-vtr="kind">'+esc91(s.kind||label(s.target))+'</label><div class="tx-row"><button type="button" class="tx-mini" data-vtr="copy" onclick="vipTranslatorCopy()" '+(!s.output?'disabled':'')+'>Copy</button><button type="button" class="tx-mini" data-vtr="listen" onclick="vipTranslatorListen()" '+(!s.output||s.target!=='en'?'disabled':'')+' title="'+(s.target==='en'?'Listen in English':'Dedicated audio is not available for this language')+'">Listen</button></div></div><p class="tx-output" data-vtr="result" dir="auto">'+esc91(s.output||'Your translation appears here.')+'</p><p class="tx-status" data-vtr="status" role="status" aria-live="polite">'+esc91(status)+'</p></div>'
+ +'<div class="tx-panel"><div class="tx-row"><label>English improvement</label><button type="button" class="tx-mini" data-vtr="upgrade" onclick="runAiC1Upgrade()" '+(s.busy||s.source!=='en'||!s.input.trim()?'disabled':'')+'>Improve phrasing</button></div><p class="tx-small" data-vtr="upgrade-output">'+esc91(s.upgrade)+'</p></div>'
+ +'<div class="tx-small">Built-in phrases and saved results work offline. Other translations require a supported on-device engine or the verified online service. Language availability varies; language audio is currently English only. No manual language downloads.</div><button type="button" class="tx-history" data-vtr="clear-history" onclick="vipTranslatorClearHistory()" '+(!s.cache.length?'disabled':'')+'>Clear saved translations</button></section>';
+};
 })();
 </script>
 
