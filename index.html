@@ -24,8 +24,13 @@
  window.vipSetStatusChrome=function(color,dark){
    if(!colors.has(color))return;
    const root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
-   root.dataset.vipChrome=dark?'dark':'light';root.style.setProperty('--vip-status-fill',color);
-   if(matchMedia('(max-width:767px)').matches)root.style.setProperty('background-color',color,'important');else root.style.removeProperty('background-color');
+   const nextChrome=dark?'dark':'light', mobile=matchMedia('(max-width:767px)').matches;
+   if(root.dataset.vipChrome!==nextChrome)root.dataset.vipChrome=nextChrome;
+   if(root.style.getPropertyValue('--vip-status-fill')!==color)root.style.setProperty('--vip-status-fill',color);
+   if(mobile){if(root.style.getPropertyValue('background-color')!==color && root.style.backgroundColor!==color){
+     // CSSOM may return a normalized rgb() value; avoid writing the same declaration.
+     if(root.dataset.vipPaintColor!==color){root.style.setProperty('background-color',color,'important');root.dataset.vipPaintColor=color;}
+   }}else if(root.style.getPropertyValue('background-color')){root.style.removeProperty('background-color');delete root.dataset.vipPaintColor;}
    if(meta&&meta.content!==color)meta.content=color;
    try{if(window.parent!==window&&typeof window.parent.vipSetOuterChrome==='function')window.parent.vipSetOuterChrome(color,Boolean(dark))}catch{}
  };
@@ -34,7 +39,23 @@
  window.vipSetStatusChrome(dark?'#151917':'#f9f9f8',dark);
 })();
 </script>
+<meta name="vip-app-version" content="2.0.1">
+<meta name="vip-app-build" content="1231.9">
 <title>VIP English Academy 2.0.1</title>
+<style id="vip-software-update-styles">
+.vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
+.vip-release-card{border:1px solid rgba(125,125,125,.18);background:rgba(125,125,125,.06);border-radius:16px;padding:20px 18px;display:grid;gap:8px}
+.vip-release-kicker{font-size:12px;font-weight:700;color:inherit;opacity:.64;text-transform:uppercase;letter-spacing:.06em}
+.vip-release-name{font-size:24px;line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:0}
+.vip-release-info{font-size:14px;margin:0;opacity:.72;line-height:1.6}
+.vip-release-status{font-size:14px;line-height:1.6;margin:0;color:inherit}
+.vip-release-actions{display:grid;gap:9px}
+.vip-release-actions button{padding:13px;border-radius:13px;font-size:15px;font-weight:700;width:100%;min-height:45px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:none;transform:none!important}
+.vip-release-actions button:disabled{opacity:.64;cursor:default}
+.vip-release-actions button[hidden]{display:none!important}
+.vip-release-actions .vip-release-check{background:#58cc02;color:#101b08}
+.vip-release-actions .vip-release-reload{color:inherit;background:rgba(125,125,125,.10)}
+</style>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Firebase Compat SDKs (App + Firestore + Auth + Analytics) for Permanent Cloud Sync -->
@@ -2114,6 +2135,48 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 #vipVideoGrid .vip-video-thumb img{display:block;opacity:1;animation:none!important;transition:none!important}
 #vipVideoGrid .vip-real-video{animation:none!important}
 </style>
+<style id="vip-repeat-tap-stability-1231-9">
+@media(max-width:767px){
+ /* On modern touch screens, navigation changes only when the selection changes.
+    Keep fixed chrome and buttons at their normal size across repeated taps. */
+ body.vip-mobile-shell :is(#appContainer,#vipTopBar,nav.vip-root-dock,#modalContent,#vipWatchPage) :is(button,[role="button"],[role="switch"],summary){
+   -webkit-tap-highlight-color:transparent!important;
+   animation:none!important;transition:none!important;
+ }
+ body.vip-mobile-shell :is(#appContainer,#vipTopBar,nav.vip-root-dock,#modalContent,#vipWatchPage) :is(button,[role="button"],[role="switch"],summary):active:not(:disabled){
+   transform:none!important;opacity:1!important;filter:none!important;
+ }
+ body.vip-mobile-shell #appContainer,body.vip-mobile-shell #modalContent,body.vip-mobile-shell #vipWatchPage,
+ body.vip-mobile-shell nav.vip-root-dock,body.vip-mobile-shell #vipTopBar{animation:none!important;transition:none!important}
+ body.vip-mobile-shell :is(.vip-video-personal,.vip-video-chips,.vip-study-levels,.vip-inner-seg) button:focus:not(:focus-visible){outline:none!important}
+ body.vip-mobile-shell :is(.vip-video-room,.vip-screen,.vip-study-course,.vip-settings-screen,.vip-lesson-screen,.vip-reader-screen){animation:none!important}
+ /* No translucent repaint on filter chips; retain the existing selected palette. */
+}
+</style>
+<style id="vip-real-inbox">
+.vip-inbox-screen #vipInboxBody{max-width:720px;margin:0 auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.vip-inbox-screen h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.vip-inbox-summary,.vip-inbox-itemhead{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.vip-inbox-summary p,.vip-inbox-item small,.vip-inbox-policy small{font-size:12px;opacity:.7;display:block;line-height:1.5}
+.vip-inbox-policy,.vip-inbox-item{border:1px solid rgba(128,128,128,.18);border-radius:18px;padding:15px;background:rgba(128,128,128,.055);display:flex;flex-direction:column;gap:9px}
+.vip-inbox-itemhead>div{flex:1;min-width:0}
+.vip-inbox-glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(88,204,2,.14);color:#58cc02;flex:none}
+.vip-inbox-glyph svg,.vip-inbox-empty svg{width:24px;height:24px}
+.vip-inbox-dot{width:8px;height:8px;background:#58cc02;border-radius:99px;flex:none}
+.vip-inbox-primary,.vip-inbox-link{min-height:42px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:750;white-space:normal;animation:none!important;transition:none!important}
+.vip-inbox-primary{background:#58cc02;color:#163400}
+.vip-inbox-link{align-self:flex-start;background:rgba(128,128,128,.1);color:inherit}
+.vip-inbox-empty{display:grid;justify-items:center;text-align:center;gap:12px;padding:42px 15px;opacity:.7}
+.vip-inbox-empty svg{width:37px;height:37px}
+#vipInboxCompose,.vip-inbox-response{display:flex;flex-direction:column;gap:13px}
+#vipInboxCompose label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700}
+#vipInboxCompose input:not([type=checkbox]),.vip-inbox-response textarea{padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent!important;color:inherit!important;width:100%;font-size:16px}
+#vipInboxCompose .vip-inbox-confirm{display:flex;flex-direction:row;align-items:center}
+.vip-inbox-inline{font-size:13px;color:#ef7067;margin:0}
+.vip-inbox-complete{font-weight:700;color:#58a925}
+@media(max-width:767px){.vip-inbox-screen #vipInboxBody{padding:12px 16px 24px}.vip-inbox-screen .vip-settings-body{overflow:auto}}
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -2854,9 +2917,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       strictPaymentVerify: true,
       privacyAcceptedAt: '',
       securityLogs: [],
-      notifications: [
-        { id: 'n-init-1', type: 'system', title: 'VIP Academy OS Ready', detail: 'Learning materials loaded. Explore the verified video catalog.', badge: 'info', time: 'Today', read: false }
-      ],
+      notifications: [],
       assignments: [
         { id: 'a1', title: 'Shadow 60s of "Master Procrastinator" & record voice note', track: 'L2', due: 'Thu, Dec 10', done: false },
         { id: 'a2', title: 'Complete 3-2-1 Reading Sheet on Atomic Habits Ch. 1', track: 'L1', due: 'Sat, Dec 12', done: true },
@@ -3396,6 +3457,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
             isApplyingRemote = false;
             updateCloudBadgeUI('Cloud Synced', 'connected');
+            vipReceivePublicInbox(remote);
             renderApp({fromCloud:true});
           } else if (state.role === 'owner') {
             academyRef.set(buildAcademyCloudPayload(), { merge: true })
@@ -3669,14 +3731,15 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       const regSel = document.getElementById('regionSelect');
       const controls = document.getElementById('headerUserControls');
 
-      if (brandEl) brandEl.textContent = state.academyName;
-      if (footerEl) footerEl.textContent = state.academyName;
-      if (regSel) regSel.value = state.region;
-      document.title = `${state.academyName} 2.0.1`;
+      if (brandEl && brandEl.textContent!==state.academyName) brandEl.textContent = state.academyName;
+      if (footerEl && footerEl.textContent!==state.academyName) footerEl.textContent = state.academyName;
+      if (regSel && regSel.value!==state.region) regSel.value = state.region;
+      if(document.title!==`${state.academyName} 2.0.1`)document.title = `${state.academyName} 2.0.1`;
       if (!controls) return;
+      let markup; const unread=vipInboxCount();
 
       if (state.role === 'guest') {
-        controls.innerHTML = `
+        markup = `
           <button type="button" onclick="openVipCodeModal()"
             class="hidden sm:inline-flex px-3 py-2 rounded-xl btn-duo-white text-xs font-extrabold cursor-pointer">
             🔑 VIP Invite Code
@@ -3687,9 +3750,8 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
           </button>
         `;
       } else if (state.role === 'owner') {
-        const unread = state.notifications.filter(n => !n.read).length;
-        controls.innerHTML = `
-          <button type="button" onclick="openSettingsModal('notifications')" aria-label="Inbox${unread>0?' ('+unread+' unread)':''}" title="Inbox"
+        markup = `
+          <button type="button" onclick="vipOpenInbox()" aria-label="Inbox${unread>0?' ('+unread+' unread)':''}" title="Inbox"
             class="vip-account-icon px-3 py-2 rounded-xl btn-duo-gold text-xs font-black cursor-pointer flex items-center gap-1.5">${vipHeaderIcon('inbox','🔔 Inbox'+(unread>0?' ('+unread+')':''),unread)}
           </button>
           <button type="button" onclick="openSettingsModal('account')" aria-label="Settings" title="Settings"
@@ -3701,17 +3763,19 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         const badgeText = state.role === 'teacher'
           ? '👩‍🏫 Teacher'
           : (state.unlocked ? '👑 VIP Student' : '🎁 7-Day Trial');
-        controls.innerHTML = `
+        markup = `
           <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E5F8D8] text-[#357A01] text-xs font-black">
             <span>${badgeText}:</span>
             <span>${esc(state.studentName)}</span>
           </span>
+          <button type="button" onclick="vipOpenInbox()" aria-label="Inbox${unread>0?' ('+unread+' unread)':''}" title="Inbox" class="vip-account-icon px-3 py-2 rounded-xl btn-duo-gold text-xs font-black cursor-pointer flex items-center gap-1.5">${vipHeaderIcon('inbox','Inbox'+(unread>0?' ('+unread+')':''),unread)}</button>
           <button type="button" onclick="openSettingsModal('account')" aria-label="Settings" title="Settings"
             class="vip-account-icon px-3 py-2 rounded-xl btn-duo-white text-xs font-extrabold cursor-pointer">${vipHeaderIcon('settings','⚙️ Settings')}</button>
           <button type="button" onclick="logoutUser()" aria-label="Log out" title="Log out"
             class="vip-account-icon px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-extrabold cursor-pointer">${vipHeaderIcon('logout','Log Out')}</button>
         `;
       }
+      if(controls._vipHeaderMarkup!==markup||!controls.childElementCount){controls.innerHTML=markup;controls._vipHeaderMarkup=markup;}
     }
 
     /*************************************************************************
@@ -5027,6 +5091,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
     ];
 
     function setWorkspaceTab(tabId) {
+      if(vipIsPhone()&&state.activeTab===tabId&&document.getElementById('appContainer')?.childElementCount)return;
       state.activeTab = tabId;
       saveState();
       renderApp();
@@ -6726,7 +6791,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-2xl font-black text-gray-900">Weekly 4-Part Homework Loop</h2>
+              <h2 class="text-2xl font-black text-gray-900">Weekly 4-Part Homework Loop</h2><button type="button" onclick="vipOpenInbox()" class="vip-inbox-link">Open homework inbox</button>
               <p class="text-xs sm:text-sm text-gray-500">Check off completed tasks or add new homework assignments.</p>
             </div>
             ${state.role === 'owner' || state.role === 'teacher' ? `
@@ -6764,36 +6829,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       }
     }
 
-    function openNewAssignmentModal() {
-      openModal(`
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-black text-gray-900">Assign New Homework</h2>
-          <button type="button" onclick="closeModal()" class="p-2 rounded-xl bg-gray-100 font-bold cursor-pointer">✕</button>
-        </div>
-        <form id="newAsgForm" class="space-y-3">
-          <input type="text" id="naTitle" required placeholder="Homework instructions..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm" />
-          <div class="grid grid-cols-2 gap-3">
-            <input type="text" id="naTrack" value="L2" placeholder="Track (L1–L4)" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm" />
-            <input type="text" id="naDue" value="Next Class" placeholder="Due Date" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3.5 rounded-2xl btn-duo-green text-sm font-black cursor-pointer">Publish Homework</button>
-        </form>
-      `);
-      document.getElementById('newAsgForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.assignments.unshift({
-          id: 'a-' + Date.now(),
-          title: document.getElementById('naTitle').value.trim(),
-          track: document.getElementById('naTrack').value.trim(),
-          due: document.getElementById('naDue').value.trim(),
-          done: false
-        });
-        saveState();
-        closeModal();
-        renderApp();
-        showToast('Homework published & synced!');
-      });
-    }
+    function openNewAssignmentModal() {if(state.role==='owner'){vipOpenInbox();vipInboxCompose();}else vipOpenInbox();}
 
     /*************************************************************************
      * MODULE 6: GOOGLE DOCS, NOTION, PERSONAL DRIVE & PROGRESS DOWNLOAD
@@ -7118,6 +7154,70 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
     }
 
     // Restored Complete Settings & Control Center Modal
+
+    function vipInstalledRelease() {
+      return {
+        version: document.querySelector('meta[name="vip-app-version"]').content,
+        build: document.querySelector('meta[name="vip-app-build"]').content
+      };
+    }
+    function vipSoftwareUpdateMarkup() {
+      const release = vipInstalledRelease();
+      const privateFrame = window.self !== window.top || location.protocol !== 'https:';
+      return `<section class="vip-release-screen" aria-label="Software update">
+        <div class="vip-release-card"><span class="vip-release-kicker">Installed version</span>
+        <h2 class="vip-release-name">VIP Academy ${esc(release.version)}</h2>
+        <p class="vip-release-info">Build <strong id="vipInstalledBuild">${esc(release.build)}</strong></p>
+        <p class="vip-release-info">New releases are published automatically. Checking for an update is optional and never changes your account or study progress.</p></div>
+        <div class="vip-release-card"><span class="vip-release-kicker">Update status</span>
+        <p id="vipReleaseStatus" class="vip-release-status" role="status">${privateFrame?'This private workspace loads the version supplied by the Academy. Close and reopen the workspace to receive an owner-published update.':'Check for an available release without refreshing or signing out.'}</p>
+        <div class="vip-release-actions">${privateFrame?'':`<button type="button" class="vip-release-check" onclick="vipCheckSoftwareUpdate(this)">Check for updates</button>
+        <button type="button" id="vipReleaseReload" class="vip-release-reload" hidden onclick="vipReloadUpdatedRelease(this)">Reload to update</button>`}</div>
+        </div></section>`;
+    }
+    function vipCompareRelease(a,b) {
+      for(const key of ['version','build']){
+        const x=a[key].split('.').map(Number),y=b[key].split('.').map(Number);
+        for(let i=0;i<Math.max(x.length,y.length);i++){
+          const diff=(x[i]||0)-(y[i]||0); if(diff) return Math.sign(diff);
+        }
+      } return 0;
+    }
+    async function vipCheckSoftwareUpdate(button) {
+      if(button.disabled || window.self!==window.top || location.protocol!=='https:')return;
+      const installed=vipInstalledRelease(),screen=button.closest('.vip-release-screen');
+      const status=screen.querySelector('#vipReleaseStatus'),reload=screen.querySelector('#vipReleaseReload');
+      button.disabled=true;reload.hidden=true;
+      status.textContent='Checking for an available release…';
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+      try {
+        // Ask only this same-origin HTML endpoint; omit query credentials and use
+        // a cache-buster so a stale CDN/mobile HTTP response is not mistaken for current.
+        const url=new URL(location.pathname,location.origin);
+        url.searchParams.set('__vip_update_check',String(Date.now()));
+        const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:controller.signal});
+        if(!response.ok || (response.url && new URL(response.url).origin!==location.origin))throw new Error('release check unavailable');
+        const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html');
+        const available={version:doc.querySelector('meta[name="vip-app-version"]')?.content,build:doc.querySelector('meta[name="vip-app-build"]')?.content};
+        const valid=v=>typeof v==='string' && /^\d{1,5}(?:\.\d{1,5}){1,3}$/.test(v);
+        if(!valid(available.version)||!valid(available.build))throw new Error('release info not supplied');
+        const result=vipCompareRelease(available,installed);
+        if(result>0){status.textContent='Available: '+available.version+' (build '+available.build+'). Reload when convenient.';reload.hidden=false;}
+        else if(result===0)status.textContent='You are running the latest published version.';
+        else status.textContent='The checked release is older than this installed build. Keep using this version.';
+      } catch {
+        status.textContent='Could not verify the latest release. Your installed version is unchanged. Try again when online.';
+      } finally {clearTimeout(timer);button.disabled=false;}
+    }
+    function vipReloadUpdatedRelease(button){
+      if(button.hidden || button.disabled || window.self!==window.top || location.protocol!=='https:')return;
+      button.disabled=true;
+      // Preserve the pathname, existing parameters, hash, browser storage and
+      // account session. The server will publish its current version normally.
+      const next=new URL(location.href);next.searchParams.set('__vip_release',String(Date.now()));
+      location.replace(next.href);
+    }
+
     function openSettingsModal(initialTab = 'account') {
       let t = vipIsPhone()&&initialTab==='account'?'root':initialTab;
       const isOwner = state.role === 'owner';
@@ -7162,17 +7262,21 @@ service cloud.firestore {
             { id: 'viplinks', label: '🔑 VIP Invite Links' },
             { id: 'integrations', label: '🔗 Zoom / Drive / Notion' },
             { id: 'notifications', label: '🔔 Inbox' },
-            { id: 'backup', label: '📦 Backup' }
+            { id: 'backup', label: '📦 Backup' },
+            { id: 'software', label: '↻ Software Update' }
           ]
         : [
             { id: 'account', label: '👤 Account' },
             { id: 'security', label: '🛡️ Privacy & Security' },
-            { id: 'backup', label: '📦 Drive & Backup' }
+            { id: 'backup', label: '📦 Drive & Backup' },
+            { id: 'software', label: '↻ Software Update' }
           ];
 
       function drawSettings() {
         let panel = '';
-        if (t === 'account') {
+        if (t === 'software') {
+          panel = vipSoftwareUpdateMarkup();
+        } else if (t === 'account') {
           panel = `
             <form id="setAccountForm" class="space-y-3 text-xs">
               ${isOwner ? `
@@ -7458,7 +7562,7 @@ service cloud.firestore {
         } else if (t === 'notifications') {
           panel = `
             <div class="space-y-2.5 max-h-[50vh] overflow-y-auto">
-              ${state.notifications.map(n => `
+              ${state.notifications.filter(n=>n.id!=='n-init-1').map(n => `
                 <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-xs space-y-2">
                   <div class="flex justify-between font-extrabold text-gray-900">
                     <span>${esc(n.title)}</span>
@@ -7478,14 +7582,14 @@ service cloud.firestore {
 
 
         if(vipIsPhone()){
-          const names={account:'Account',security:'Privacy & Security',cloud:'Firebase Cloud',qr:'Payments & QR codes',viplinks:'VIP invite links',integrations:'Connected services',notifications:'Inbox',backup:'Backup & Drive'};
-          const descriptions={account:'Your account and profile',security:'Privacy and protection',cloud:'Cloud connection and synchronization',qr:'Payment instructions',viplinks:'Manage private invitations',integrations:'Zoom, Drive and Notion',notifications:'Academy notifications',backup:'Back up and restore your progress'};
-          const icons={account:'profile',security:'settings',cloud:'settings',qr:'settings',viplinks:'settings',integrations:'settings',notifications:'inbox',backup:'books'};
+          const names={account:'Account',security:'Privacy & Security',cloud:'Firebase Cloud',qr:'Payments & QR codes',viplinks:'VIP invite links',integrations:'Connected services',notifications:'Inbox',backup:'Backup & Drive',software:'Software Update'};
+          const descriptions={account:'Your account and profile',security:'Privacy and protection',cloud:'Cloud connection and synchronization',qr:'Payment instructions',viplinks:'Manage private invitations',integrations:'Zoom, Drive and Notion',notifications:'Academy notifications',backup:'Back up and restore your progress',software:'Version, build and update status'};
+          const icons={account:'profile',security:'settings',cloud:'settings',qr:'settings',viplinks:'settings',integrations:'settings',notifications:'inbox',backup:'books',software:'settings'};
           openModal(`<div class="vip-settings-screen"><div class="vip-inner-nav">
             ${vipInnerBack(t==='root'?'closeModal()':"window._setSettingsTab('root')",t==='root'?'Back to app':'Back to Settings')}
             <div class="vip-inner-heading"><strong>${esc(t==='root'?'Settings':names[t]||'Settings')}</strong><small>${t==='root'?'VIP Academy':'Settings'}</small></div>
             <button type="button" aria-label="Close settings" class="vip-inner-icon" onclick="closeModal()">${vipIOSIcon('close')}</button>
-          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<section><h3 class="vip-section-label">Workspace</h3><div class="vip-panel vip-mobile-workspace-settings"><label for="vipMobileRegion">Region &amp; currency</label><select id="vipMobileRegion" onchange="changeRegion(this.value)">${Object.entries(REGIONS).map(([id,r])=>`<option value="${id}" ${id===state.region?'selected':''}>${esc(r.label)} (${esc(r.currency)})</option>`).join('')}</select><div style="font-size:12px;opacity:.75">Cloud: ${fbConnected?'Connected':'Local mode'}</div></div></section><p class="vip-build-caption">Version 2.0.1 · Mobile build 1231.7</p></div>`:panel}</div></div>`,true);
+          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup','software'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup','software'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<section><h3 class="vip-section-label">Workspace</h3><div class="vip-panel vip-mobile-workspace-settings"><label for="vipMobileRegion">Region &amp; currency</label><select id="vipMobileRegion" onchange="changeRegion(this.value)">${Object.entries(REGIONS).map(([id,r])=>`<option value="${id}" ${id===state.region?'selected':''}>${esc(r.label)} (${esc(r.currency)})</option>`).join('')}</select><div style="font-size:12px;opacity:.75">Cloud: ${fbConnected?'Connected':'Local mode'}</div></div></section><p class="vip-build-caption">Version ${esc(vipInstalledRelease().version)} · Build ${esc(vipInstalledRelease().build)}</p></div>`:panel}</div></div>`,true);
         }else 
         openModal(`
           <div class="vip-settings-header flex items-center justify-between mb-4">
@@ -7607,7 +7711,7 @@ service cloud.firestore {
         }
       }
 
-      window._setSettingsTab = (nt) => { t = nt; drawSettings(); };
+      window._setSettingsTab = (nt) => { if(t===nt)return; t = nt; drawSettings(); };
       window._redrawSettings = drawSettings;
       drawSettings();
     }
@@ -7754,7 +7858,9 @@ service cloud.firestore {
         if (!container) return;
         document.body.classList.toggle('has-mobile-dock', state.role !== 'guest');
         const markup = state.role === 'guest' ? renderLandingPage() : renderLoggedInWorkspace();
-        if(options?.fromCloud && container._vipLastMarkup===markup && container.childElementCount) return;
+        const viewKey=String(state.role)+'|'+String(state.currentUser?.uid||state.currentUser?.email||'guest')+'|'+String(state.activeTab);
+        if(!options?.force && (vipIsPhone()||options?.fromCloud) && container._vipLastMarkup===markup && container._vipViewKey===viewKey && container.childElementCount) return;
+        container._vipViewKey=viewKey;
         container.innerHTML = markup;
         container._vipLastMarkup = markup;
         vipMountMobileDock();
@@ -13917,7 +14023,7 @@ service cloud.firestore {
 
       try {
         document.body.classList.toggle('dark-mode', isDark);
-        const selectedSurface = state.activeTab === 'kids' ? 'classic' : surface;
+        const selectedSurface = state.activeTab === 'kids'||vipIsPhone() ? 'classic' : surface;
         for(const mode of ['classic','frosted','liquid']) {
           const cls='bg-surface-'+mode, wanted=mode===selectedSurface;
           if(document.body.classList.contains(cls)!==wanted)document.body.classList.toggle(cls,wanted);
@@ -13929,9 +14035,9 @@ service cloud.firestore {
 
         const sw = document.getElementById('v22ThemeSwitchBtn');
         const knob = document.getElementById('v22SunMoonKnob');
-        if (sw) { sw.classList.toggle('is-dark', isDark);sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(isDark)); }
+        if (sw) { if(sw.classList.contains('is-dark')!==isDark)sw.classList.toggle('is-dark',isDark);if(sw.getAttribute('role')!=='switch')sw.setAttribute('role','switch');if(sw.getAttribute('aria-checked')!==String(isDark))sw.setAttribute('aria-checked',String(isDark)); }
         if(!document.body.classList.contains('vip-immersive-open'))window.vipSetStatusChrome(isDark?'#151917':'#f9f9f8',isDark);
-        if (knob) knob.textContent = isDark ? '🌙' : '☀️';
+        if (knob && knob.textContent!==(isDark ? '🌙' : '☀️')) knob.textContent = isDark ? '🌙' : '☀️';
 
         ['classic', 'frosted', 'liquid'].forEach(mode => {
           const btn = document.getElementById('v22BgBtn_' + mode);
@@ -14194,7 +14300,7 @@ service cloud.firestore {
     }
     function closeV26ControlCenter() {
       const pop = document.getElementById('v26ControlCenterPopover');
-      if (pop) pop.classList.add('hidden');
+      if (pop&&!pop.classList.contains('hidden')) pop.classList.add('hidden');
     }
     if (typeof document !== 'undefined' && document.addEventListener) {
       document.addEventListener('click', (e) => {
@@ -17092,7 +17198,7 @@ service cloud.firestore {
       </div>`}
     function vipMobileProfile(){return `<div class="vip-screen"><div class="vip-profile-head"><span class="vip-avatar">${vipIOSIcon('profile')}</span><div><h1>Profile</h1><p class="vip-kicker">${esc(state.studentName||state.currentUser?.name|| (state.role==='owner'?'Academy owner':'Your account'))}</p></div></div>
       ${vipMobileStats()}
-      ${vipMobileGroup('Account',[vipMobileRow('settings','Settings','Account and preferences',"openSettingsModal('account')"),vipMobileRow('settings','Privacy & security','Manage your account safely',"openSettingsModal('security')"),...(state.role==='owner'?[vipMobileRow('inbox','Inbox','Academy notifications',"openSettingsModal('notifications')"),vipMobileRow('settings','Owner controls','Student and subscription management',"setWorkspaceTab('admin')")]:[])])}
+      ${vipMobileGroup('Account',[vipMobileRow('settings','Settings','Account and preferences',"openSettingsModal('account')"),vipMobileRow('settings','Privacy & security','Manage your account safely',"openSettingsModal('security')"),vipMobileRow('inbox','Inbox','Homework and class activity','vipOpenInbox()'),...(state.role==='owner'?[vipMobileRow('settings','Owner controls','Student and subscription management',"setWorkspaceTab('admin')")]:[])])}
       ${vipMobileGroup('Learning',[vipMobileRow('practice','Kid mode','Child-friendly learning',"setWorkspaceTab('kids')"),vipMobileRow('practice','Placement test','Measure your English level','openAdaptivePlacementTest()'),vipMobileRow('books','Vocabulary','Your flashcards',"setWorkspaceTab('vocab')"),vipMobileRow('path','Assignments','Writing and speaking tasks',"setWorkspaceTab('assignments')"),vipMobileRow('practice','Translator','Translate and learn',"setWorkspaceTab('translator')"),vipMobileRow('videos','Workspace','Zoom, Drive and Notion',"setWorkspaceTab('workspace')")])}
       ${vipMobileGroup('Support',[vipMobileRow('settings','Backup','Save and restore your progress',"openSettingsModal('backup')"),vipMobileRow('settings','Privacy policy','How the Academy handles your data','openPrivacyPolicyModal()'),vipMobileRow('logout','Log out','Sign out of this account','logoutUser()',true)])}</div>`}
     function vipMobileSecondary(title,content){return `<div class="vip-screen"><header class="vip-subhead"><button type="button" aria-label="Back to profile" onclick="setWorkspaceTab('profile')">${vipIOSIcon('close')}</button><h1>${esc(title)}</h1></header><section class="vip-compact-legacy">${content}</section></div>`}
@@ -17179,7 +17285,7 @@ service cloud.firestore {
       handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vipSetWatchFullscreen(true)}});
       handle.addEventListener('click',()=>vipSetWatchFullscreen(true));
     }
-    function vipSelectVideoPersonal(btn){vipVideoPersonal=btn.dataset.personal;vipVideoModule='All';vipSearch='';const q=document.getElementById('vipVideoQuery');if(q)q.value='';vipVisible=24;vipUpdateVideoShelf()}
+    function vipSelectVideoPersonal(btn){if(vipVideoPersonal===btn.dataset.personal)return;vipVideoPersonal=btn.dataset.personal;vipVideoModule='All';vipSearch='';const q=document.getElementById('vipVideoQuery');if(q)q.value='';vipVisible=24;vipUpdateVideoShelf()}
 
     let vipWatchState=null;
     function vipWatchRelated(v){
@@ -17210,13 +17316,14 @@ service cloud.firestore {
     function vipRealVideo(id){
       const v=vipFindVideo(id);
       if(!v||!/^[A-Za-z0-9_-]{11}$/.test(v.ytId)){showToast('This video is unavailable. Choose another lesson.','warning');return}
-      stopNativeVideo();stopShadowTimer();
       let page=document.getElementById('vipWatchPage');
+      if(page&&vipWatchState?.video?.ytId===v.ytId)return;
+      stopNativeVideo();stopShadowTimer();
       if(!page){
         vipWatchState={overflow:document.body.style.overflow,focus:document.activeElement,video:v,limit:12,filter:'all'};
         page=document.createElement('section');page.id='vipWatchPage';page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');page.setAttribute('aria-label','Video lesson');
         document.body.append(page);document.body.style.overflow='hidden';document.addEventListener('keydown',vipWatchKeyDown);
-        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back')){if(page.classList.contains('vw-fullscreen'))vipSetWatchFullscreen(false);else vipCloseWatch()}else if(btn.classList.contains('vw-expand')||btn.dataset.vwAction==='fullscreen')vipSetWatchFullscreen(!page.classList.contains('vw-fullscreen'));else if(['liked','saved'].includes(btn.dataset.vwAction))vipVideoToggle(btn.dataset.vwAction);else if(btn.dataset.vwAction==='share')vipVideoShare();else if(btn.dataset.vwAction==='copy')vipVideoCopy();else if(btn.dataset.studyVideo)vipOpenStudyFromVideo(btn.dataset.studyVideo);else if(btn.dataset.watchFilter){vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
+        page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back')){if(page.classList.contains('vw-fullscreen'))vipSetWatchFullscreen(false);else vipCloseWatch()}else if(btn.classList.contains('vw-expand')||btn.dataset.vwAction==='fullscreen')vipSetWatchFullscreen(!page.classList.contains('vw-fullscreen'));else if(['liked','saved'].includes(btn.dataset.vwAction))vipVideoToggle(btn.dataset.vwAction);else if(btn.dataset.vwAction==='share')vipVideoShare();else if(btn.dataset.vwAction==='copy')vipVideoCopy();else if(btn.dataset.studyVideo)vipOpenStudyFromVideo(btn.dataset.studyVideo);else if(btn.dataset.watchFilter){if(vipWatchState.filter===btn.dataset.watchFilter)return;vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
       }else{vipSetWatchFullscreen(false);vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
       page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="vw-expand" aria-label="Expand video">${vipWatchIcon('expand')}</button></div><div class="vw-grab" role="button" tabindex="0" aria-label="Pull down or tap to expand video"></div><div class="vw-meta"><h2>${esc(v.title)}</h2><div class="vw-metadata"><span class="vw-publisher-mark" aria-hidden="true">${esc((v.author||v.channel||'Academy').trim().slice(0,2).toUpperCase())}</span><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p></div>${vipVideoActionMarkup(v)}${vipVideoStudyMarkup(v)}<details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
       vipWatchGesture(page);vipWatchCards();if(vipIsPhone()){page.classList.add('vip-reconciled');vipApplyImmersiveChrome('watch',document.body.classList.contains('dark-mode'));}page.querySelector('.vw-scroll').scrollTop=0;
@@ -17261,7 +17368,7 @@ service cloud.firestore {
         container._vipLastMarkup=vipMobileWorkspace();
       }
     }
-    function vipSelectVideoCategory(btn){vipVideoModule=btn.dataset.category;vipVisible=24;vipUpdateVideoShelf()}
+    function vipSelectVideoCategory(btn){if(vipVideoModule===btn.dataset.category)return;vipVideoModule=btn.dataset.category;vipVisible=24;vipUpdateVideoShelf()}
     renderVideosModule=function(){const modules=['All',...new Set(vipVideoItems.map(v=>v.module))];return `<section class="vip-video-room"><header class="vip-video-head"><div><h2>Videos & listening</h2><p>Genuine lessons from original publishers</p></div><span id="vipVideoCount">${vipMatchVideos().length} videos</span></header><label class="vip-video-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="vipVideoQuery" type="search" aria-label="Search videos" placeholder="Search topics, creators or levels" value="${esc(vipSearch)}" oninput="vipSearch=this.value;vipVisible=24;vipUpdateVideoShelf()"></label><div class="vip-video-personal" aria-label="Your video collection">${[['all','All videos'],['new','New'],['saved','Saved'],['liked','Liked']].map(([id,label])=>`<button type="button" data-personal="${id}" aria-pressed="${vipVideoPersonal===id}" onclick="vipSelectVideoPersonal(this)">${label}</button>`).join('')}</div><div id="vipVideoFilters" class="vip-video-chips" role="group" aria-label="Video categories">${modules.map(m=>`<button type="button" data-category="${esc(m)}" aria-pressed="${m===vipVideoModule}" class="${m===vipVideoModule?'is-selected':''}" onclick="vipSelectVideoCategory(this)">${esc(m)}</button>`).join('')}</div><div id="vipVideoGrid" class="vip-video-grid">${vipVideoCards()}</div></section>`};
     const VIP_STUDY_TOPICS=[["Introducing yourself","Use Hello, I’m… and Nice to meet you. Ask What’s your name? to start a conversation.","Hello, I'm Mei. Nice to meet you.","Hi, my name is Ali. What's your name?","I am come from China.","I come from China.","Say your name, home city and one thing you like.","Hi, I'm Mei. I come from Guangzhou. I like music.","1-U7o9xjWQc"],["Numbers and daily schedules","Use at for a clock time, on for a day or date, and in for a month or part of the day.","My class starts at eight.","I study on Monday mornings.","I wake up in seven o'clock.","I wake up at seven o'clock.","Tell a friend when you wake up and when your next class starts.","I wake up at seven. My next class starts on Tuesday at nine.","sJ7sRSK2in4"],["Ordering food and drinks","Use I'd like… to order politely; use Could I have…? to ask for something.","I'd like a bowl of noodles, please.","Could I have a glass of water?","Give me a coffee.","Could I have a coffee, please?","Order a drink, ask for the menu and ask for the bill.","Could I have tea, please? May I see the menu? Could I have the bill?","bVRIpmjTSxM"],["Asking for directions","Ask How do I get to…? Use go straight, turn left/right and next to.","How do I get to the metro station?","Go straight, then turn right. It's next to the bank.","Where I can find the metro?","Where can I find the metro?","Explain the route from your classroom to the nearest shop.","Go straight through the gate, then turn left.","T3AJ29_2IX8"],["Shopping politely","Use How much is this? for one item; How much are these? for more than one.","How much is this shirt?","Could I try these shoes on?","How much are this bag?","How much is this bag?","Ask the price, size and whether you can try something on.","How much is this jacket? Do you have a medium? Can I try it on?","4Xn1Ysdmuvg"],["Family and hobbies","Use my, your, his, her to show who something belongs to. Use like + noun or -ing for hobbies.","My sister likes painting.","His father works in a hospital.","She like swimming.","She likes swimming.","Describe two people in your family and a hobby.","My brother likes football. My mother enjoys cooking.","x72gP4HrU58"],["Habits or right now?","Present simple describes habits and facts. Present continuous describes actions happening now or around now. Form: am/is/are + verb-ing.","I study English every day.","I am studying English right now.","She is go to class now.","She is going to class now.","Complete: He usually ___ (walk) to class, but today he ___ (take) the bus.","He usually walks to class, but today he is taking the bus.","Ka33lX-kbMg"],["Telling a past story","Use past simple for a completed event. Regular verbs often end in -ed; irregular verbs change.","Yesterday I visited my friend.","We went to the park and took photos.","Last week I go to Beijing.","Last week I went to Beijing.","Tell three things you did last weekend using past verbs.","I visited my friend, ate noodles and watched a film.","PgsG98vByiw"],["Talking about the future","Use going to for a plan, will for a decision made now, and present continuous for an arrangement.","I'm going to study tonight.","I'm meeting my tutor at ten tomorrow.","I will going to study.","I'm going to study.","Give one plan, one arrangement and one spontaneous decision.","I'm going to revise. I'm meeting Mei at nine. I'll bring a notebook.","lrTRNbC3BDQ"],["Describing people and feelings","Use be + adjective to describe a person or feeling; use have/has for features.","She is friendly and patient.","He has curly hair and wears glasses.","She has happy.","She is happy.","Describe a friend in three sentences without judging appearance.","She's kind, she has short hair, and she enjoys helping people.","0b1sPJq1BaA"],["At the doctor's","Use I have… for a symptom and I've had… since/for… for duration. These are language examples, not medical advice.","I have a sore throat.","I've had a cough for two days.","I have a fever since Monday.","I've had a fever since Monday.","Role-play explaining a symptom and its duration to a doctor.","I've had a headache since yesterday. What should I do?","yjFq34vMMJQ"],["Phone calls and messages","Identify yourself, ask for the person, then leave a clear message with your contact details.","Hello, this is Mei calling.","Could you ask him to call me back?","I am Mei speaking, where you?","Hello, this is Mei. Is Ali available?","Leave a short message about a class time change.","Hi, this is Mei. Our class starts at ten. Please call me back.","umVkjRE73sE"],["Small talk","Start with an easy question; add a follow-up to show interest.","How was your weekend?","That sounds fun. Where did you go?","What you did yesterday?","What did you do yesterday?","Ask a classmate two friendly questions and one follow-up.","How was your weekend? Did you travel? What did you enjoy most?","d0GKyzG9OWA"],["Building a habit","Describe a routine using frequency words. Put usually before a main verb but after be.","I usually revise after dinner.","I am often busy on Mondays.","I every day study English.","I study English every day.","Describe one habit you can practise for ten minutes a day.","I read ten English sentences every evening.","wkjSBC-_bDA"],["Longer past stories","Use past continuous for background events and past simple for the main event. Past perfect marks an earlier past event.","I was walking home when it started to rain.","When we arrived, the train had left.","I was walk when it rained.","I was walking when it started to rain.","Describe a travel problem with a background action and an interruption.","I was waiting for the bus when my phone rang.","s-hMf0-1N4w"],["Airport and hotel problems","Use Could you help me…? and explain the problem clearly before proposing a solution.","My luggage hasn't arrived. Could you help me?","I'd like to change my room, please.","Give me another room now.","Could you arrange another room, please?","Role-play a delayed flight or wrong hotel reservation.","My reservation is for two nights, but the booking shows one. Could you check?","x9MqYQYAGdA"],["Language and thought","Distinguish what a language makes easy to express from claims about what its speakers can think. Use may for uncertainty.","Language may influence what we notice.","This example suggests a difference, but does not prove a limit.","Language always controls thought.","Language may influence thought in some contexts.","Explain one word or expression that is easier to say in one language.","In Chinese and English, polite expressions may differ; translation needs context.","RKK7wGAYP6k"],["Expressing an opinion","State an opinion clearly, give a reason, and invite another view. Use I think… because…","I think smaller classes help because students can speak more.","What's your view on this?","You're wrong; my idea is correct.","I see your point, but I have a different view.","Give a view on online classes with one reason and a polite question.","I prefer online classes because I save travel time. What do you think?","fF4MrRD8ja8"],["Phrasal verbs","A phrasal verb combines a verb and a particle, often with a special meaning. Some take an object between the two words.","Please turn the light off.","I look after my little brother.","Turn off it.","Turn it off.","Use turn up, put off and look after in sentences.","Turn the volume up. We put off the meeting. I look after my brother.","HAo4ViiRWSg"],["Active listening","Listen without interrupting. Paraphrase the speaker's point and ask an open follow-up question.","So you're saying the schedule feels too busy?","What happened next?","I know already. Continue.","I understand. Could you tell me more?","Practice reflecting a friend's concern and asking a follow-up.","It sounds like you're worried about the exam. Which part is hardest?","i3ku5nx4tMU"],["Technology predictions","Use will, may or might to predict; make uncertainty clear and give a reason.","AI may change how we study.","I think electric buses will become more common.","Technology will definitely solve everything.","Technology might solve some problems, but there are limits.","Make one prediction and explain an uncertainty.","AI may support teachers, but accuracy and access will affect its impact.","hJP5GqnTrNo"],["Comparing advantages and disadvantages","Give one benefit, one drawback and a balanced conclusion. Use however to connect contrasting points.","Online classes are convenient. However, they require good internet.","On the one hand, travel is expensive; on the other, it builds experience.","Online classes convenient but internet problem.","Online classes are convenient, but internet access can be a problem.","Compare studying online and in a classroom.","Online classes save time. In-person classes make conversation easier. The best choice depends on the learner.","bGxdYW_6rjQ"],["Describing data","Use rise/fall for change, remain stable for no change, and from…to… for endpoints.","Sales rose from 10 to 15 units.","The number remained stable in June.","Sales were increase from 10 to 15.","Sales increased from 10 to 15.","Describe this fictional sequence: 10 in May, 15 in June, 12 in July.","The number rose by five in June, then fell by three in July.","6wndNASw2YE"],["Persuasive writing and speaking","Use a clear claim, evidence and a specific request. Group three distinct supporting points if useful.","This course saves time, gives feedback and supports speaking.","Let's test it for two weeks before we decide.","This is best because it is best.","I recommend this because it offers two hours of weekly practice.","Persuade a friend to join a language club with three concrete benefits.","It offers speaking practice, new friends and weekly feedback. Let's try one meeting.","-FOCpMAww28"],["Handling difficult questions","Pause, clarify the question, answer the part you know and admit uncertainty.","Could you clarify what you mean by cost?","I don't have that figure yet, but I can check it.","I know everything about it.","I can answer the first part; I need to verify the rest.","Respond when asked a question you cannot answer.","I'm not certain. Could you clarify the date? I'll check the current information.","1sOgYNgq88E"],["Cross-cultural communication","Avoid assuming all people from a culture act alike. Ask politely about preferences and explain your expectations.","Would you prefer a direct answer or more detail?","In my experience, meetings usually start with an agenda.","All people from that country are quiet.","Some people may prefer a quieter discussion.","Ask a colleague how they prefer to receive feedback.","Would you prefer written feedback or a short conversation?","D9Ihs241zeg"],["Critical thinking","Separate a claim from evidence. Look for alternative explanations and evidence that could change your mind.","What evidence supports that claim?","Could another explanation fit these facts?","I agree, so it must be true.","I agree with the idea, but I should verify the evidence.","Evaluate the claim that all online courses are more effective.","Compare outcomes, course quality and learner needs before reaching a conclusion.","vNDYUlxNIAA"],["Writing professional emails","Start with a clear subject and purpose. Make the request specific, then close politely.","Subject: Thursday lesson time.","Could we move the lesson to 6 pm? Thank you for your help.","Reply me fast.","Could you reply by Wednesday, please?","Write an email requesting a change to a lesson time.","Dear Ms Li, could we move Thursday's lesson to 6 pm? Thank you. Best, Mei.","k188_aGDklQ"],["Opening a talk","Begin with an engaging question, brief example or striking fact that supports the topic. State your main idea.","What would happen if we had one hour without our phones?","Today I'd like to explain three ways to improve focus.","Today I will talk many things.","Today I will explain one practical method for better focus.","Write a 20-second opening for a talk on learning English.","Think of a time you understood a new English phrase. Today I'll show how to practise that skill.","-FOCpMAww28"],["Negotiation","Identify the other person's needs, explain yours and propose a fair option. Confirm the agreement.","What matters most to you about the schedule?","Could we try two shorter sessions instead of one long session?","Agree with my price or no deal.","Would a shorter session at that price work for you?","Negotiate a lesson schedule that suits both people.","I can study on Tuesday or Thursday. Which is better for you? Let's confirm Thursday.","5bCNKLaSmww"],["Business idioms","Learn useful expressions in context, not literal translation. Use plain English when precision matters.","Let's get the ball rolling. (Let's begin.)","We're on the same page. (We agree.)","We are on the same book.","We're on the same page.","Use one idiom naturally, then explain it in plain English.","Let's get the ball rolling. That means let's start the project.","AbnYjwQoIvU"],["Summarising an article","Find the main idea and the most important supporting points; omit unnecessary detail. Attribute the source.","The author argues that frequent practice improves fluency.","The article gives two reasons: repetition and feedback.","The writer says many things about it.","The writer argues that daily practice is more effective than cramming.","Summarise a short article in two sentences without copying it.","The article explains why regular practice matters. It recommends short, consistent study sessions.","h_pvijqmolQ"],["Public speaking voice","Slow down at important points, pause between ideas, and stress meaningful words. Avoid speaking louder throughout.","Practice is useful / when it is consistent.","The key word here is consistent.","Speaking loudly all the time is clear.","Vary volume, pace and pauses to help listeners follow.","Read a short sentence twice, adding a pause and stress.","Small steps / make BIG changes.","eIho2S0ZahI"],["Conditional sentences","Second conditional: if + past, would + base verb for imagined situations. Third: if + had + past participle, would have + past participle for imagined past.","If I had more time, I would travel.","If I had left earlier, I would have caught the bus.","If I would have time, I would study.","If I had time, I would study.","Create one imagined present situation and one past regret.","If I had a car, I'd drive. If I'd studied, I'd have passed.","3OuqzHxlrHc"],["Job interview answers","Use Situation, Task, Action and Result to tell a concrete story. Explain your own contribution.","Our team had a short deadline, so I organised the tasks.","We finished two days early because I tracked progress daily.","I am hardworking and good at everything.","I organised a schedule and helped our team finish ahead of time.","Answer: Tell me about a time you solved a problem.","I missed a deadline once. I made a checklist and finished the next project on time.","yBtMwyQFXwA"],["Final presentation","Choose one message, support it with evidence, and end with a clear conclusion. Rehearse and time your delivery.","My main argument is that daily practice builds fluency.","For example, regular listening helps learners recognise speech patterns.","This is my presentation, thank.","Thank you for listening. My recommended next step is daily practice.","Prepare a three-part talk: opening, example, conclusion.","Learning takes repetition. Ten minutes daily can build habits. Start with one small goal.","1sOgYNgq88E"],["Linking and weak forms","In connected speech, a final consonant can link to a following vowel. Some common words become weaker when unstressed.","Pick it up. (The words link in speech.)","Bread and butter. (And is often unstressed.)","Pronounce every word with the same strong stress.","Stress the message and link words naturally.","Say pick it up slowly, then naturally without long gaps.","Pick-it-up; keep the words clear but connected.","m-lWwRomisk"],["Word stress","A syllable is one beat in a word. Stress the strongest syllable; unstressed syllables are often reduced.","TAble: stress the first syllable.","aBOUT: stress the second syllable.","Put equal stress on every syllable.","Make one syllable clearer, longer and often higher in pitch.","Say PREsent (noun), preSENT (verb), then compare.","PREsent is a noun or adjective; preSENT is a verb.","pRXsIthxgH8"],["Intonation","Pitch can signal whether a speaker is asking, stating or checking. Yes/no questions often rise; wh-questions often fall, but context matters.","Are you ready? (Often rising.)","Where are you going? (Often falling.)","All questions must rise.","Question intonation depends on the type and intended meaning.","Read a yes/no question and a wh-question with natural pitch.","Are you ready? Where are you going?","TjwZPtjtGJg"],["Reducing hesitation","Replace repeated fillers with a short pause. Use a natural signpost only when it helps the listener.","Let me think for a moment.","My first point is…","Um, like, actually, um, I think…","Pause briefly, then say: I think…","Speak for 30 seconds about your favorite meal. Notice repeated fillers.","My favorite meal is noodles. I like them because they are quick to prepare.","FsMWbVrjucg"],["Impromptu speaking","Use one point, one reason and one specific example. Do not try to cover everything.","I prefer mornings because I can focus better.","For example, I revise vocabulary before class.","I think many things and many reasons.","I prefer mornings for one reason: better focus.","Speak for 60–90 seconds about a useful habit.","My habit is walking after dinner. It helps me relax and think clearly.","hsAPJRWHu4U"],["Descriptive storytelling","Use specific sensory details and a clear sequence. A metaphor can make an image vivid without being literally true.","The rain tapped against the window.","The classroom was a beehive of activity.","The weather was very very good.","The sunlight warmed the quiet street.","Describe a place using two senses and one clear image.","Steam rose from the tea, and the room smelled of jasmine.","JOs-q7rXqdk"],["IELTS Speaking Part 1","Answer the question directly, then add one natural detail. Avoid memorized long speeches.","Yes, I enjoy reading because it helps me relax.","I usually read in the evening, after class.","I would like to take this opportunity to discuss...","Yes, I read most evenings.","Answer: Do you like your hometown?","Yes, I do. It's close to my family, and there are many parks.","iTx_ZKTVzk4"],["IELTS Speaking Part 2","Use the preparation minute to note keywords. Organise your two-minute talk around the cue card rather than a memorised script.","I'd like to describe a teacher who helped me.","What made her memorable was her patience.","I have nothing to say because I don't know.","Let me describe one person I remember clearly.","Prepare a cue card about a useful skill you learned.","I learned cooking from my mother. At first I struggled, but practice helped.","JOs-q7rXqdk"],["IELTS Speaking Part 3","Give a clear answer, explain why, and add an example or qualification. Support abstract ideas.","Public transport can reduce traffic when it is reliable.","However, rural areas may need different solutions.","Yes because yes.","Yes, because public transport can carry many people at once.","Explain why people choose to study abroad.","Some want academic opportunities, while others hope to learn a new language.","fF4MrRD8ja8"],["Academic paragraph writing","A thesis states your main position; a topic sentence introduces one paragraph's idea. Use evidence and explanation.","This essay argues that public transport benefits cities.","One major benefit is reduced road congestion.","This essay is about many things.","This essay argues that reliable buses can reduce commuting costs.","Write a thesis and two topic sentences about online education.","Online education improves access. It reduces travel costs. It can also offer flexible schedules.","oWJgAyLpGlU"],["Hedging claims","Use may, appears to, suggests or likely when evidence is limited. Avoid overstating conclusions.","The results suggest a possible improvement.","The effect may depend on the study population.","This proves everyone learns faster.","This suggests some learners improved under these conditions.","Rewrite: This method always improves memory.","This method may improve memory for some learners under certain conditions.","vHEcFT5x_NE"],["Comparing viewpoints","State both views fairly, compare their reasons, and explain your own conclusion.","Some prefer flexible schedules, whereas others prefer routines.","Both views value effective learning, but differ on structure.","The other side has no argument.","The other side emphasizes the value of predictable schedules.","Compare paper books and digital books.","Paper books are easy to annotate; digital books are portable. Each suits different needs.","vNDYUlxNIAA"],["Precise adjectives","Choose the adjective that matches the meaning rather than simply using a difficult synonym.","The explanation was clear and concise.","The proposal is feasible, not merely good.","The food was very very nice.","The soup was delicious and comforting.","Replace good in three sentences with a precise word.","A reliable bus, a useful lesson and a delicious meal.","vHEcFT5x_NE"],["Emphatic grammar","Use a cleft sentence to emphasize information. In formal writing, negative adverbials may trigger inversion.","What I need is more speaking practice.","Rarely have I seen such a clear explanation.","Rarely I have seen such a clear explanation.","Rarely have I seen such a clear explanation.","Emphasize I need more time using a cleft sentence.","What I need is more time.","vHEcFT5x_NE"],["Diplomatic disagreement","Acknowledge the other person's reason, then introduce a specific concern and solution.","I understand the benefit, but I worry about cost.","Could we consider a smaller pilot first?","That's a terrible idea.","I have concerns about the timeline. Could we revise it?","Disagree politely with a proposed 7 am meeting.","I see why early meetings are useful, but some colleagues may struggle. Could we meet at nine?","vvDYsMWkCog"],["Pitching a project","Explain the problem, your solution, and why it matters. Include one verifiable measure and a specific next step.","Students struggle to practise conversation outside class.","Our app provides short practice sessions with feedback.","This will change the world and be perfect.","Our initial goal is to test whether ten learners complete weekly practice.","Pitch a study tool in three short sentences.","Learners forget vocabulary. Our app uses spaced review. We will test retention after two weeks.","-FOCpMAww28"],["Leading online meetings","Set an agenda, invite quieter participants, summarise decisions and name next actions.","Today we'll agree on the schedule and assign tasks.","Mei, would you like to add anything?","Everyone just say something.","Let's hear from each person for one minute.","Open a five-minute online study meeting.","Welcome. First we'll review homework, then choose next week's topic.","m2UD0-IC7iY"],["Constructive feedback","Describe a specific behavior, its effect, and a practical improvement. Avoid attacking the person.","Your examples were clear; adding a conclusion would strengthen the talk.","When slides contain too much text, listeners find key points harder to see.","Your speech was bad.","Your speech needs clearer pauses and a stronger opening.","Give kind feedback to a student who speaks too quickly.","Your ideas are useful. Try pausing after each example so listeners can follow.","o295dPuPNGo"],["Discussing economic change","Distinguish trends, causes and effects. Use approximate language when data is uncertain.","Prices rose as demand increased.","A change in prices may affect household spending.","Inflation always means every price rises equally.","Inflation measures broad price changes, but individual prices may differ.","Describe a hypothetical rise in food prices and one possible effect.","Higher food prices may cause some households to change spending habits.","PHe0bXAIuk0"],["Media literacy","Check the original source, date, evidence and context. Seek information that might contradict a claim.","Who published this claim, and when?","This headline needs more evidence before I share it.","It is popular, so it must be true.","Popularity does not establish accuracy.","List three checks before sharing a surprising news post.","Check the source, date and independent supporting evidence.","cSKGa_7XJkg"],["Stoicism and resilience","Distinguish what you can influence from what you cannot. Resilience means continuing constructively, not denying feelings.","I can't change the weather, but I can change my plan.","I can feel disappointed and still choose my next step.","Resilience means never feeling sad.","Resilience can include acknowledging difficult emotions.","Describe a setback and one controllable next step.","I missed the bus. I can check the next bus and leave earlier tomorrow.","R9OCA6UFE-0"],["Focus and digital habits","Reduce distractions for one planned task. Build a routine with breaks and a reasonable stopping point.","I turn off notifications while I study.","After twenty-five minutes, I take a short break.","I will focus perfectly all day.","I'll work for a short, defined period and take breaks.","Plan a 30-minute independent English study session.","Ten minutes reading, ten listening, eight speaking, two review.","arj7oStGLkU"],["AI and careers","Distinguish tasks AI may automate from human judgment and responsibilities. Give reasons and acknowledge uncertainty.","AI may automate some routine tasks.","Workers may need to learn how to check AI outputs.","AI will replace everybody next year.","AI may change some tasks, but impacts vary by occupation.","Discuss one career task AI might help with and one human responsibility.","AI might draft a report; a person must verify accuracy and make decisions.","0EPYNMJv-oQ"],["Defending a final project","Answer a question directly, support your answer with evidence, and state a limitation or next action.","Our pilot improved completion for this small sample.","We need a larger test before claiming broad effectiveness.","Our results prove we are the best.","Our initial results are promising, but require independent testing.","Respond to: How do you know your project works?","We tested five tasks and checked results. More independent tests are needed.","1sOgYNgq88E"]];
 // VIP 2.0.1: authored self-study content, independent of legacy progress IDs.
@@ -17296,10 +17403,10 @@ function vipStudyCourseMarkup(){
   </section>`;
 }
 function vipChooseStudyLevel(level){
-  if(!VIP_CEFR_SECTIONS.some(s=>s.id===level))return;
+  if(!VIP_CEFR_SECTIONS.some(s=>s.id===level)||vipStudySection===level)return;
   vipStudySection=level;
   const section=document.querySelector('.vip-study-course');
-  if(section){section.outerHTML=vipStudyCourseMarkup();}
+  if(section){section.outerHTML=vipStudyCourseMarkup();const container=document.getElementById('appContainer');if(vipIsPhone()&&state.activeTab==='path'&&container?.contains(document.querySelector('.vip-study-course')))container._vipLastMarkup=vipMobileWorkspace();}
   else renderApp();
 }
 function vipOpenStudyLevel(level,topic){
@@ -17350,11 +17457,11 @@ function vipShowStudyDeck(topicNo,level,lessonNum,total,code,canAccess){
     root.addEventListener('click',e=>{
       const btn=e.target.closest('button');if(!btn||btn.disabled)return;
       if(btn.dataset.speak){speakWord(btn.dataset.speak,false);return}
-      if(btn.dataset.studyJump!==undefined){stopAllSpeech();mode='deck';index=Number(btn.dataset.studyJump);draw();return}
-      if(btn.dataset.studyChoice!==undefined){choice=Number(btn.dataset.studyChoice);draw();return}
+      if(btn.dataset.studyJump!==undefined){if(mode==='deck'&&index===Number(btn.dataset.studyJump))return;stopAllSpeech();mode='deck';index=Number(btn.dataset.studyJump);draw();return}
+      if(btn.dataset.studyChoice!==undefined){if(choice===Number(btn.dataset.studyChoice))return;choice=Number(btn.dataset.studyChoice);draw();return}
       switch(btn.dataset.studyAction){
-        case 'deck':stopAllSpeech();mode='deck';draw();break;
-        case 'lab':stopAllSpeech();mode='lab';draw();break;
+        case 'deck':if(mode==='deck')break;stopAllSpeech();mode='deck';draw();break;
+        case 'lab':if(mode==='lab')break;stopAllSpeech();mode='lab';draw();break;
         case 'prev':stopAllSpeech();if(mode==='lab'){mode='deck';index=5}else index=Math.max(0,index-1);draw();break;
         case 'next':stopAllSpeech();if(index===5)mode='lab';else index++;draw();break;
         case 'reveal':revealed=!revealed;draw();break;
@@ -17386,8 +17493,8 @@ renderPathModule=function(){const base=vipDesktopPathBefore.apply(this,arguments
     syncV22HeaderThemeUi=function(){
       vipOldThemeSync();
       if(!vipIsPhone())return;
-      document.body.classList.remove('bg-surface-frosted','bg-surface-liquid','v23-theme-morphing');
-      document.body.classList.add('bg-surface-classic');
+      for(const cls of ['bg-surface-frosted','bg-surface-liquid','v23-theme-morphing'])if(document.body.classList.contains(cls))document.body.classList.remove(cls);
+      if(!document.body.classList.contains('bg-surface-classic'))document.body.classList.add('bg-surface-classic');
       closeV26ControlCenter();
       const dark=document.body.classList.contains('dark-mode');
       if(!document.body.classList.contains('vip-immersive-open'))window.vipSetStatusChrome(dark?'#151917':'#f9f9f8',dark);
@@ -17412,6 +17519,98 @@ renderPathModule=function(){const base=vipDesktopPathBefore.apply(this,arguments
       const n=VIP_STUDY_TOPICS.findIndex(d=>d[8]===id)+1,section=VIP_CEFR_SECTIONS.find(s=>s.topics.includes(n));if(!section)return;
       vipCloseWatch();vipStudySection=section.id;vipOpenStudyLevel(section.id,n);
     }
+
+// Real course inbox. No demo entries or personal work in the public academy document.
+var vipPublicHomework=[],vipPublicInboxEnabled=true,vipSecureHomework=[],vipSecureInboxEnabled=true,vipInboxStatus='Waiting for connection',vipInboxScreen='',vipInboxLast='',vipInboxBusy=false,vipInboxRoleKey='';
+const vipInboxProtected=()=>Boolean(window.VIP_IDENTITY?.uid&&window.parent!==window);
+function vipInboxIdentity(){return String(state.currentUser?.uid||state.currentUser?.email||'').toLowerCase()}
+function vipInboxSeen(){try{return new Set(JSON.parse(localStorage.getItem('vip.homework.seen.v1:'+encodeURIComponent(vipInboxIdentity()))||'[]'))}catch{return new Set()}}
+function vipInboxSafePublic(x){return x&&typeof x.id==='string'&&/^hw-[a-f0-9-]{16,64}$/.test(x.id)&&typeof x.title==='string'&&x.title.length<=160&&typeof x.due==='string'&&x.due.length<=40&&Number.isFinite(x.publishedAt)}
+function vipInboxRows(){if(state.role==='guest'||!vipInboxIdentity())return[];return vipInboxProtected()?vipSecureHomework.filter(x=>x.studentUid===window.VIP_IDENTITY?.uid):vipPublicHomework}
+function vipInboxEnabled(){return vipInboxProtected()?vipSecureInboxEnabled:vipPublicInboxEnabled}
+function vipInboxCount(){if(!vipInboxEnabled())return 0;const seen=vipInboxSeen();return vipInboxRows().filter(x=>!x.studentSeenAt&&!seen.has(x.id)).length}
+function vipInboxNotify(oldRows,newRows){
+ if(!vipInboxEnabled()||!oldRows||!newRows.length||document.visibilityState!=='visible')return;
+ const old=new Set(oldRows.map(x=>x.id));
+ if(!newRows.some(x=>!old.has(x.id)))return;
+ // OS notifications remain governed by the learner's device. No permission prompt at startup.
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'){try{new Notification('VIP Academy',{body:'You have a new homework notice.',tag:'vip-academy-homework'})}catch{}}
+}
+var vipInboxLoaded=false;
+function vipReceivePublicInbox(remote){
+ const a=(Array.isArray(remote?.publicHomeworkNotices)?remote.publicHomeworkNotices:[]).filter(vipInboxSafePublic).slice(0,100).sort((a,b)=>b.publishedAt-a.publishedAt);
+ vipPublicInboxEnabled=remote?.homeworkNotificationsEnabled!==false;
+ if(vipInboxLoaded)vipInboxNotify(vipPublicHomework,a);
+ vipPublicHomework=a;vipInboxLoaded=true;vipInboxStatus='Synced · academy-wide notices';
+ vipInboxRefreshDisplay();
+}
+window.vipInboxSecureRefresh=function(data){
+ if(!vipInboxProtected())return;
+ if(!data||!Array.isArray(data.items)){vipInboxStatus='Homework unavailable. Try again with an active connection.';vipInboxRefreshDisplay();return;}
+ const rows=data.items.filter(x=>x.studentUid===window.VIP_IDENTITY.uid);
+ vipSecureInboxEnabled=data.enabled!==false;
+ if(vipInboxLoaded)vipInboxNotify(vipSecureHomework,rows);
+ vipSecureHomework=rows;vipInboxLoaded=true;vipInboxStatus='Private homework · synced';vipInboxRefreshDisplay();
+};
+async function vipRefreshSecureHomework(){if(!vipInboxProtected())return;try{const r=await window.parent.vipApi('/api/homework',{method:'GET'});if(!r.ok)throw Error();window.vipInboxSecureRefresh(await r.json())}catch{window.vipInboxSecureRefresh(null)}}
+function vipInboxMarkRead(){const ids=vipInboxRows().map(x=>x.id),seen=[...new Set([...vipInboxSeen(),...ids])].slice(-400);try{localStorage.setItem('vip.homework.seen.v1:'+encodeURIComponent(vipInboxIdentity()),JSON.stringify(seen))}catch{};if(vipInboxProtected())window.parent.vipApi('/api/homework/read',{method:'POST',body:'{}'}).catch(()=>{});vipInboxRefreshDisplay()}
+function vipInboxRefreshDisplay(){
+ if(typeof updateHeaderControls==='function'&&document.getElementById('headerUserControls'))updateHeaderControls();
+ const b=document.getElementById('vipInboxBody');
+ if(b&&!document.getElementById('modalBackdrop')?.classList.contains('hidden')&&!document.getElementById('vipInboxCompose')&&!b.querySelector('textarea:focus')){
+   const html=vipInboxBodyMarkup();if(html!==vipInboxLast){b.innerHTML=html;vipInboxLast=html;}
+ }
+}
+function vipInboxBodyMarkup(){
+ const rows=vipInboxRows(),owner=state.role==='owner'&&!vipInboxProtected(),secure=vipInboxProtected(),seen=vipInboxSeen();
+ const status=vipInboxLoaded?vipInboxStatus:(!navigator.onLine?'Offline · reconnect to load new homework':vipInboxStatus);
+ return `<div class="vip-inbox-summary"><div><h3>${owner?'Class notices':'Your homework'}</h3><p>${esc(status)}</p></div>${owner?'<button class="vip-inbox-primary" onclick="vipInboxCompose()">New notice</button>':''}</div>
+ <div class="vip-inbox-policy"><strong>Notifications ${vipInboxEnabled()?'on':'paused by owner'}</strong><small>${secure?'Only you and the academy owner can see your assigned work.':'Academy-wide, non-private homework notices. Private submissions require the verified learning portal.'}</small>
+ ${owner?'<button class="vip-inbox-link" onclick="vipInboxTogglePolicy()"> '+(vipInboxEnabled()?'Pause new notice alerts':'Resume new notice alerts')+'</button>':''}
+ <small>In-app alerts follow academy settings. Device notification permission remains controlled by the operating system; background push is not configured.</small>
+ ${typeof Notification!=='undefined'&&Notification.permission==='default'?'<button class="vip-inbox-link" onclick="vipInboxDevicePermission()">Enable device alerts</button>':''}
+ </div>
+ ${rows.length?rows.map(x=>`<article class="vip-inbox-item"><div class="vip-inbox-itemhead"><span class="vip-inbox-glyph">${vipIOSIcon('path')}</span><div><strong>${esc(x.title)}</strong><small>${esc(x.due||'No deadline')} · ${esc(secure?'Assigned to you':'Academy homework')}</small></div>${!x.studentSeenAt&&!seen.has(x.id)&&vipInboxEnabled()?'<span class="vip-inbox-dot"></span>':''}</div>
+ ${secure?`<p>${esc(x.instructions)}</p>${x.submittedAt?'<p class="vip-inbox-complete">Submitted to your teacher</p>':`<label class="vip-inbox-response">Your response<textarea maxlength="4000" rows="4" id="vipHomeworkAnswer-${esc(x.id)}" placeholder="Write your homework response"></textarea></label><button class="vip-inbox-primary" onclick="vipInboxSubmit('${esc(x.id)}',this)">Submit homework</button><p role="status" class="vip-inbox-inline"></p>`}`:''}</article>`).join(''):'<div class="vip-inbox-empty">'+vipIOSIcon('inbox')+'<strong>No homework notices yet</strong><p>Real assignments will appear here when the academy sends them.</p></div>'}
+ <p id="vipInboxError" role="status" class="vip-inbox-inline"></p>
+ ${owner?' <button class="vip-inbox-link" onclick="vipOpenLegacyNotices()">Existing account notices and payment reviews</button>':''}`;
+}
+function vipOpenInbox(){
+ if(state.role==='guest')return;
+ const current=document.getElementById('vipInboxBody');
+ if(current&&!document.getElementById('modalBackdrop')?.classList.contains('hidden')){vipInboxMarkRead();return;}
+ vipInboxLast=vipInboxBodyMarkup();
+ openModal(`<div class="vip-settings-screen vip-inbox-screen"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to app')}<div class="vip-inner-heading"><strong>Inbox</strong><small>Homework &amp; class activity</small></div><button type="button" class="vip-inner-icon" onclick="closeModal()" aria-label="Close inbox">${vipIOSIcon('close')}</button></div><div class="vip-settings-body"><div id="vipInboxBody">${vipInboxLast}</div></div></div>`);
+ vipInboxMarkRead();if(vipInboxProtected())vipRefreshSecureHomework();
+}
+function vipOpenLegacyNotices(){openSettingsModal('notifications')}
+function vipInboxDevicePermission(){if(typeof Notification==='undefined')return;Notification.requestPermission().then(()=>vipInboxRefreshDisplay()).catch(()=>{})}
+async function vipInboxVerifiedOwner(){if(state.role!=='owner'||!fbConnected||!fbDb||!fbAuth?.currentUser?.emailVerified)throw Error('Sign in with the verified owner account in Firebase before publishing.');const u=fbAuth.currentUser,c=await u.getIdTokenResult();if(c.claims?.role!=='owner'&&!['mazzam1063@gmail.com','mazzam1064@gmail.com'].includes(String(u.email).toLowerCase()))throw Error('Verified owner required.');}
+function vipInboxCompose(){
+ if(state.role!=='owner'||vipInboxProtected())return;
+ const b=document.getElementById('vipInboxBody');if(!b){vipOpenInbox();return vipInboxCompose()}
+ b.innerHTML=`<form id="vipInboxCompose"><h3>Publish class homework</h3><p>Visible to all academy visitors. Do not enter student names, contact information, private work or personal details. Use the protected portal for individual assignments.</p><label>Homework instructions<input id="vipNoticeTitle" maxlength="160" required placeholder="Write five sentences about your day"></label><label>Due date or class<input id="vipNoticeDue" maxlength="40" required placeholder="Next class"></label><label class="vip-inbox-confirm"><input type="checkbox" required id="vipNoticeConfirm"> This is suitable for the whole academy, not a private assignment.</label><button class="vip-inbox-primary" type="submit">Publish notice</button><button type="button" class="vip-inbox-link" onclick="vipInboxReturn()">Cancel</button><p role="status" id="vipInboxComposeError" class="vip-inbox-inline"></p></form>`;
+ document.getElementById('vipInboxCompose').addEventListener('submit',vipInboxPublish);
+}
+function vipInboxReturn(){const b=document.getElementById('vipInboxBody');if(b){vipInboxLast=vipInboxBodyMarkup();b.innerHTML=vipInboxLast;}}
+async function vipInboxPublish(event){
+ event.preventDefault();if(vipInboxBusy)return;const f=event.currentTarget,b=f.querySelector('[type=submit]'),err=f.querySelector('[role=status]');if(!f.reportValidity())return;
+ vipInboxBusy=true;b.disabled=true;
+ try{await vipInboxVerifiedOwner();const title=f.querySelector('#vipNoticeTitle').value.trim(),due=f.querySelector('#vipNoticeDue').value.trim();
+ if(!title||!due)throw Error('Enter a notice and deadline.');const item={id:'hw-'+crypto.randomUUID(),title,due,publishedAt:Date.now()};
+ const ref=fbDb.collection('vip_academy').doc('main');await fbDb.runTransaction(async tx=>{const snapshot=await tx.get(ref);if(!snapshot.exists)throw Error('Academy configuration unavailable.');const old=Array.isArray(snapshot.data().publicHomeworkNotices)?snapshot.data().publicHomeworkNotices.filter(vipInboxSafePublic):[];tx.update(ref,{publicHomeworkNotices:[item,...old].slice(0,100)})});
+ vipPublicHomework=[item,...vipPublicHomework.filter(x=>x.id!==item.id)].slice(0,100);vipInboxLoaded=true;vipInboxStatus='Synced · academy-wide notices';vipInboxMarkRead();vipInboxReturn();
+ }catch(e){err.textContent=e.code==='permission-denied'?'Firebase has not authorized this owner to publish.':e.message||'Could not publish.'}finally{vipInboxBusy=false;b.disabled=false}
+}
+async function vipInboxTogglePolicy(){
+ if(vipInboxBusy||state.role!=='owner'||vipInboxProtected())return;vipInboxBusy=true;
+ try{await vipInboxVerifiedOwner();const next=!vipPublicInboxEnabled;await fbDb.collection('vip_academy').doc('main').update({homeworkNotificationsEnabled:next});vipPublicInboxEnabled=next;vipInboxRefreshDisplay();}catch(e){const el=document.getElementById('vipInboxError');if(el)el.textContent=e.code==='permission-denied'?'Firebase denied the owner change.':e.message||'Could not update notifications.'}finally{vipInboxBusy=false}
+}
+async function vipInboxSubmit(id,button){
+ if(!vipInboxProtected()||vipInboxBusy||!/^([a-f0-9]{64})$/.test(id))return;
+ const box=document.getElementById('vipHomeworkAnswer-'+id),answer=box?.value.trim(),msg=button.parentElement.querySelector('.vip-inbox-inline');if(!answer){msg.textContent='Write your homework response first.';return;}
+ vipInboxBusy=true;button.disabled=true;try{const r=await window.parent.vipApi('/api/homework/submit',{method:'POST',body:JSON.stringify({id,answer})});if(!r.ok)throw Error('Submission was not saved. Check your connection and access.');await vipRefreshSecureHomework();vipInboxReturn()}catch(e){msg.textContent=e.message||'Not submitted.'}finally{vipInboxBusy=false;button.disabled=false}
+}
 
     checkVipBypassUrl();
     initFirebaseFromState(false);
