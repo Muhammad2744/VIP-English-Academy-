@@ -2,8 +2,8 @@
 const V='vip-voice-static-v1';
 const MODEL='vip-kokoro-q8-1';
 const GUIDE='vip-guide-voices-v1';
-const SHELL='vip-academy-shell-1231-20';
-const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js", "vip-firebase-app-10.12.2.js", "vip-firebase-firestore-10.12.2.js", "vip-firebase-auth-10.12.2.js", "vip-firebase-analytics-10.12.2.js", "vip-inter-font.css", "vip-inter-1.woff2", "vip-inter-2.woff2", "vip-inter-3.woff2", "vip-inter-4.woff2", "vip-inter-5.woff2", "vip-inter-6.woff2", "vip-inter-7.woff2", "manifest.webmanifest", "vip-icon.png", "vip-guide-manifest.json", "vip-reader-dictionary.js"]);
+const SHELL='vip-academy-shell-1231-21';
+const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js", "vip-firebase-app-10.12.2.js", "vip-firebase-firestore-10.12.2.js", "vip-firebase-auth-10.12.2.js", "vip-firebase-analytics-10.12.2.js", "vip-inter-font.css", "vip-inter-1.woff2", "vip-inter-2.woff2", "vip-inter-3.woff2", "vip-inter-4.woff2", "vip-inter-5.woff2", "vip-inter-6.woff2", "vip-inter-7.woff2", "manifest.webmanifest", "vip-icon.png", "vip-guide-manifest.json", "vip-reader-dictionary.js", "vip-media-WR9_nsLyaEY.jpg", "vip-media-IEA9LMy-N3M.jpg", "vip-media-1-U7o9xjWQc.jpg", "vip-media-Z5PF-vJdUdc.jpg", "vip-media-lDaZB5BBw7M.jpg", "vip-media-T3AJ29_2IX8.jpg"]);
 const root=new URL('./',self.location.href);
 const voicePattern=/^(?:vip-voice-(?:worker\.mjs|manifest\.json|config\.json|tokenizer\.json|tokenizer_config\.json|af_heart\.bin|bf_emma\.bin|model-\d\d\.bin|license\.txt|preview-(?:us|uk)\.mp3)|vip-kokoro-runtime\.mjs|ort-wasm-simd-threaded\.jsep\.(?:mjs|wasm))$/;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -27,8 +27,28 @@ async function warmGuides(){
   await Promise.all(Array.from({length:4},async()=>{while(n<names.length){const u=new URL(names[n++],root).href;try{if(await cache.match(u))continue;const r=await fetch(u);if(r.status===200&&/audio|octet-stream/i.test(r.headers.get('content-type')||''))await cache.put(u,r);}catch{}}}));
  })().finally(()=>{guideWarmup=null});return guideWarmup;
 }
+// Automatic, resumable download of the public dedicated voice engine, never private study data.
+// Keep each downloaded shard separately and validate exact SHA-256 before it is marked ready.
+let voiceWarmup=null;
+const voiceWarmFiles=['vip-voice-worker.mjs','vip-kokoro-runtime.mjs','ort-wasm-simd-threaded.jsep.mjs','ort-wasm-simd-threaded.jsep.wasm','vip-voice-manifest.json','vip-voice-config.json','vip-voice-tokenizer.json','vip-voice-tokenizer_config.json','vip-voice-af_heart.bin','vip-voice-bf_emma.bin'];
+function warmVoicePack(){
+ if(voiceWarmup)return voiceWarmup;
+ voiceWarmup=(async()=>{
+  const staticCache=await caches.open(V),modelCache=await caches.open(MODEL);
+  async function getFile(cache,name){const u=new URL(name,root).href;let r=await cache.match(u);if(r?.ok)return r;const fetched=await fetch(u);if(!fetched.ok)throw Error('Voice asset unavailable');await cache.put(u,fetched.clone());return fetched;}
+  const marker=new URL('__vip_voice_pack_ready__',root).href;const prior=await staticCache.match(marker);if(prior&&voiceWarmFiles.every(Boolean)){const targets=[...voiceWarmFiles.map(n=>[staticCache,n]),...Array.from({length:5},(_,i)=>[modelCache,'vip-voice-model-0'+i+'.bin'])];const present=await Promise.all(targets.map(([cache,n])=>cache.match(new URL(n,root).href)));if(present.every(Boolean))return true;await staticCache.delete(marker);}
+  const manifest=await(await getFile(staticCache,'vip-voice-manifest.json')).json();
+  if(manifest.modelBytes!==92361116||manifest.modelSha256!=='fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478')throw Error('Unverified manifest');
+  // No parallel giant downloads: preserve foreground responsiveness and resume missing assets on next visit.
+  for(const name of voiceWarmFiles){await getFile(staticCache,name)}
+  for(const part of manifest.parts){if(!/^vip-voice-model-0[0-4]\.bin$/.test(part.name))throw Error('Unexpected part');const url=new URL(part.name,root).href;const response=await getFile(modelCache,part.name);const bytes=await response.arrayBuffer();const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');if(bytes.byteLength!==part.bytes||sha!==part.sha256){await modelCache.delete(url);throw Error('Incomplete voice data')}}
+  await staticCache.put(new URL('__vip_voice_pack_ready__',root).href,new Response(manifest.modelSha256));
+  return true;
+ })().finally(()=>{voiceWarmup=null});return voiceWarmup;
+}
 self.addEventListener('message',event=>{
  if(event.data?.type==='vip-warm-guide-audio')event.waitUntil(warmGuides().catch(()=>{}));
+ if(event.data?.type==='vip-warm-voice-pack')event.waitUntil(warmVoicePack().then(()=>event.source?.postMessage({type:'vip-voice-pack-cached'})).catch(()=>event.source?.postMessage({type:'vip-voice-pack-pending'})));
 });
 
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
@@ -74,7 +94,7 @@ self.addEventListener('fetch',event=>{
   })());return;
  }
  if(voicePattern.test(filename)){
-  event.respondWith((async()=>{const cache=await caches.open(filename.startsWith('vip-voice-model-')?MODEL:V);const old=await cache.match(r);if(old)return old;const res=await fetch(r);if(res.ok)try{await cache.put(r,res.clone())}catch{};return res})());return;
+  event.respondWith((async()=>{const cache=await caches.open(filename.startsWith('vip-voice-model-')?MODEL:V);const canonical=new URL(filename,root).href;const old=await cache.match(canonical)||await cache.match(r);if(old)return old;const res=await fetch(r);if(res.ok)try{await cache.put(canonical,res.clone())}catch{};return res})());return;
  }
  // Network first for canonical public index. Never cache private query links or data.
  if(r.mode==='navigate'&&!u.search&&(filename===''||filename==='index.html')){
