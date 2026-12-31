@@ -40,7 +40,7 @@
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.15">
+<meta name="vip-app-build" content="1231.16">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2457,7 +2457,45 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
  .vip-reader-screen .vip-reader-cover{object-fit:cover}
  .vip-reader-screen #vipReaderMenuBtn{border-radius:12px!important}
 }
-</style></head>
+</style><style id="vip-inbox-routing-1231-16">.vip-settings-body>.vip-inbox-screen{width:100%;min-height:0}.vip-inbox-empty{color:inherit;min-height:145px}.vip-inbox-summary .vip-inbox-link{margin-top:8px}.vip-inbox-summary>div{min-width:0}</style>
+<style id="vip-personal-profile-css">
+.vip-personal-head{align-items:center;gap:12px;padding:8px 0;color:inherit}
+.vip-personal-head .vip-personal-avatar,.vip-personal-editor .vip-personal-avatar{display:grid;place-items:center;flex:none;width:68px;height:68px;border:0;border-radius:50%;background:#58cc0228;color:#58cc02;overflow:hidden;position:relative}
+.vip-personal-avatar svg{width:32px;height:32px}.vip-personal-avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.vip-personal-avatar.has-personal-photo svg{visibility:hidden}
+.vip-personal-heading{min-width:0;flex:1}.vip-personal-heading h1{font-size:23px!important;line-height:1.16;font-weight:750;overflow-wrap:anywhere;margin:0 0 4px}
+.vip-personal-edit{color:#368000;background:#58cc0218;border:0;border-radius:99px;padding:10px 16px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+body.dark-mode .vip-personal-edit{color:#99ec5d}
+.vip-personal-form{max-width:520px;margin:0 auto;padding:12px 4px 24px;display:flex;flex-direction:column;gap:14px}
+.vip-personal-photo-picker{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0}
+.vip-personal-editor .vip-personal-preview{width:132px;height:132px}.vip-personal-preview svg{width:56px;height:56px}
+.vip-personal-remove{background:none;border:0;color:#c03636;font-size:14px;padding:8px;cursor:pointer}
+body.dark-mode .vip-personal-remove{color:#ff7777}
+.vip-personal-fields{border:1px solid #8883;border-radius:16px;display:flex;flex-direction:column;gap:6px;padding:14px}
+.vip-personal-fields label{font-weight:650;font-size:13px;opacity:.8}.vip-personal-fields input{font:inherit;background:transparent;color:inherit;border:0;border-bottom:1px solid #8884;padding:8px 0 14px;margin-bottom:8px;min-width:0}.vip-personal-fields p{overflow-wrap:anywhere;font-size:14px}
+.vip-personal-note{font-size:13px;line-height:1.5;margin:0;opacity:.8}.vip-personal-save{border:0;border-radius:14px;padding:14px;font-weight:750;background:#58cc02;color:#142302;min-height:48px;cursor:pointer}
+</style>
+<style id="vip-owner-roster-styles">
+.vip-roster-wrap{display:grid;gap:14px;max-width:100%;min-width:0}
+.vip-roster-card{padding:18px;border-radius:19px;background:var(--vip-surface,rgba(125,125,125,.045));border:1px solid rgba(120,120,120,.22);color:inherit;min-width:0;display:grid;gap:14px}
+.vip-roster-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.vip-roster-head span{font-size:11px;letter-spacing:.07em;font-weight:750;opacity:.65}
+.vip-roster-head h2{font-size:23px;letter-spacing:-.025em;font-weight:800}
+.vip-roster-head p,.vip-roster-note{font-size:14px;line-height:1.5;opacity:.72;overflow-wrap:anywhere}
+.vip-roster-card h3{font-size:18px;font-weight:750}
+.vip-roster-count{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.05em}
+.vip-roster-person{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(125,125,125,.19);min-width:0}
+.vip-roster-avatar{flex:0 0 37px;height:37px;display:grid;place-items:center;border-radius:50%;background:rgba(88,204,2,.17);font-weight:800}
+.vip-roster-person>div{flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:4px}
+.vip-roster-person strong{font-size:14px}.vip-roster-person small{font-size:12px;opacity:.7}
+.vip-roster-link,.vip-roster-deactivate{font-weight:700;font-size:13px;padding:10px 12px;border-radius:11px;text-decoration:none!important;background:rgba(125,125,125,.12)!important;color:inherit;white-space:normal;min-height:42px;text-align:center;transition:none!important;transform:none!important;}
+.vip-roster-deactivate{color:#d43838!important;background:rgba(255,69,58,.12)!important}
+.dark-mode .vip-roster-deactivate{color:#ff6962!important}
+.vip-roster-link:disabled,.vip-roster-deactivate:disabled{opacity:.48;cursor:default}
+#vipVerifiedRosterNotice{font-size:13px;line-height:1.4;color:inherit}
+@media(max-width:390px){.vip-roster-card{padding:14px}.vip-roster-person{gap:7px}.vip-roster-avatar{display:none}.vip-roster-deactivate{padding-inline:8px}}
+</style>
+
+</head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
@@ -3203,12 +3241,12 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         { id: 'a2', title: 'Complete 3-2-1 Reading Sheet on Atomic Habits Ch. 1', track: 'L1', due: 'Sat, Dec 12', done: true },
         { id: 'a3', title: 'Write 5 sentences using C1 analytical collocations', track: 'L3', due: 'Mon, Dec 14', done: false }
       ],
-      students: [
-        { id: 's1', name: 'Amina Rahman', email: 'amina@example.com', plan: '1-on-1 VIP Coaching', level: 'L2', allowedTracks: ALL_TRACK_IDS, progress: 65, status: 'Active VIP' },
-        { id: 's2', name: 'Wei Chen', email: 'wei@example.com', plan: 'Small Group Open Class', level: 'L3', allowedTracks: ['L3', 'C1', 'C2'], progress: 80, status: 'Active VIP' }
-      ]
+      students: []
     };
 
+    function vipWithoutDemoStudents(list) {
+      return Array.isArray(list)?list.filter(s=>s&&!(s.id==='s1'&&String(s.email||'').toLowerCase()==='amina@example.com')&&!(s.id==='s2'&&String(s.email||'').toLowerCase()==='wei@example.com')):[];
+    }
     function cloneDefaultState() {
       const cloned = JSON.parse(JSON.stringify(DEFAULT_STATE));
       cloned.videos = JSON.parse(JSON.stringify(INITIAL_VIDEOS));
@@ -3225,6 +3263,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         return {
           ...defaults,
           ...parsed,
+          students: vipWithoutDemoStudents(parsed.students),
           entitlements: { ...defaults.entitlements, ...(parsed.entitlements || {}) },
           hlrMemory: { ...(parsed.hlrMemory || {}) },
           mistakesLog: Array.isArray(parsed.mistakesLog) ? parsed.mistakesLog : [],
@@ -3588,7 +3627,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         videos: state.videos,
         vocab: state.vocab,
         assignments: state.assignments,
-        students: state.students,
+        // Student access lives only in the private verified directory; preserve older records unchanged.
         updatedAt: firebase && firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : Date.now()
       };
     }
@@ -3650,11 +3689,11 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         fbConnected = false;
         fbDb = null;
         fbAuth = null;
-        updateCloudBadgeUI('Local Mode', 'local');
+        updateCloudBadgeUI('Local Mode', 'local');vipInboxSetConnection('disconnected','Inbox is not connected');
         return false;
       }
       if (typeof firebase === 'undefined') {
-        updateCloudBadgeUI('SDK Offline', 'error');
+        updateCloudBadgeUI('SDK Offline', 'error');vipInboxSetConnection('error','Could not load messages');
         return false;
       }
       try {
@@ -3732,31 +3771,31 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
             const remote = doc.data();
             isApplyingRemote = true;
             const sharedKeys = ['academyName', 'customQRs', 'paymentMeta', 'vipTokens', 'notifications', 'strictPaymentVerify', 'securityLogs', 'zoomUrl', 'notionUrl', 'driveUrl', 'videos', 'vocab', 'assignments', 'students'];
-            sharedKeys.forEach(k => { if (remote[k] !== undefined) state[k] = remote[k]; });
+            sharedKeys.forEach(k => { if (remote[k] !== undefined) state[k] = k==='students'?vipWithoutDemoStudents(remote[k]):remote[k]; });
             if (remote.ownerAccount && remote.ownerAccount.email) {
               state.ownerAccount = { ...state.ownerAccount, ...remote.ownerAccount };
             }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
             isApplyingRemote = false;
             updateCloudBadgeUI('Cloud Synced', 'connected');
-            vipReceivePublicInbox(remote);
+            vipReceivePublicInbox(remote,Boolean(doc.metadata?.fromCache));
             renderApp({fromCloud:true});
           } else if (state.role === 'owner') {
             academyRef.set(buildAcademyCloudPayload(), { merge: true })
-              .then(() => updateCloudBadgeUI('Cloud Synced', 'connected'))
-              .catch(() => updateCloudBadgeUI('Check Rules', 'error'));
+              .then(() => {updateCloudBadgeUI('Cloud Synced', 'connected');vipReceivePublicInbox({},false)})
+              .catch(() => {updateCloudBadgeUI('Check Rules', 'error');vipInboxSetConnection('error','Could not load messages')});
           } else {
-            updateCloudBadgeUI('Cloud Synced', 'connected');
+            updateCloudBadgeUI('Cloud Synced', 'connected');vipReceivePublicInbox({},Boolean(doc.metadata?.fromCache));
           }
-        }, () => {
-          updateCloudBadgeUI('Check Rules', 'error');
+        }, (err) => {
+          updateCloudBadgeUI('Check Rules', 'error');vipInboxSetConnection(err?.code==='permission-denied'?'denied':'error',err?.code==='permission-denied'?'Inbox access unavailable':'Could not load messages');
         });
 
         attachStudentCloudListener();
         return true;
       } catch (err) {
         fbConnected = false;
-        updateCloudBadgeUI('Config Error', 'error');
+        updateCloudBadgeUI('Config Error', 'error');vipInboxSetConnection('error','Could not load messages');
         return false;
       }
     }
@@ -6885,7 +6924,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         const paragraphBreaks=new Set();if(full){let k=0;String(ch.text||'').split(/\n\n+/).forEach((p,i)=>{if(i&&p.trim())paragraphBreaks.add(k);k+=p.split(/\s+/).filter(Boolean).length})}
         if(resumeKey){try{localStorage.setItem(resumeKey,String(chIdx))}catch{}}
 
-        window._speakCurrentBookChapter = (slow) => vipOpenHumanBook(book,chIdx,slow);
+        window._speakCurrentBookChapter = (slow) => vipDedicatedSpeak(ch.text || ch.title,vipVoiceAccent(),slow);
 
         const selAnn = selectedToken ? (anns[selectedToken.key] || {}) : {};
 
@@ -6900,8 +6939,8 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
             </div>
             <div class="vip-inner-toolbar vip-phone-only">
               <button type="button" class="vip-inner-icon" id="vipReaderMenuBtn" aria-label="Reader menu" aria-expanded="${readerDrawerOpen}" aria-haspopup="dialog" onclick="window._vipReaderDrawer(true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-              ${vipInnerButton('read','Listen to audiobook','window._speakCurrentBookChapter(false)')}
-              ${vipInnerButton('slow','Listen slowly','window._speakCurrentBookChapter(true)')}
+              ${vipInnerButton('read','Read aloud','window._speakCurrentBookChapter(false)')}
+              ${vipInnerButton('slow','Read slowly','window._speakCurrentBookChapter(true)')}
               ${vipInnerButton('stop','Stop reading','stopAllSpeech()')}
             </div>
             <div id="vipReaderOptions" class="vip-phone-only vip-reader-options" hidden>
@@ -7413,71 +7452,106 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
     /*************************************************************************
      * MODULE 8: OWNER / TEACHER ADMIN VAULT & COMPLETE SETTINGS CENTER
      *************************************************************************/
-    function renderAdminVaultModule() {
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-black text-gray-900">👑 Owner &amp; Teacher Operating Vault</h2>
-              <p class="text-xs sm:text-sm text-gray-500">Manage enrolled students, verify paid levels, generate personal VIP invite links, and configure Firebase Cloud Sync.</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${state.role === 'owner' ? `
-                <button type="button" onclick="openSettingsModal('viplinks')" class="px-4 py-2.5 rounded-xl btn-duo-blue text-xs font-black cursor-pointer">
-                  🔑 Generate VIP Invite Link
-                </button>
-              ` : ''}
-              <button type="button" onclick="openSettingsModal('cloud')" class="px-4 py-2.5 rounded-xl btn-duo-green text-xs font-black cursor-pointer">
-                ☁️ Configure Firebase Cloud
-              </button>
-            </div>
-          </div>
+/* Authenticated roster data model. Never fall back to local demo records. */
+const VIP_ROSTER_LIMIT=500;
+function vipRosterMillis(v){try{const n=v?.toMillis?.();return Number.isFinite(n)?n:NaN}catch{return NaN}}
+function vipRosterEmail(v){const e=String(v||'').trim().toLowerCase();return /^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(e)&&e.length<=254?e:''}
+function vipRosterActive(w,now){return Boolean(w&&w.revoked===false&&vipRosterMillis(w.startsAt)<=now&&now<vipRosterMillis(w.expiresAt))}
+function vipRosterRows(c,now=Date.now()){
+  const out=[];
+  for(const [uid,r] of c.vip2_registry){
+    const e=vipRosterEmail(r.email);
+    if(!e||!Number.isFinite(vipRosterMillis(r.joinedAt))||c.vip2_access_blocks.get(e)?.blocked===true)continue;
+    // Registration itself is not a payment/entitlement. Check authoritative active windows.
+    const sources=[];
+    const direct=c.vip2_grants.get(e);
+    if(vipRosterActive(direct,now))sources.push({label:'Individual',until:vipRosterMillis(direct.expiresAt)});
+    const member=c.vip2_members.get(e),family=member?c.vip2_families.get(member.familyId):null;
+    if(vipRosterActive(family,now)&&Array.isArray(family.members)&&family.members.includes(e))sources.push({label:'Family',until:vipRosterMillis(family.expiresAt)});
+    const claim=c.vip2_claims.get(e),inv=claim?c.vip2_invites.get(claim.inviteId):null;
+    if(claim?.uid===uid&&inv?.email===e&&inv?.usedBy===uid&&vipRosterActive(inv,now))sources.push({label:'Private invitation',until:vipRosterMillis(inv.expiresAt)});
+    if(sources.length)out.push({uid,email:e,sources:sources.map(s=>s.label),expiresAt:Math.max(...sources.map(s=>s.until))});
+  }
+  return out.sort((a,b)=>a.email.localeCompare(b.email)||a.uid.localeCompare(b.uid));
+}
+async function vipRosterRead(database){
+  const names=['vip2_access_blocks','vip2_registry','vip2_grants','vip2_members','vip2_families','vip2_claims','vip2_invites'];
+  // First verify owner-authorized access-block collection, which exists only in the coordinated rule update.
+  const snapshot=async name=>{
+    const snap=await database.collection(name).limit(VIP_ROSTER_LIMIT+1).get({source:'server'});
+    if(snap.docs.length>VIP_ROSTER_LIMIT)throw new Error('Directory exceeds current display capacity. Pagination required.');
+    return [name,new Map(snap.docs.map(d=>[d.id,d.data()]))];
+  };
+  const rows=[await snapshot(names[0]),...await Promise.all(names.slice(1).map(snapshot))];
+  return vipRosterRows(Object.fromEntries(rows));
+}
 
-          ${renderOwnerMarkovPanel()}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Enrolled Students Roster -->
-            <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 space-y-3">
-              <h3 class="text-base font-black text-gray-900">Enrolled Students (${state.students.length})</h3>
-              ${state.students.map(s => `
-                <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-3 text-xs">
-                  <div>
-                    <p class="font-extrabold text-gray-900">${esc(s.name)} <span class="text-gray-400">(${esc(s.email)})</span></p>
-                    <p class="text-gray-500">${esc(s.plan)} • Track ${esc(s.level)}${Array.isArray(s.allowedTracks) ? ` • Unlocked: ${esc(s.allowedTracks.join(', '))}` : ''}</p>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-lg ${s.status === 'Active VIP' ? 'bg-[#E5F8D8] text-[#357A01]' : 'bg-amber-100 text-amber-800'} font-black">${esc(s.status)}</span>
-                </div>
-              `).join('')}
-            </div>
+// Legacy UI presents only a verified private roster, with no locally seeded names or fabricated status.
+const vipRosterView={status:'idle',ownerUid:'',rows:[],epoch:0,checkedAt:0,message:''};
+async function vipRosterVerifiedOwner(){
+  const user=fbAuth?.currentUser;
+  if(state.role!=='owner'||!user?.uid||!user.emailVerified||!fbDb)throw new Error('Verified owner sign-in required.');
+  const token=await user.getIdTokenResult(true);
+  if(fbAuth?.currentUser?.uid!==user.uid||!user.emailVerified||
+    !(token.claims?.role==='owner'||['mazzam1063@gmail.com','mazzam1064@gmail.com'].includes(vipRosterEmail(user.email))))throw new Error('Verified owner account required.');
+  return user;
+}
+function vipRosterStatusMarkup(){
+  if(vipRosterView.status==='loading')return '<p class="vip-roster-note">Checking registered learners and their access on Firebase…</p>';
+  if(vipRosterView.status==='unavailable')return '<p class="vip-roster-note">Verified student access is unavailable. Sign in as the Academy owner and confirm the secure access release is connected.</p><a class="vip-roster-link" href="./vip-owner-setup.html">Open verified owner workspace ↗</a>';
+  if(vipRosterView.status!=='ready')return '<p class="vip-roster-note">Checking verified owner access…</p>';
+  if(!vipRosterView.rows.length)return '<p class="vip-roster-note">No verified, active students found. Existing accounts and study records are preserved.</p>';
+  return vipRosterView.rows.map(row=>`<article class="vip-roster-person"><span class="vip-roster-avatar" aria-hidden="true">${esc(row.email[0].toUpperCase())}</span><div><strong>${esc(row.email)}</strong><small>${esc(row.sources.join(' · '))} · Access ends ${esc(new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(new Date(row.expiresAt)))}</small></div><button type="button" class="vip-roster-deactivate" data-student-uid="${esc(row.uid)}" onclick="vipRosterDeactivate(this)">Deactivate</button></article>`).join('');
+}
+function vipRosterRender(){
+  const host=document.getElementById('vipVerifiedRoster');
+  if(!host||state.activeTab!=='admin'||state.role!=='owner')return;
+  const count=document.getElementById('vipVerifiedRosterCount');
+  count.textContent=vipRosterView.status==='ready'?String(vipRosterView.rows.length):'—';
+  const markup=vipRosterStatusMarkup();if(host._vipRosterLastMarkup!==markup){host.innerHTML=markup;host._vipRosterLastMarkup=markup;}
+  const refresh=document.getElementById('vipVerifiedRosterRefresh');if(refresh)refresh.disabled=vipRosterView.status==='loading';
+  const notice=document.getElementById('vipVerifiedRosterNotice');if(notice)notice.textContent=vipRosterView.message;
+}
+function vipRosterStart(){
+  const host=document.getElementById('vipVerifiedRoster');if(!host||state.role!=='owner'||state.activeTab!=='admin')return;
+  if(vipRosterView.ownerUid!==String(fbAuth?.currentUser?.uid||'')){vipRosterView.epoch++;vipRosterView.rows=[];vipRosterView.status='idle';vipRosterView.ownerUid='';}
+  if(vipRosterView.status==='idle'||(vipRosterView.status==='ready'&&Date.now()-vipRosterView.checkedAt>45000))vipRosterRefresh();else vipRosterRender();
+}
+async function vipRosterRefresh(){
+  if(vipRosterView.status==='loading')return;
+  const epoch=++vipRosterView.epoch;
+  vipRosterView.status='loading';vipRosterView.rows=[];vipRosterView.message='';vipRosterView.ownerUid=String(fbAuth?.currentUser?.uid||'');vipRosterRender();
+  try{
+    const u=await vipRosterVerifiedOwner(),rows=await vipRosterRead(fbDb);
+    if(epoch!==vipRosterView.epoch||fbAuth?.currentUser?.uid!==u.uid||state.role!=='owner')return;
+    vipRosterView.rows=rows;vipRosterView.ownerUid=u.uid;vipRosterView.status='ready';vipRosterView.checkedAt=Date.now();
+  }catch{if(epoch!==vipRosterView.epoch)return;vipRosterView.rows=[];vipRosterView.status='unavailable';}
+  vipRosterRender();
+}
+async function vipRosterDeactivate(button){
+  if(button.disabled)return;
+  const uid=button.dataset.studentUid,row=vipRosterView.rows.find(r=>r.uid===uid);if(!row)return;
+  if(!window.confirm('Deactivate access for '+row.email+'? Their account, payments and study progress will not be deleted.'))return;
+  button.disabled=true;
+  try{
+    const u=await vipRosterVerifiedOwner(),rows=await vipRosterRead(fbDb);
+    if(u.uid!==fbAuth?.currentUser?.uid||!rows.some(r=>r.uid===uid&&r.email===row.email))throw new Error('Access changed. Refresh the directory.');
+    await fbDb.collection('vip2_access_blocks').doc(row.email).set({blocked:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await vipRosterRefresh();vipRosterView.message='Access deactivated. Existing study records are preserved.';vipRosterRender();
+  }catch{vipRosterView.message='Could not deactivate access. Verify owner sign-in and secure Firebase rules.';vipRosterRender();button.disabled=false;}
+}
+function vipRosterOwnerPanel(){
+  if(state.role!=='owner')return '<section class="vip-roster-card"><p class="vip-roster-note">Verified owner access required.</p></section>';
+  setTimeout(vipRosterStart,0);
+  return `<section class="vip-roster-wrap">
+    <div class="vip-roster-card"><header class="vip-roster-head"><div><span>VERIFIED ACCESS</span><h2>Active students</h2><p>Registered learners with current individual, family or invitation access.</p></div><button id="vipVerifiedRosterRefresh" class="vip-roster-link" type="button" onclick="vipRosterRefresh()">Refresh</button></header>
+    <strong id="vipVerifiedRosterCount" class="vip-roster-count">—</strong>
+    <div id="vipVerifiedRoster" aria-live="polite"><p class="vip-roster-note">Checking verified owner access…</p></div><p id="vipVerifiedRosterNotice" role="status"></p></div>
+    <div class="vip-roster-card"><h3>Membership controls</h3><p class="vip-roster-note">Manage private invitations, verified paid access and family plans from the secure owner workspace. Deactivated accounts retain their study progress.</p><a class="vip-roster-link" href="./vip-owner-setup.html">Open Academy owner workspace ↗</a></div>
+    </section>`;
+}
 
-            <!-- Restored Owner Notifications Feed -->
-            <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-gray-900">Recent Owner Alerts (${state.notifications.length})</h3>
-                <button type="button" onclick="state.notifications.forEach(n=>n.read=true); saveState(); renderApp();" class="text-xs font-bold text-[#1CB0F6] cursor-pointer">Mark all read</button>
-              </div>
-              <div class="space-y-2.5 max-h-72 overflow-y-auto">
-                ${state.notifications.slice(0, 12).map(n => `
-                  <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200 text-xs space-y-1.5">
-                    <div class="flex justify-between font-extrabold text-gray-900">
-                      <span>${esc(n.title)}</span>
-                      <span class="text-gray-400">${esc(n.time)}</span>
-                    </div>
-                    <p class="text-gray-600">${esc(n.detail)}</p>
-                    ${n.type === 'payment' && n.studentEmail && !n.approved ? `
-                      <button type="button" onclick="approveStudentPayment('${n.id}')" class="px-3 py-1.5 rounded-xl btn-duo-green text-[11px] font-black cursor-pointer">
-                        ✓ Verify Receipt &amp; Unlock Paid Level
-                      </button>
-                    ` : n.approved ? `<span class="inline-block px-2 py-0.5 rounded-lg bg-[#E5F8D8] text-[#357A01] font-black">✓ VIP Approved</span>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // Restored Complete Settings & Control Center Modal
+    function renderAdminVaultModule() { return vipRosterOwnerPanel(); }
 
     function vipInstalledRelease() {
       return {
@@ -7593,6 +7667,7 @@ service cloud.firestore {
         : [
             { id: 'account', label: '👤 Account' },
             { id: 'security', label: '🛡️ Privacy & Security' },
+            { id: 'notifications', label: '🔔 Inbox' },
             { id: 'backup', label: '📦 Drive & Backup' },
             { id: 'voices', label: 'Voice & accent' },
             { id: 'software', label: '↻ Software Update' }
@@ -7604,7 +7679,7 @@ service cloud.firestore {
           panel = vipSoftwareUpdateMarkup();
         } else if (t === 'account') {
           panel = `
-            <form id="setAccountForm" class="space-y-3 text-xs">
+            <div style="margin-bottom:16px">${vipPersonalHeader()}</div><form id="setAccountForm" class="space-y-3 text-xs">
               ${isOwner ? `
                 <div>
                   <label class="block font-bold text-gray-600 mb-1">Academy Brand Name</label>
@@ -7886,8 +7961,12 @@ service cloud.firestore {
             </form>
           `;
         } else if (t === 'notifications') {
+          vipInboxLast=vipInboxBodyMarkup();
+          panel = `<div class="vip-inbox-screen"><div id="vipInboxBody">${vipInboxLast}</div></div>`;
+        } else if (t === 'legacy-notices' && isOwner) {
           panel = `
             <div class="space-y-2.5 max-h-[50vh] overflow-y-auto">
+              ${state.notifications.filter(n=>n.id!=='n-init-1').length===0?'<div class="vip-inbox-empty"><strong>No account notices yet</strong><p>New account and payment review requests will appear here.</p></div>':''}
               ${state.notifications.filter(n=>n.id!=='n-init-1').map(n => `
                 <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-xs space-y-2">
                   <div class="flex justify-between font-extrabold text-gray-900">
@@ -7908,14 +7987,14 @@ service cloud.firestore {
 
 
         if(vipIsPhone()){
-          const names={account:'Account',security:'Privacy & Security',cloud:'Firebase Cloud',qr:'Payments & QR codes',viplinks:'VIP invite links',integrations:'Connected services',notifications:'Inbox',backup:'Backup & Drive',voices:'Voice & accent',software:'Software Update'};
+          const names={account:'Account',security:'Privacy & Security',cloud:'Firebase Cloud',qr:'Payments & QR codes',viplinks:'VIP invite links',integrations:'Connected services',notifications:'Inbox','legacy-notices':'Account & payment reviews',backup:'Backup & Drive',voices:'Voice & accent',software:'Software Update'};
           const descriptions={account:'Your account and profile',security:'Privacy and protection',cloud:'Cloud connection and synchronization',qr:'Payment instructions',viplinks:'Manage private invitations',integrations:'Zoom, Drive and Notion',notifications:'Academy notifications',backup:'Back up and restore your progress',voices:'Choose British or American pronunciation',software:'Version, build and update status'};
           const icons={account:'profile',security:'settings',cloud:'settings',qr:'settings',viplinks:'settings',integrations:'settings',notifications:'inbox',backup:'books',voices:'practice',software:'settings'};
           openModal(`<div class="vip-settings-screen"><div class="vip-inner-nav">
-            ${vipInnerBack(t==='root'?'closeModal()':"window._setSettingsTab('root')",t==='root'?'Back to app':'Back to Settings')}
+            ${vipInnerBack(t==='root'?'closeModal()':t==='legacy-notices'?"window._setSettingsTab('notifications')":"window._setSettingsTab('root')",t==='root'?'Back to app':t==='legacy-notices'?'Back to Inbox':'Back to Settings')}
             <div class="vip-inner-heading"><strong>${esc(t==='root'?'Settings':names[t]||'Settings')}</strong><small>${t==='root'?'VIP Academy':'Settings'}</small></div>
             <button type="button" aria-label="Close settings" class="vip-inner-icon" onclick="closeModal()">${vipIOSIcon('close')}</button>
-          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup','voices','software'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup','voices','software'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<section><h3 class="vip-section-label">Workspace</h3><div class="vip-panel vip-mobile-workspace-settings"><label for="vipMobileRegion">Region &amp; currency</label><select id="vipMobileRegion" onchange="changeRegion(this.value)">${Object.entries(REGIONS).map(([id,r])=>`<option value="${id}" ${id===state.region?'selected':''}>${esc(r.label)} (${esc(r.currency)})</option>`).join('')}</select><div style="font-size:12px;opacity:.75">Cloud: ${fbConnected?'Connected':'Local mode'}</div></div></section><p class="vip-build-caption">Version ${esc(vipInstalledRelease().version)} · Build ${esc(vipInstalledRelease().build)}</p></div>`:panel}</div></div>`,true);
+          </div><div class="vip-settings-body">${t==='root'?`<div class="vip-screen">${vipMobileGroup('Account & preferences',navTabs.filter(nt=>['account','security','backup','voices','software'].includes(nt.id)||(!isOwner&&nt.id==='notifications')).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id], "window._setSettingsTab('"+nt.id+"')")))}${isOwner?vipMobileGroup('Academy management',navTabs.filter(nt=>!['account','security','backup','voices','software'].includes(nt.id)).map(nt=>vipMobileRow(icons[nt.id],names[nt.id],descriptions[nt.id],"window._setSettingsTab('"+nt.id+"')"))):''}<section><h3 class="vip-section-label">Workspace</h3><div class="vip-panel vip-mobile-workspace-settings"><label for="vipMobileRegion">Region &amp; currency</label><select id="vipMobileRegion" onchange="changeRegion(this.value)">${Object.entries(REGIONS).map(([id,r])=>`<option value="${id}" ${id===state.region?'selected':''}>${esc(r.label)} (${esc(r.currency)})</option>`).join('')}</select><div style="font-size:12px;opacity:.75">Cloud: ${fbConnected?'Connected':'Local mode'}</div></div></section><p class="vip-build-caption">Version ${esc(vipInstalledRelease().version)} · Build ${esc(vipInstalledRelease().build)}</p></div>`:panel}</div></div>`,true);
         }else 
         openModal(`
           <div class="vip-settings-header flex items-center justify-between mb-4">
@@ -7933,6 +8012,7 @@ service cloud.firestore {
           ${panel}
         `);
 
+        if(t==='notifications'){vipInboxMarkRead();if(vipInboxProtected())vipRefreshSecureHomework();else if(vipInboxStage==='cached'&&navigator.onLine!==false&&fbConnected)vipInboxRetry();}
         const accForm = document.getElementById('setAccountForm');
         if (accForm) {
           accForm.addEventListener('submit', async (e) => {
@@ -12561,27 +12641,7 @@ service cloud.firestore {
 
     // 6. OWNER 7-STATE MARKOV RETENTION CLASSIFIER (CURR)
     function renderOwnerMarkovPanel() {
-      const students = state.students || [];
-      const activeCurr = students.filter(s => s.status === 'Active VIP').length;
-      const pending = students.filter(s => s.status !== 'Active VIP').length;
-      return `
-        <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-black uppercase">7-STATE MARKOV RETENTION MODEL</span>
-              <h3 class="text-base font-black text-gray-900 mt-1">Current User Retention (CURR) &amp; At-Risk Monitor</h3>
-            </div>
-            <span class="text-xs font-bold text-gray-500">Synced with Firebase Notification Bandit</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
-            <div class="p-3 rounded-2xl bg-[#E5F8D8] border border-[#58CC02]"><div class="text-lg font-black text-[#357A01]">${activeCurr}</div><div class="font-bold text-gray-700">Current (CURR)</div></div>
-            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200"><div class="text-lg font-black text-[#1899D6]">${pending}</div><div class="font-bold text-gray-700">New / Pending</div></div>
-            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><div class="text-lg font-black text-amber-700">0</div><div class="font-bold text-gray-700">At-Risk WAU (1–6d)</div></div>
-            <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200"><div class="text-lg font-black text-orange-700">0</div><div class="font-bold text-gray-700">At-Risk MAU (7–29d)</div></div>
-            <div class="p-3 rounded-2xl bg-gray-100 border border-gray-200"><div class="text-lg font-black text-gray-600">0</div><div class="font-bold text-gray-700">Dormant (30d+)</div></div>
-          </div>
-        </div>
-      `;
+      return '<p class="vip-roster-note">Retention is unavailable without verified, consented activity data.</p>';
     }
 
     // 7. DEDICATED PRACTICE & CAT HUB VIEW
@@ -17773,7 +17833,110 @@ service cloud.firestore {
     }
     function vipLibraryOnlineReadNative(i){const r=vipLibraryOnlineResults[i];if(r?.source==='gutendex')openGutenbergBookNative(r.title,r.author)}
 
-    function vipMobileProfile(){return `<div class="vip-screen"><div class="vip-profile-head"><span class="vip-avatar">${vipIOSIcon('profile')}</span><div><h1>Profile</h1><p class="vip-kicker">${esc(state.studentName||state.currentUser?.name|| (state.role==='owner'?'Academy owner':'Your account'))}</p></div></div>
+        /* Identity-scoped personal profile; never touches shared academy state. */
+    const vipPersonalProfileCache=new Map(),vipPersonalProfileReads=new Map();
+    let vipPersonalProfileDb;
+    function vipPersonalIdentity(){
+      const u=state.currentUser;
+      if(state.role==='guest'||!u)return null;
+      const email=String(u.email||'').trim().toLowerCase(),auth=typeof fbAuth!=='undefined'?fbAuth?.currentUser:null;
+      // Match active app account before using Auth identity, not a stale Firebase session.
+      const verified=auth&&auth.emailVerified&&auth.email?.toLowerCase()===email&&(!u.uid||u.uid===auth.uid)?auth:null;
+      const uid=String(verified?.uid||u.uid||'');
+      if(!uid&&!email)return null;
+      return {key:state.role+'|'+(uid?'uid:'+uid:'email:'+email),email,verified,name:String(verified?.displayName||u.name||state.studentName||'').trim()};
+    }
+    function vipPersonalDb(){
+      if(!vipPersonalProfileDb)vipPersonalProfileDb=new Promise((resolve,reject)=>{
+        const req=indexedDB.open('vip-academy-personal-profile',1);
+        req.onupgradeneeded=()=>req.result.createObjectStore('profiles');
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      }).catch(e=>{vipPersonalProfileDb=null;throw e});
+      return vipPersonalProfileDb;
+    }
+    async function vipPersonalRead(key){
+      const db=await vipPersonalDb();
+      return new Promise((resolve,reject)=>{const r=db.transaction('profiles','readonly').objectStore('profiles').get(key);r.onsuccess=()=>resolve(r.result||{});r.onerror=()=>reject(r.error)});
+    }
+    async function vipPersonalWrite(key,value){
+      const db=await vipPersonalDb();
+      await new Promise((resolve,reject)=>{const tx=db.transaction('profiles','readwrite');tx.objectStore('profiles').put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+      vipPersonalProfileCache.set(key,value);
+    }
+    function vipPersonalLoad(identity){
+      if(!identity)return Promise.resolve({});
+      const key=identity.key;
+      if(vipPersonalProfileCache.has(key))return Promise.resolve(vipPersonalProfileCache.get(key));
+      if(vipPersonalProfileReads.has(key))return vipPersonalProfileReads.get(key);
+      const req=vipPersonalRead(key).then(value=>{vipPersonalProfileCache.set(key,value);if(vipPersonalIdentity()?.key===key)vipPersonalUpdateHeaders();return value}).catch(()=>({})).finally(()=>vipPersonalProfileReads.delete(key));
+      vipPersonalProfileReads.set(key,req);return req;
+    }
+    function vipPersonalValues(identity=vipPersonalIdentity()){
+      const value=identity?vipPersonalProfileCache.get(identity.key)||{}:{};
+      return {name:String(value.name||identity?.name||(state.role==='owner'?'Academy owner':'Your account')),photo:/^data:image\/(?:jpeg|png|webp);base64,/i.test(value.photo||'')?value.photo:''};
+    }
+    function vipPersonalUpdateHeaders(){
+      const identity=vipPersonalIdentity(),value=vipPersonalValues(identity);
+      document.querySelectorAll('[data-vip-personal-name]').forEach(el=>el.textContent=value.name);
+      document.querySelectorAll('[data-vip-personal-avatar]').forEach(el=>{
+        let img=el.querySelector('img');
+        if(value.photo){if(!img){img=document.createElement('img');img.alt='';el.append(img)}img.src=value.photo;}
+        else img?.remove();
+        el.classList.toggle('has-personal-photo',!!value.photo);
+      });
+    }
+    function vipPersonalHeader(){
+      const identity=vipPersonalIdentity(),v=vipPersonalValues(identity);
+      if(identity)void vipPersonalLoad(identity);
+      return `<div class="vip-profile-head vip-personal-head"><button type="button" class="vip-avatar vip-personal-avatar ${v.photo?'has-personal-photo':''}" data-vip-personal-avatar aria-label="Edit profile photo" onclick="vipOpenPersonalProfile()">${vipIOSIcon('profile')}${v.photo?`<img alt="" src="${esc(v.photo)}">`:''}</button><div class="vip-personal-heading"><h1 data-vip-personal-name>${esc(v.name)}</h1><p class="vip-kicker">${state.role==='owner'?'Academy owner':'Student'}</p></div><button type="button" class="vip-personal-edit" onclick="vipOpenPersonalProfile()">Edit</button></div>`;
+    }
+    async function vipOpenPersonalProfile(){
+      const identity=vipPersonalIdentity();
+      if(!identity)return;
+      await vipPersonalLoad(identity);
+      if(vipPersonalIdentity()?.key!==identity.key)return;
+      const v=vipPersonalValues(identity);
+      openModal(`<div class="vip-settings-screen vip-personal-editor"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to profile')}<div class="vip-inner-heading"><strong>Edit profile</strong></div><button class="vip-inner-icon" aria-label="Close profile" onclick="closeModal()">${vipIOSIcon('close')}</button></div><div class="vip-settings-body"><form id="vipPersonalForm" class="vip-personal-form"><div class="vip-personal-photo-picker"><div class="vip-avatar vip-personal-avatar vip-personal-preview ${v.photo?'has-personal-photo':''}" id="vipPersonalPreview">${vipIOSIcon('profile')}${v.photo?`<img alt="" src="${esc(v.photo)}">`:''}</div><label class="vip-personal-edit" for="vipPersonalFile">Choose photo</label><input id="vipPersonalFile" type="file" accept="image/*" hidden><button type="button" class="vip-personal-remove" id="vipPersonalRemove">Remove photo</button></div><div class="vip-personal-fields"><label for="vipPersonalName">Display name</label><input id="vipPersonalName" required maxlength="80" autocomplete="name" value="${esc(v.name)}"><label>Email</label><p>${esc(identity.email||'Signed in')}</p></div><p class="vip-personal-note">Your profile photo is saved locally for this account in this browser. It does not sync across devices. ${identity.verified?'Your display name can also update your verified Firebase account.':'Your display name is saved on this device until a verified account connection is available.'}</p><p role="status" id="vipPersonalFeedback" class="vip-personal-note"></p><button type="submit" class="vip-personal-save">Save profile</button></form></div></div>`,false);
+      const form=document.getElementById('vipPersonalForm'),feedback=document.getElementById('vipPersonalFeedback'),preview=document.getElementById('vipPersonalPreview'),fileInput=document.getElementById('vipPersonalFile');
+      let photo=v.photo,readGeneration=0,isWorking=false;
+      const showPhoto=()=>{preview.querySelector('img')?.remove();if(photo){const img=document.createElement('img');img.alt='';img.src=photo;preview.append(img)}preview.classList.toggle('has-personal-photo',!!photo)};
+      fileInput.onchange=async()=>{
+        const file=fileInput.files?.[0];if(!file)return;
+        const generation=++readGeneration;isWorking=true;feedback.textContent='';
+        try{const data=await vipPersonalResize(file);if(generation!==readGeneration||!form.isConnected)return;photo=data;showPhoto()}
+        catch{if(generation===readGeneration)feedback.textContent='Could not open this image. Try a JPEG, PNG or WebP photo under 20 MB.'}
+        finally{if(generation===readGeneration)isWorking=false;fileInput.value=''}
+      };
+      document.getElementById('vipPersonalRemove').onclick=()=>{++readGeneration;isWorking=false;photo='';showPhoto();fileInput.value=''};
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        if(isWorking||vipPersonalIdentity()?.key!==identity.key)return;
+        const name=document.getElementById('vipPersonalName').value.trim();
+        if(!name){feedback.textContent='Enter a display name.';return}
+        isWorking=true;
+        try{
+          await vipPersonalWrite(identity.key,{name,photo});
+          const auth=vipPersonalIdentity()?.verified;
+          if(vipPersonalIdentity()?.key!==identity.key)return;
+          if(auth&&typeof auth.updateProfile==='function')try{await auth.updateProfile({displayName:name})}catch{feedback.textContent='Saved on this device. Cloud display name could not be updated.';vipPersonalUpdateHeaders();return}
+          vipPersonalUpdateHeaders();if(form.isConnected&&!document.getElementById('modalBackdrop').classList.contains('hidden'))closeModal();
+        }catch{feedback.textContent='Could not save the profile on this device. Please try again.'}
+        finally{isWorking=false}
+      };
+    }
+    async function vipPersonalResize(file){
+      if(!file.type.startsWith('image/')||file.size>20*1024*1024)throw Error('Invalid image');
+      const url=URL.createObjectURL(file);
+      try{
+        const img=new Image();img.src=url;await img.decode();
+        const ratio=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+        const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        const photo=canvas.toDataURL('image/jpeg',0.9);if(photo.length>3*1024*1024)throw Error('Image too large');return photo;
+      }finally{URL.revokeObjectURL(url)}
+    }
+
+    function vipMobileProfile(){return `<div class="vip-screen">${vipPersonalHeader()}
       ${vipMobileStats()}
       ${vipMobileGroup('Account',[vipMobileRow('settings','Settings','Account and preferences',"openSettingsModal('account')"),vipMobileRow('settings','Privacy & security','Manage your account safely',"openSettingsModal('security')"),vipMobileRow('inbox','Inbox','Homework and class activity','vipOpenInbox()'),...(state.role==='owner'?[vipMobileRow('settings','Owner controls','Student and subscription management',"setWorkspaceTab('admin')")]:[])])}
       ${vipMobileGroup('Learning',[vipMobileRow('practice','Kid mode','Child-friendly learning',"setWorkspaceTab('kids')"),vipMobileRow('practice','Placement test','Measure your English level','openAdaptivePlacementTest()'),vipMobileRow('books','Vocabulary','Your flashcards',"setWorkspaceTab('vocab')"),vipMobileRow('path','Assignments','Writing and speaking tasks',"setWorkspaceTab('assignments')"),vipMobileRow('practice','Translator','Translate and learn',"setWorkspaceTab('translator')"),vipMobileRow('videos','Workspace','Zoom, Drive and Notion',"setWorkspaceTab('workspace')")])}
@@ -18098,7 +18261,7 @@ renderPathModule=function(){const base=vipDesktopPathBefore.apply(this,arguments
     }
 
 // Real course inbox. No demo entries or personal work in the public academy document.
-var vipPublicHomework=[],vipPublicInboxEnabled=true,vipSecureHomework=[],vipSecureInboxEnabled=true,vipInboxStatus='Waiting for connection',vipInboxScreen='',vipInboxLast='',vipInboxBusy=false,vipInboxRoleKey='';
+var vipPublicHomework=[],vipPublicInboxEnabled=true,vipSecureHomework=[],vipSecureInboxEnabled=true,vipInboxStatus='Waiting for connection',vipInboxStage='loading',vipInboxScreen='',vipInboxLast='',vipInboxBusy=false,vipInboxRoleKey='';
 const vipInboxProtected=()=>Boolean(window.VIP_IDENTITY?.uid&&window.parent!==window);
 function vipInboxIdentity(){return String(state.currentUser?.uid||state.currentUser?.email||'').toLowerCase()}
 function vipInboxSeen(){try{return new Set(JSON.parse(localStorage.getItem('vip.homework.seen.v1:'+encodeURIComponent(vipInboxIdentity()))||'[]'))}catch{return new Set()}}
@@ -18114,22 +18277,60 @@ function vipInboxNotify(oldRows,newRows){
  if(typeof Notification!=='undefined'&&Notification.permission==='granted'){try{new Notification('VIP Academy',{body:'You have a new homework notice.',tag:'vip-academy-homework'})}catch{}}
 }
 var vipInboxLoaded=false;
-function vipReceivePublicInbox(remote){
+function vipInboxSetConnection(stage,status){vipInboxStage=stage;vipInboxStatus=status;vipInboxRefreshDisplay()}
+function vipInboxConnection(){
+ if(navigator.onLine===false)return {stage:'offline',label:'Offline · new notices cannot sync'};
+ if(vipInboxStage==='loading'&&!vipInboxProtected()&&!fbConnected)return {stage:'disconnected',label:'Inbox is not connected'};
+ return {stage:vipInboxStage,label:vipInboxStatus};
+}
+function vipInboxEmpty(view){
+ const states={
+  synced:['No homework notices yet','Real assignments will appear here when the academy sends them.'],
+  offline:['You’re offline','Reconnect to check for new messages.'],
+  disconnected:['Inbox not connected','Connect the academy cloud to check for messages.'],
+  error:['Could not load messages','The connection or access check failed. Try again.'],
+  denied:['Inbox access unavailable','Sign in to your verified account to check for private homework.'],
+  cached:['No saved notices on this device','New messages will appear after an online refresh.'],
+  loading:['Checking for messages…','Homework and notices will appear here when the check finishes.']
+ };
+ const text=states[view.stage]||states.loading;
+ return '<div class="vip-inbox-empty" role="status">'+vipIOSIcon('inbox')+'<strong>'+text[0]+'</strong><p>'+text[1]+'</p></div>';
+}
+let vipInboxRetrying=false;
+async function vipInboxRetry(){
+ if(vipInboxRetrying)return;
+ if(navigator.onLine===false){vipInboxRefreshDisplay();return;}
+ vipInboxRetrying=true;vipInboxSetConnection('loading','Checking for messages…');
+ try{
+   if(vipInboxProtected()){await vipRefreshSecureHomework();return}
+   if(!fbConnected||!fbDb){
+     if(state.firebaseConfig?.apiKey&&state.firebaseConfig?.projectId&&initFirebaseFromState(false)&&fbDb){
+       /* Existing owner-authorized configuration only; never create a new project. */
+     }else{vipInboxSetConnection('disconnected','Inbox is not connected');return}
+   }
+   const snapshot=await Promise.race([fbDb.collection('vip_academy').doc('main').get({source:'server'}),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),10000))]);
+   vipReceivePublicInbox(snapshot.exists?snapshot.data():{},false);
+ }catch(e){vipInboxSetConnection(e?.code==='permission-denied'?'denied':'error',e?.code==='permission-denied'?'Inbox access unavailable':'Could not load messages')}
+ finally{vipInboxRetrying=false;}
+}
+window.addEventListener('online',()=>{vipInboxRefreshDisplay();if(document.getElementById('vipInboxBody')&&!document.getElementById('modalBackdrop')?.classList.contains('hidden'))vipInboxRetry()});
+window.addEventListener('offline',()=>vipInboxRefreshDisplay());
+function vipReceivePublicInbox(remote,fromCache=false){
  const a=(Array.isArray(remote?.publicHomeworkNotices)?remote.publicHomeworkNotices:[]).filter(vipInboxSafePublic).slice(0,100).sort((a,b)=>b.publishedAt-a.publishedAt);
  vipPublicInboxEnabled=remote?.homeworkNotificationsEnabled!==false;
  if(vipInboxLoaded)vipInboxNotify(vipPublicHomework,a);
- vipPublicHomework=a;vipInboxLoaded=true;vipInboxStatus='Synced · academy-wide notices';
+ vipPublicHomework=a;vipInboxLoaded=true;vipInboxStage=fromCache?'cached':'synced';vipInboxStatus=fromCache?'Saved copy · refresh for new messages':'Synced · academy-wide notices';
  vipInboxRefreshDisplay();
 }
 window.vipInboxSecureRefresh=function(data){
  if(!vipInboxProtected())return;
- if(!data||!Array.isArray(data.items)){vipInboxStatus='Homework unavailable. Try again with an active connection.';vipInboxRefreshDisplay();return;}
+ if(!data||!Array.isArray(data.items)){vipInboxSetConnection('error','Could not load private homework');return;}
  const rows=data.items.filter(x=>x.studentUid===window.VIP_IDENTITY.uid);
  vipSecureInboxEnabled=data.enabled!==false;
  if(vipInboxLoaded)vipInboxNotify(vipSecureHomework,rows);
- vipSecureHomework=rows;vipInboxLoaded=true;vipInboxStatus='Private homework · synced';vipInboxRefreshDisplay();
+ vipSecureHomework=rows;vipInboxLoaded=true;vipInboxStage='synced';vipInboxStatus='Private homework · synced';vipInboxRefreshDisplay();
 };
-async function vipRefreshSecureHomework(){if(!vipInboxProtected())return;try{const r=await window.parent.vipApi('/api/homework',{method:'GET'});if(!r.ok)throw Error();window.vipInboxSecureRefresh(await r.json())}catch{window.vipInboxSecureRefresh(null)}}
+async function vipRefreshSecureHomework(){if(!vipInboxProtected())return;try{const r=await window.parent.vipApi('/api/homework',{method:'GET'});if(r.status===403){vipSecureHomework=[];vipInboxSetConnection('denied','Inbox access unavailable');return;}if(!r.ok)throw Error();window.vipInboxSecureRefresh(await r.json())}catch{window.vipInboxSecureRefresh(null)}}
 function vipInboxMarkRead(){const ids=vipInboxRows().map(x=>x.id),seen=[...new Set([...vipInboxSeen(),...ids])].slice(-400);try{localStorage.setItem('vip.homework.seen.v1:'+encodeURIComponent(vipInboxIdentity()),JSON.stringify(seen))}catch{};if(vipInboxProtected())window.parent.vipApi('/api/homework/read',{method:'POST',body:'{}'}).catch(()=>{});vipInboxRefreshDisplay()}
 function vipInboxRefreshDisplay(){
  if(typeof updateHeaderControls==='function'&&document.getElementById('headerUserControls'))updateHeaderControls();
@@ -18140,15 +18341,15 @@ function vipInboxRefreshDisplay(){
 }
 function vipInboxBodyMarkup(){
  const rows=vipInboxRows(),owner=state.role==='owner'&&!vipInboxProtected(),secure=vipInboxProtected(),seen=vipInboxSeen();
- const status=vipInboxLoaded?vipInboxStatus:(!navigator.onLine?'Offline · reconnect to load new homework':vipInboxStatus);
- return `<div class="vip-inbox-summary"><div><h3>${owner?'Class notices':'Your homework'}</h3><p>${esc(status)}</p></div>${owner?'<button class="vip-inbox-primary" onclick="vipInboxCompose()">New notice</button>':''}</div>
+ const view=vipInboxConnection(),status=view.label;
+ return `<div class="vip-inbox-summary"><div><h3>${owner?'Class notices':'Your homework'}</h3><p>${esc(status)}</p>${view.stage!=='synced'&&view.stage!=='loading'?'<button type="button" class="vip-inbox-link" onclick="vipInboxRetry()">Retry connection</button>':''}</div>${owner?'<button class="vip-inbox-primary" onclick="vipInboxCompose()">New notice</button>':''}</div>
  <div class="vip-inbox-policy"><strong>Notifications ${vipInboxEnabled()?'on':'paused by owner'}</strong><small>${secure?'Only you and the academy owner can see your assigned work.':'Academy-wide, non-private homework notices. Private submissions require the verified learning portal.'}</small>
  ${owner?'<button class="vip-inbox-link" onclick="vipInboxTogglePolicy()"> '+(vipInboxEnabled()?'Pause new notice alerts':'Resume new notice alerts')+'</button>':''}
  <small>In-app alerts follow academy settings. Device notification permission remains controlled by the operating system; background push is not configured.</small>
  ${typeof Notification!=='undefined'&&Notification.permission==='default'?'<button class="vip-inbox-link" onclick="vipInboxDevicePermission()">Enable device alerts</button>':''}
  </div>
  ${rows.length?rows.map(x=>`<article class="vip-inbox-item"><div class="vip-inbox-itemhead"><span class="vip-inbox-glyph">${vipIOSIcon('path')}</span><div><strong>${esc(x.title)}</strong><small>${esc(x.due||'No deadline')} · ${esc(secure?'Assigned to you':'Academy homework')}</small></div>${!x.studentSeenAt&&!seen.has(x.id)&&vipInboxEnabled()?'<span class="vip-inbox-dot"></span>':''}</div>
- ${secure?`<p>${esc(x.instructions)}</p>${x.submittedAt?'<p class="vip-inbox-complete">Submitted to your teacher</p>':`<label class="vip-inbox-response">Your response<textarea maxlength="4000" rows="4" id="vipHomeworkAnswer-${esc(x.id)}" placeholder="Write your homework response"></textarea></label><button class="vip-inbox-primary" onclick="vipInboxSubmit('${esc(x.id)}',this)">Submit homework</button><p role="status" class="vip-inbox-inline"></p>`}`:''}</article>`).join(''):'<div class="vip-inbox-empty">'+vipIOSIcon('inbox')+'<strong>No homework notices yet</strong><p>Real assignments will appear here when the academy sends them.</p></div>'}
+ ${secure?`<p>${esc(x.instructions)}</p>${x.submittedAt?'<p class="vip-inbox-complete">Submitted to your teacher</p>':`<label class="vip-inbox-response">Your response<textarea maxlength="4000" rows="4" id="vipHomeworkAnswer-${esc(x.id)}" placeholder="Write your homework response"></textarea></label><button class="vip-inbox-primary" onclick="vipInboxSubmit('${esc(x.id)}',this)">Submit homework</button><p role="status" class="vip-inbox-inline"></p>`}`:''}</article>`).join(''):vipInboxEmpty(view)}
  <p id="vipInboxError" role="status" class="vip-inbox-inline"></p>
  ${owner?' <button class="vip-inbox-link" onclick="vipOpenLegacyNotices()">Existing account notices and payment reviews</button>':''}`;
 }
@@ -18158,9 +18359,9 @@ function vipOpenInbox(){
  if(current&&!document.getElementById('modalBackdrop')?.classList.contains('hidden')){vipInboxMarkRead();return;}
  vipInboxLast=vipInboxBodyMarkup();
  openModal(`<div class="vip-settings-screen vip-inbox-screen"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to app')}<div class="vip-inner-heading"><strong>Inbox</strong><small>Homework &amp; class activity</small></div><button type="button" class="vip-inner-icon" onclick="closeModal()" aria-label="Close inbox">${vipIOSIcon('close')}</button></div><div class="vip-settings-body"><div id="vipInboxBody">${vipInboxLast}</div></div></div>`);
- vipInboxMarkRead();if(vipInboxProtected())vipRefreshSecureHomework();
+ vipInboxMarkRead();if(vipInboxProtected())vipRefreshSecureHomework();else if(vipInboxStage==='cached'&&navigator.onLine!==false&&fbConnected)vipInboxRetry();
 }
-function vipOpenLegacyNotices(){openSettingsModal('notifications')}
+function vipOpenLegacyNotices(){if(state.role==='owner'&&!vipInboxProtected())openSettingsModal('legacy-notices')}
 function vipInboxDevicePermission(){if(typeof Notification==='undefined')return;Notification.requestPermission().then(()=>vipInboxRefreshDisplay()).catch(()=>{})}
 async function vipInboxVerifiedOwner(){if(state.role!=='owner'||!fbConnected||!fbDb||!fbAuth?.currentUser?.emailVerified)throw Error('Sign in with the verified owner account in Firebase before publishing.');const u=fbAuth.currentUser,c=await u.getIdTokenResult();if(c.claims?.role!=='owner'&&!['mazzam1063@gmail.com','mazzam1064@gmail.com'].includes(String(u.email).toLowerCase()))throw Error('Verified owner required.');}
 function vipInboxCompose(){
@@ -18176,7 +18377,7 @@ async function vipInboxPublish(event){
  try{await vipInboxVerifiedOwner();const title=f.querySelector('#vipNoticeTitle').value.trim(),due=f.querySelector('#vipNoticeDue').value.trim();
  if(!title||!due)throw Error('Enter a notice and deadline.');const item={id:'hw-'+crypto.randomUUID(),title,due,publishedAt:Date.now()};
  const ref=fbDb.collection('vip_academy').doc('main');await fbDb.runTransaction(async tx=>{const snapshot=await tx.get(ref);if(!snapshot.exists)throw Error('Academy configuration unavailable.');const old=Array.isArray(snapshot.data().publicHomeworkNotices)?snapshot.data().publicHomeworkNotices.filter(vipInboxSafePublic):[];tx.update(ref,{publicHomeworkNotices:[item,...old].slice(0,100)})});
- vipPublicHomework=[item,...vipPublicHomework.filter(x=>x.id!==item.id)].slice(0,100);vipInboxLoaded=true;vipInboxStatus='Synced · academy-wide notices';vipInboxMarkRead();vipInboxReturn();
+ vipPublicHomework=[item,...vipPublicHomework.filter(x=>x.id!==item.id)].slice(0,100);vipInboxLoaded=true;vipInboxStage='synced';vipInboxStatus='Synced · academy-wide notices';vipInboxMarkRead();vipInboxReturn();
  }catch(e){err.textContent=e.code==='permission-denied'?'Firebase has not authorized this owner to publish.':e.message||'Could not publish.'}finally{vipInboxBusy=false;b.disabled=false}
 }
 async function vipInboxTogglePolicy(){
@@ -18375,7 +18576,7 @@ speakWordWithAccent=function(text,accent=vipVoiceAccent(),slow=false){
 };
 speakCrystalClear=function(text,slow=false){return speakWordWithAccent(text,vipVoiceAccent(),slow)};
 speakKidsText=function(text,slow=false){return speakWordWithAccent(text,vipVoiceAccent(),slow)};
-playDistinctAccentWord=function(word,accent='en-US',slow=false){return speakWordWithAccent(word,accent,slow)};
+playDistinctAccentWord=function(word,accent='en-US',slow=false){const clean=String(word||'').trim();if(!clean)return;stopAllSpeech();return vipVoiceAudio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(clean)+'&type='+(accent==='en-GB'?1:2),slow,()=>vipDedicatedSpeak(clean,accent,slow));};
 playNativeAudioClip=function(url,slow,fallbackWord,accent=vipVoiceAccent()){
  const target=typeof event!=='undefined'?event?.target?.closest?.('button'):null;
  if(!url)return fallbackWord?speakWordWithAccent(fallbackWord,accent,slow):Promise.resolve(false);
@@ -18391,6 +18592,92 @@ function vipOpenHumanBook(book,chIdx,slow){
  if(vipIsPhone())return vipOpenMobileAudiobook(a.title,a.archiveId,{chapter:title,slow});
  return openNativeAudiobookPlayer(a.title,a.archiveId);
 }
+
+
+// VIP dedicated narrator. Kokoro is neural text-to-speech, not device TTS or recorded audiobook playback.
+const vipDedicated={worker:null,ctx:null,job:0,active:0,next:0,sources:new Set(),ready:false,loading:false,percent:0,stage:'',anchor:null,workerPromise:null};
+const vipDedicatedPreviews={'en-US':'data:audio/mpeg;base64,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QUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUz/80TE6xO4wm5eYYZwQU1FMy4xMDBVVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjH/8zTE7w84Gk4yYkAAMDBVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yTE7QZoCkmQMAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVU=','en-GB':'data:audio/mpeg;base64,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TLZetQhLAuH3VUhYX4StzufigOmTAcApN3L93Dszy7N/HrPzfFT/ytbkHCOXTHO8KtLUtPqyM90UOGYSV//ZHZTOSU1P////S2jqh385eZClcxyKRXVP////T0bPV44zCSIY9YYocJH/82TE9h/DAur+eUc8GbLaYFJHYoR3JHYDnW9tN+t3C8kWxtKqCyrUpp0t3VQTAQPP9CCUqUNZ5l1vdstVaRKzHYb3Qjnqk46dUMhAHFanFTOqFVf/7mndhowxhj+wsROgE3R//j1PvQmSeCYND50w7//05sWA4SAAPhd4gDUq0MSrFIqSZQSHIDrsevlevqT/81TE+h975ur+wgTZgt+mt6JshVG0wyxXw/G8YqUfn8qX2k4i/2iv78sYWATNE1vgW1TaqWyMuS0QFE0Yzs7Pol2z5SkEhjKYolSf9HJyNLs7f////7Vu7rMUzmOQ5FKhnW7JdP/////I3RVqJgViXUkeDq/9RmL/82TE5xvhqub+wkqY1hgKqt7fX5okx6o76gBKu10mCaFdSeCeMbOEJgQXw7m7VUUeMWUtp0CJjoCNpc1KRJdWzlaCARNZcIbV+3VKi1agl1IFK22nVzZujvt///v/IqsDTtVCzVexApkhBW////bRWLoSZWmASFDaAwAc2HgHV7mh9/ZqAheFMOmD+8nZFyL/81TE+h1Dut8eeYTpQWuAkSHoDYEDZH+q0wUsKfC1GtBKmuKvzanaz9Z4caEotFY45ok/bi26uzqmMCZlKZtB2V+vVqgKlBITage5ejaoKokUzXVRX///+raO70z1QaiwiQthdt/////9e3yNmoh0QlxIWfmiFKL/82TE8B5TntJ+egUBEClH/d+/V/72sZhPVYI6LguiCimCImsKhLWqaNY4aEokW11BDPvJMw0pvpJ/XiOowWVhMVIxw82q7t//5OEDqgd/zvcrIhl/////+XXmLn0sdmtM6///////776qjjXAhi+wIDKR1uc1INWzi3nd+rn/yJETr/LTAoRDzcSQLQdW3qn/81TE+R1zyq2Wy8qQUkQvMh8PkcAiEUZa/LWsCLXoyspnqQfKnMpWONWt0f//dDGsBGOgGMjemdAIgwdRTxQ///4uUDR6QOCVQVA08n//ySmCMqBiAnC4JMlQubCYol45AOd8CvWDrrfzAM8OKtpUNVyTMsYrDrf/81TE7ho7us7+asqVSQginezModqq5NC6IIId4gp3lndXLUbb7KkeIh5xBTKZ9P/92HCI1aFf9KKoqgGMwmceyT//63JkhhsiGhZT3f/9GwNAzgYeFgNIxFIB5CphE3aG12KSx4lbkiJi6q/ffxX08+X0tI0LxNb/81TE8Btx6rpewgSwns9/bebfLC+fP3pNkIclazvoOh8jam5eiXmhBxjr9P/23pQpYo4w4hfa6TCktK7MfNl/////SzhaBKCKlM/f/vK4TqPZFpEkLPJMR/G1glRGVoArv3vvl1E6ApELjirUkRERIkSLxuls4CH/81TE7RmJ7qpeeYqQwH6F/2Zh10Yv1KamaqucDBSZWgKKlMVbFmdvL1ViJ/KIjlRzCwdKkkgUUPAqRhoEm2YohEWAFKs8ayKHM5WecdF3C44m+bNzpu+Zfa8RBw80jKAqR21NiSTjaNVXIzETzkDJyJo+xPLsrRf/81TE8Roaqp5eeMVAWvHe/16IQkgCA7iwUDsVnnPGzVwaCZ0so3Nqmj4L3ikgJQmRNhA2okGx6g7ToqhqYSUYxgbOPNLvmQYUg6hJJZ10MzlcX91lTMw7vbSq+1vkrckwlkkjTQQAFoRjgFQGA1RwTUiGYcuX5f3/81TE8x0BupMeSMq4wrVUn6SKakaDIqdRIEUKuE7+tLU5aD+ShfrW7pui9GQyVGDJcxHnR0E61WUimUjxLm5fdNXV/Umi6kEjRBaB0cZuPP///8uM7dkLF///z6DdMgM///q3TMm7mrgLMIIneUUlIKRMoBrqo2j/81TE6hhIYmJVTAAAzI82VYLBjVEtmDCmkbC7Z3U50JCZBnnhvBjNFol+WnmmCY2B7JONDbGFgRACBhzpfBxRoAG2Gzl5XeWjT33/gEucahQw4dUBsBXpVTNJdWL3YBSLZugKMgw0hC5RmMG8VV+rUyYdPyivQtz/82TE8x4CcnZdmGgAFLD3RUeQ0CB5c4im7HmcytuLoQ3k40OyetSbnn/U3NIoyAmOSos4WgVF+MqiTvW8Nc5G5TI3Ic/DK8uRSx1mcPwk2AAlOIYLUJ8TEt5d1T0sNT29zFWzvG1EeX5Zhnj7IGmNgZYyxpzKGoOAuxxHYZaqdNRgG+91Kpbescwyxu/TU37/87TE/lEEOq8fmskA8NV5iHIzOW8t50cbwkMy7bX4Fa228MSj5Y7E41t+7+eow49+7TVv1jhl+7VXGrzGrzWOrVL3ncamOd+t9vKknLuGWH27vaUF9GykYdq7jwWETk17SsID+r1a9ajbOBuTyhXUWLWu61lp9raUm20kTfh8NaoTxcDo8Wj0NUFDnVnHGDrUIJVtGJsZT7XV6LGatXNyw/t+uWydWSTQtS6ip3OOTX8////////////8cxExUpRKDVkCAhtMcxzLv/+L/////29xXx/svi5Yw4sw0hjCY06+nInaiouCuLuq7etF6i5SAUp3h2aVn8c1arUUhjfMREI7Wm9UktesL9U6+qqg4k1sAjbIenauxgwolmhXKzWsnKjtFGNb616V6K5upla5BwszlyBijEXBHlBrYIlDCTifuezMAGOPBpDH//35m2n/83TE/Sc0MtJfz1gAoOhNwtBUOihdwlquSUrCT6ad2utf9bdnKAW7gMiSc5F9aqNZTpqYxynulQfrZejVEzupLVz0MlfZrAEgQolp+f9697oX+iUDNKjwg9BzK2bUgpCc4ZeJtzteU2xs1FfUZOA4bOOuy4bgjq/1GdTJIz2c93iAkQIII1EEPCGQIydRil2xWTyQIHHno4HiI0cvAr6tAAEf58dJuPr/81TE+xth3tseeMTM9Gf/8Io9dwq2pneGdzlgHrQWKzYKqT44ZhWurVs0rnexea0y+XPmp560PRVp+iGUrmMnHKVjbVSlSlVGVl//66byskE4UrPy2OxnvzPmKPlbpICbaocWglFg1fdFl6ysxo6+ZX0hKFaQTp7/83TE+CUjFt5+MNL9tSCCcmljOGycXTispFsifhxuyNSaIvNpSCwfy9kJERU34ioh0gn6QGmMgrI4y2nNEgsMLsKdxOQYTkaA1Au0iCgpWPCgH5E6k7UZqrmpmrmIb/NmYMGh0xggkXA7mCmLFhx3MQJU1D7jxFIm/ilE90cw/7lMN82hZKXN1Isv+Sf+nqXoN9eoKVCc5//+J7RmVmFicvuKlMt3Iy//83TE/iukOs8cYJM0X6TVyUnnvxRkTjZnd+xvrTe1Y33zlN/TzJu3Lztp3Rb3ZcGbWqOdKVwBwV0Y5syclXLz6XhVt4m8yZl99JItYMHROAgRBtIXA8TiQQioF8RC7TkO+VYc21m8RmEo1zpWStQ7AzeFWjTT6lLjiA7kca203t51Eq5jlwoOlwYARs8z+KCEA3EL7+90FSTwVdSTOxKIkhUBaqNQNB3/82TE6iEMMtcYGE3lQ9OVkpYOlgqEsNBVy7CNbrl2V4VVS5Krjz/QOosdhxBimYsOtGEbAc2ajRSGBTXEQ2pUbyO28kKs351cCOjqT2F9ZIDgIUhRBiP0jXTODZOJ9IBhhi2nShFskSgXDyHqDFwnKO3UiN/bp5zkOdw4sghCuzEJb/+UvqVjGaZ//q3bbdj/82TE6B1Brt8cSM8QxERtTmnd6/UpaSlTMlvVGo79f2T0NZRTtCYreTMPzg0kaDNrKAuiDS0uT0iZ8C41SAoBrSaX8axPZUcyI0SwhqlwIzeh17hKbyi1Ek17ARKxAKLbl44cVNsgHwa0oNBa+0aNk7GyS/kVMeVzCYwTHMzsKgMcS0QqaUI2u////+qNlZX/83TE9iT7yr8U2kTYEPZxbc6L////sm7LM+dSTnZbOypFFSYSAt1Uc40qgW3l3ZVJZ/C1LSRFFnJML0J0ikFsMzRM4XTMxUXEtDQZJLcuu6k2qdG7UWc8ZNXSSqUjzI+cc6Xnfb+3112v338s/H5Cbj7vXV37u7TaIBEOQIfmIHpk9t4QPXnPJmaZlsYWTJuyDEUjKAB0EEVBByndFtn0ZCZ87///U5//81TE/R/zxrZOygq8/4gYCBB0VX6JPIWEM0h4mGujPJPH0FBggZLmScsfUFltur21a11q9e3KBMF0IgbcP4a3BCowCVjNxcv2p0mOvP+9z5/rFUfCnZ3MXIAQOcV87YbUq7bbbXXbkeKj5tA95JshA7Ilyfc+7Fv/83TE6CHrrtZ+aYXIn9uVk0EFo6WhrZvSNzB4NmCQktikBAeSVh0k6mlDIpMdeMKSxip5BlEYVbimtdZlt36hsd1MbteeTWcXVPnMWnMVrZLTjC27qsWxIrmKpnZ4vcqajxk2xBLqUl2xifS63PPGc38e/kiIDUL19kJHjrmaESC+GSTJs8//k0TQqfevT/08j5+EGPPjAeywYgpO2IQhkp/YrMxrW03/83TE+yu8OscceNL8z+k2H7W/dmfv3tX/7W72/fOhcs5p5HpOirSUX9d4/1GpdX8847H3bf+9PRUi9ZznztTekvzICgifjeFKw12l2vBTdZNFi/qbf6gBmjxUWabUyF8WQkDjtcofQsaYQw0EeuDlr22VSNzeteJKuUIgJIxEc6hx6RI8J4wR2x68hp9QqvavYEMiR25DkosLBb5zcV64BjqtVkMSypX/83TE5yO7mssYeMzdw8gEljkT1mD0QALE0RDptkMk6E9KEVYoUPjFE1tPiyJiQODRChweEYSFmxXEvCgFW4JxAHQoaGqhIppPNwsszEU0/I6o409TdY1zzsUWhVmItnZeAbjj6yaBk0RAbNea8zoAo54wQHBrxEAmAjNe8shtE8WALsofK09Q83tbP7ocZ4vibHM/VnaajYlgmDc/pqyPtYP9o2teZ8r/83TE8yl58scaeNOgpHaTAQE6v5P+cLv6oqxhXtkdskb/6TT/ar/s6sftV+lc//v/5/ZCK1VrJdRy3xbcGY8O7bmGdQqrN+zNLf0s60nj/46Otf///D4BSjApZIeFIGNZNTPXZhQXDHMULH+EZV+kIpzIOX2OKWU0/YWRCa2Stm5DGoZZE5SwjWC3DuP4pQminEgLoA6tFYRCu/WU6mVpCy7G8g3lWCD/83TE6CYiyscW2wbVEBnFiSO5S+85dnaRWUhil6+3/////7IqsKOwNHEkYgtl9v//lW6Tp2dyLtva7kZSNCGIs1CRShzGBGHOChwNQK2+1UIq0F23jK5rGmRKy7URkbNTtIgknBVvr4fWcf+fUPzpH0T0e1+GloS3yv1GRaMViLbtG1lzf0PQg+cNjjiVDjurKRkI7NVuuiOSU5zn7pZukVuBFZ1/Q/f/83TE6iRMGsceykUh/////o96KqKJlUK1ofDo1DP/yrm20QweMER86HXAFRF4MteqxCcKKOf1zn1LNyklkagX4LXcBCpIpVpDOF8zTU1ukkUBtBS3aW8rwMlanUERxua/Q9Lx+3zKWfanzEVagL1IaAX3seg4YL3k1sSlDgeGIEAEhMHA0yHGIQox1SlUYuUjHFEMI2rhjEX////9ivR2WiCxIEVDDKL/82TE8x7KzsG2wkUEmhuIzbV2f/9etwNHrDrAMDSQaWLBYwUqhAAgCYn9tjUCHM3RoNbXiq0kjWim+eaPPrG65e3mAEQDSqhssQp5qBiOt1MuOJ4j2T7PcWoqvt1fX+zl//H6874psWitSb4WWPSOOExOoosf//+/rUKucDZByW5It//sLWczae2ngUAqALX/82TE+iOS1sWewgUYRMQDAgJ5N4BU2jcimGggCaSrfLFFDFJBNina2GutlgkyEQqUBiiEU2BTHLY+ptarAgqJGG0OKIJhhiQ8etQUqszBeBeRZwoBLLBigaIxNYWv39KGjgJjTmL3ZYXiGgiYcafV4WtPW1HSv4Hh5dkUZG58MN2TtBQuZxpZTOSqZimoo/n/81TE7hqZpsY3T1gAhGIoHB1BC5aDqsSoJRDr7czz/KhpYpeg+mvV565L2VwMl0vRTd3YtK685Guc1////v///////9x6eB8Ee5YCDTB//tD5MW//9GHyjNlCQTDiXaS6qCABDqsIYACUkbajRffIIHikI8zXkUD/85TE7jWqUpsfmdAgYM0sZcxt2w4iFaEhPpm7QVTiSWDJWBzkw2QL/a606GG4OK46x4i0JucC08ojjK4MmKR3GZqDyaVPFL2CuNJY49DI4IZmzdyGxOCiesMseAHXVEpirEx1t3vil+VI6oD3cdZvJXE2Sjx4S6NjOUSmmhqHZHLrN+02BdDKlLH3dV+6Sjh1hTwTMFQRKKtmip+8/////38zov/////49ez7/////81+eq1W3fsW7eFvHWG8a+qOUXb1PhblG7Ge/7nbuTMuo5Xhypqv/Od5jlyzWpMO83rl7uFTetdw/C7fo7mOXc//86TE+kS0OrJnmMAAdaWVKvaaBLX4c723ZqU9T8/xypq9DU1TcqtFlV4bRf/t82uJ/O8XYupY7IpDjncPBTq1rWMQ92sAMUtyrUxwrMxQrkN8rqYxjGfUEhnBGsUEZHR+XVje2rOYxrqVlf/M76JT//////Ui6S2b0LVi3/9Pq6LKcjEMR2OYh351spDIdH1d+zUDs5EVTAFEOAA0ZjRkYYHsduC9sCd1Syo3KeeLwM/BEOY7fVRm3AbG5Cws7W02CT5whgUi21IrMQs50oioqTr52/LmvtvsPTWskKyc6/w3Nc1P/NW18r6xdNqzHStd5W9pcQjP/+TxrREuSLK/SS61Q08RKe71kvxEDTFAY0SLBqpAMZVRMC32S7wtWTj/81TE+h6EOuJ3zxAAyGSP4IbAI0rVFHLifZ+Lawlo+6i7obWp6CtcdZkd61tI710E9fLw5tGTAHymLdABHf1TY9jMxM7yobzM6C1fsQS0+xH///9dbtdCilyhHIUqu+3//3831cszUM79l/R+ab/8zmlpRS5dAwr/82TE6xzR3rpWwxDEagEqUWwHOo9r8unx6/OdogSGjZZuuFyItZybg21zc9Cct209Fu1MaVu094LmtzG898mvL33UFpNdLdUoepdcjdaMuQsqJOl/0VnDpVS5lRZy9XNkMEZHtwz6L0///zujasc50ZHIQhQBTGZDNZ/+qqdnUjW2ewQxAao3siO3/bp7P+3/81TE+h3kJrJey8Q8MyBVO1DggJZAGQdzHc7cFrvOSuWc+JbswpaK+0tE8MC3rj+U9u92ay7ykZ0bKEmxNk3+u1ji/mevepNHOMxVGCEgPzhUZcpfHH9syz9cu831u/aIkJN9fDuOd3uW97X5e/5f///2tV/mp7b/83TE7SKEEqW+ykURaZHnXa8LCUs1xX+39PvDRW1wjNZ3N6vc33///9////V/91USPBTekp4GMAAaXfNDkH7uTU1hosFTmAE9QMxcFEYB0QQVJgbSoabLMkwEw71OdfDQJplwiKgogEZJBbTzB2AYLibE12JCMEeBpUuQ7oJnmclHiHmYKAPIuxrk5L0TWtPDjyjeiTOVfd+nrQPG9x5TJn0ryhqGXan/82TE/iLz+qB3WkABVS4XaX924csZxiPr0W4iewVjimf1qsOxm9a/UsvSiGLHKk5TxOhaxOUVuXz+GVNrCew5Xwo+3Lf/Tz8sry+HKSxqejU3YpIpIKtS/Lc+3at7Ugo7OufrvdZfy3nLqO/TQ5Sy+xYt0nL9zX00QsxSM8wzpeWLH//cda//7r8sv/9ax///86TE9UXUOqb3msEADDn4YWKnOVMM8MKfPkrp79m/nvLdL+czNX+dprtaml2OFarMWyGNCkRn+/3DeQAERX0N882ZUC3lO9vDf6xWuMwIl8b3YwiLly3ISGY6a4i/Xt2yhjm2AucPQUm3PHjxZDzhccc1s0X3Fzxc2dIhhKATAaIYN7Dssldu5H2U3DNC1tJpzjhVGkk2Olqmv6v/////7lV1JNok914KgrgISho6qDRgrdmQugYyp9uJTsY+WlaBuIkQB/VMfWAsdSBaTbgrxtBKF3dfOO8CAyU1ApvHPzmtPUcw0jSkhIyddQVgmG3oMSYvE257LrtodVXRLSk+X6TW6sv6UfS6Wx95HHPuKdxYHSbJFmuwg//HCgIIE2T/83TE8CPy0s5/z0AAkd0d1L0fzf//3+76zJOXdW/6P//2RlO3/J+w/03Y50ECOb/95mdpL4TDNWBGj+ks6pcFON8UXd1dy+jqQS7zFW2FXaZ1oTW4/0t7QVM92abXfyzxpbmXfrdq1ZQvajnIXOd3Raeaz4jOkUpG5t6buuRvEkMZdTZqPKjoaQwCqGPa1UZ+f//////67njPRA6u51NWf//+r9mUpjP/82TE+yH75r22ekr9Fszd2SXM2ikTu05gVKK94uFYYFKFiADurcNT9vW20b4od5Omu9DBRv0+tjKti5MBE3vHClKuVKGpa1npAKNSL0vykHMYU7NouvVqPoVp3JdTsErnU/CCAtNDNbp/nQjT1PYn887sizqjOBqBBAMIgKNYr/17RIw34/ZyzyQdasUlSoD/82TE9iHkIsZWwYVklUENXhUNW783+WAUewU/KSHBMbsylV5jIrtWpU0MhbbPKMBwIYfzc5p0skLW7VU8R+f3+m5TKRXgMCQIgkH8BIEgqiWZrzp5OXQDrnDsvj+QxHJ5eca39ik4hO7F1Ht4BIQ4y4adeBZU/P72SVMzgwUGGrhIZXwEhAEMQz5OuEsS0fP/81TE8RuSwsZWeMTQTLxIQERXtCV1fFRxjrHhwYLHNTvr1SxZF4kQn8cIHyBnUiAQZ/yABDX/J//5YQZBfn3pdZmle4dVKCX6mcSSgRQe52qqOsIh0dVetQN9V5hnqripnRIyuGpaf/r5iHiXLoR1cybLHntyBNf/84TE7S1jFsZ2MNjVfiaCak6PpUQ0a2MiUXlw5J9ZUz9Vqlb01QqQcOMaLl/IwNbHEZLt0CSFEftaisn4ULEeDRmVqFjhL0cwRIh5KDoMQWNPq44SnEOXAVCGIszB3p01z7UZ3I1vaS/k5anygZ2UzkjKp1S4ofFYVGwmOumRVvrs8HY6HFCCJBOcYxIl5LsAELb8+DElfgITfslWF1fALTl+Kv+63Mt0PQBmYhkBSMlgmi1VEiLtofaccJW1lFH/84TE6jNLrs8WQ8WxjK1Kfyr/hlTqGpoqZhuwusy7XlFuLaFSvU/8vcHT7jSImVJXRQ+lY3UpLEyyGC0vGMYq5v3+BEbF222J6NqWROiF+PEQydzztc7WjxC1Cj7zGHzqgktRIyUiUNBRBtSZvU9SYqKfgWr9iJypVR0kBwiIh+awkjCFG2SFs2UEckE4l+rB0fmzzGRWDa4IC4y2YRNoTiKjrbGqrrAIUsNc/ypUBJjXxljlVJul7UlMWGFe6Mv/84TEzyDSztMSSEXkQzfb9P//ZvzSo75qPBWcNuU6sS0yXKuQIlAYO6Ym6yXF1VBbWK8O1XZ3qtgwL7WSSfwLogMIXoWkbuTKJLoueyUS7rf42qt+pawvBaiT4zWOubak3VC1YKsvluUune8KXe+Z/ZP/13blbVHNQyfzdDG0KpdWUBMgYcBGiA/Wg9wMbkTp5JiDS/52IpUVZKmQ0BAayLHHmpimQCkkv1kVOrUWhTRPj/HiYcyBhUw6gDzhZqn/81TE/hyKussUSMVM3GRfm9Lsfk0SYggvD0gSPd+vnF1MHjAhgbHBAv6w/tSgjQG9ZFQnMvlOJc0+U4q7IHDDOAhwIn4XLuKFBEC+Yw4C2ruNOQKoZcVAPliR1skDaFHRD4t+1EoN7NfKRzKMpydTgIprK3oBViP/81TE9hsyvsceSMTYfRMxIoDZ8aQqL2BQpFiUdOVI49FizpQKhhe4snVuMKBonEozyR7vZvFObcFhrqSqml0hEjLtgJ/VbRY4GBNsRGEGwxyJBQhaKQGkQ5BNOBRvfKKCDX2ZZcl9eX0+eub/mf8wt1MJVDz2uXH/82TE9CCZPrce0wbkeUtwZ+28B3GHuA/HZu1Ywwlk3fsQt2Mb9/OvXz3m+r9///L//6f/Iugt6hCVY////SeRnO7KlTSTnuYiqeHciGCXQjlhGhw63cqoQwAnkkSVYAGdYCPGA2sOSKdOcYrAfqAxAYAVvpqsSYs2GLrDP3f/OJskpZh/ngfLWrsa1/3ZDZ3/84TE9DBcGqJe3gT98j8O2ZVGZjKHpdDL0sF5nKVoM2jlDLww5oMqcUQiqIu4eNh2W3OK5b+WUPZ7zbasHQMqprkEoSshIanF68I5YaE78d5bHNBMTioMRWBKvan///89Ub+tlVztQyt///+h8qmuyv2Z0b0GHq6KhuhkPEWzJarIo4wpIKAFoZUEj/Tq6pLZinulyW0NNs9uLQgbOajymcH00izfrpHav8K2v1uL9Yrr/X19fXzm3+dxYsRMrQ7/84TE5Sq8HqJOywuIGKb441hmZpUPcLP3Obc50FSEZUXQOspyiwIIgwdGHFg4BhRqG26f/////0Y7KJmovPxQRDRw6j/0hSo2hUlUeuWRPldSw8tzlhtBdjiFIIehVI4Au8dSi4Bj8OxM+IyByDR2DSzyR8awg0cBPrLNA6Pi1RKp5xbLn7VspaSTJoU3QQNUbIJmpDCMEMQUqQSxnK4wG1XUNBVWy29n0cm7K7K8VcehhMoL+zFt6vTM927/////82TE7SHqwrZuw8q8/qlFRXVxka7GdHPaC//6Kv7uisCGM5XZWWyf+P7/+m8xH7KUqi1hqgAFoZVbAL/93nZ8BVWrTRlczXbOUAw7px5Q4ViiiNSmv/qmVagWumZWJNT4KHNE19LW3xc7ocSOYWLAVspyTYellabji51qfKblVmmZq//3ef/6j///9J/7Vvj/83TE6CMcHrJ2mwWJv/+hWORWHHOn/dR8xXf///E///xDubxckitNzUX//zX/////UXyUc08NcULHQw9RVQAwA1hXdWU1hNFgIQygkBGFI+LaW+okywFOlKhcVvqnUqaSISixREJmpbX8EbR1ByIsbgNunlbDaWjISgjouRWDM/u9PaGqBrLqY7hYDIZhweAcxPS2sDnEkjLs4xuEIWCSPhMI8VZgqGD/82TE9iLcMrZ3WEABPd1j13EcC3FIq1GwKeZhgR2VcuVaZjxHmd33RzJw2lgoyItBGQ10xb5//z9auq6R//TXuAZnoHcQkdY62VCzoNBUMH///////+KU1v62/j6+b+isqxx6KpDGRHtmlAoGSen//////////+v/r////////xaKCGoSDo9TlzZ0IiMir2//85TE7TycOqcfmHkgIm6LCfjqh6hWhWVZCEl1SWQEwM2aSKc4jgDOedKWpokgY9r+diWSHDO5Yy7/9yGlw7Rs080ZDWelzd98f96EJokR88EEdpP9f+v/w2WrCEBoYBIcI3bXwUdNWtaxdQy/teU3+pRdSxJs1zx/zUNxe0qsMTUf1DVF961yvNV/8RcXOzc/VU0/dN/yq1DTOb/JK81Vf+KjtnUdFVs1j4S5/rt6n/l/tWA1/dst3Vhh68tMeN3GAmm3U0vdpx/nW+Ec+q1WNWrrMc378uMMTQ2uWVxU+QkY/5USFEaqKpb+lq/zeZn/84TE3SXEMs8X2UAA0c6LNV/ndkT/8pUVjG//+k/q6nVMq9Ut////0JoQjTv/9u+p+m6IMh0NK1zuADtcikS4tPpBPuS/6q2SIdzY4Vy85WnClF+QD7SiTuggM4DrvDwxKKxxTeSs2Sv/7d9RsHLMSMUEcZGUBEt7ojqVvunNKxspWKj/R0ev/////9W9lpLQu1rL/+n9eXuVtENXXl7/L/qVqdDGmMYyjPi7QHiJIFdtrG9bZaU/UU8XtKTmfyr/81TE+R2kHtJWwkS8C1SBOPzCNKtWpqQ2dbiU5dqLbl3M5fxNM+lTPstE01q2Rux5J1G9nF4whdA3aA9CVNEVnl/brldcz7FbUrDOzigrbikMLlCkXH17f/o+zqkyHGRRE6gEr+Rdm/+rla5TVorhSEVFLIuUUBH/81TE7RuEHr5WwgSdnzMnJ6OrfqWzXQkqXlMCHckKIJMCTpqWt0wgUI6nJZ8BKhqaA6Ew0EoJHpZVyu8xWhgIJY1QDy9StyanI0V+LWq1a4Uq7s6jZg6cDhvqAN5sgP5shZ3/93VVvZ1qzbIiqRjqZWjqq1Io61b/83TE6iQEIpm2y0UQ1en+n/fd9irsLYRQQoQSMNFxV/uqFzcRrEwLCp5lLPX7ayggPioNABQPhEEKACqLpEt80mWckEUBNNMxMGpNCmIcQ9atlYgmTXHYl9malEW3bdgCLMNqILN4nORVSVr/9V4XmGQqgVWAhAIwVF3+tu9K3liA50nZQh0VOMcGtasp/U//+3YpmuWVFCg2GQsCwmOhoafFnr5UWxf/82TE9SGippkeysS8YIhQ254qeoY7ZqQ9JlTSJbQZwAeu2+tr+rmbk8JczWHacOCgEka2pEZjWAQ9AWjGOsnu9rpBkc8IRQaTcfBQuWEFBiLJlCEECdhyOk4YfgAZAgs5Zs0ULvkAifihHqPawOQU6UTqOP+rW+NAk/8MP4RPuL6lg4ECZcVqYLedFh9ZHtH/82TE8SACiqW+ygTwu1gfXbpEMpoF4JZRlqntoW/aCKM0FY9Z1HAASxzhlHsA6AVAOJLgbYrinAbCnEnTwvMSoXC6flw4snl5jEH1loz8fH8wtMwD2+Jb8Hm7VY0hYP/bV/l8fjv8ni9IDU/cYdf0fHiwvfhhGPXbcaoeLD+N0/YL5PTJZ0bGEn68uFlKOhz/81TE9BoQyrZeeYZIDwVUF+E3jovgZLcQjvHGQr2z9grtGJSIad9DK4/iQTlp2xAcqozA6OHXk7h3e/nic/OE6YpmxssP7qHDI5WRmis3le4mPVDDluO46sLiIrKiiBlc+wtQ8QVLS01NOLhfMlpaRQEuidaeL2X/85TE9j3kOqZ+S9jog9qEJGemVTiQHSzcnlgXIlqk8Zc0dBdQ0tOY9Od+CJGjCBDPKDTDGMhlWBEJVxqqAQgCQh3MZwEgtAqGfct+27QDGZfIaGD6965Vlv51QFVJDtvJ/UuUNRZxnWrr3///086tolxWR7gb+tyyx4lDv1riIGirQCGlBVyW3S3+VBVy3cj1B1TCLhROSXyq6iBIadWr3VNpbhraqbe8kYUCiIaQ5lszdEM4EMUNUxDrM04LYzEhwGhWllhBOxSSM9Urc2tHpDzdHeHhbuH/v3BC4+1vb4/S7pjYhBbwX8aKf99klH3/83TE4SLRnrMc1gawBOEChTnQx7avan9G/////2ms7nSHFmsMVARjqCMWa///+ebWZUsTLJAYvAgURNCKCAOAg8mP9UJVPku5QKlUFJKTHoS6lkEDxMtxjkC7xT/fvXXTCnsO3QRoJZg4E8tZHVFqv9ysQAD3JztRv1QxGRw4sSX4zoeh8AzC1F3K6f/72mAmEhAgYhAq9///8tmEIOvEoilrjwwHRSr/82TE8CEy4r7+2YUQgABAKkCJ8hfL08t1T9JNkJNFbZgcQ8mnhQBKHCkkVFvTmwr44mZG77S5fU2JzYcLpQTlaED1k9a0+W//ecsfuND6ujuXpnut0aJaZLhjReQGVFfbJ2ojWthXoN/f//VyOpboREnDmDBSq4l1ZKhwux4oJ0f//uSwBDDT4qogBAeKHhv/81TE7hqRpqz+yYTgoZNIcvkc+1tMrgovtFiFR8icG3ag9QIlPs6V1iS2dLyqkRA9IvkYbgPxko8bIjACLpC6VMEDpQsd76JyWFzRgeEnJMNvUT/fvazY4e4ujJc4uQznpuvPOd2nPd9P///8+kmyp0SizocwgOj/82TE7iC62q5eygUUmByn02///E5ryc0KqYTFlCoYUslH/g93Fb/fcmhXouYis1ISooLswWhZrTNVX7S2JH9WSV6v3Mt87TQ9acqZlr7FBWJzUO16R0IcEXD+JBqHTY7xEeR1IxDaPvr27ZeZUCIs7CC0bXObE1ydv////+6Ss3S62MisYVMggiXXT/////3/82TE7h9q6speegswCSEdrzrRnsxhNE9ZaF+Jn5tVg1MI9xPUcv80CVuHBPoaQgMTBeja3IayFo0do6xwiT/MINcKzn+smc3pZz6Ep6VxiGa0LhEUMKvY2dy08hWyooQQx3TX70XRrmJViHIO6Fd0bQhCutXZAZ1Rv////zLoi0RXUhrnQGSCQ6C3spf/////82TE8yBb3tJebgpd/rWV8p3Fi2AwBCByV0573IPSe8zvCipyMnpodQbjc/lxBgE6dZXQ881IGlGpCxMC9qYd4/01bRl/jdglj5l4b10MHKgMpCoazyNMGCsMMIOIR2XVf/sWt5gTRa0pXdmdEQr1Mdq/////6KRqhbrLFHmDW///tCJwnOAIoCtz1qJFzjT/82TE9CHLys7+ewS5VsjUCrKAYrrJiGrld/ekvg7ddTiFM/LrMTJxLa5tsQIiFS6KttmuprltHWbrvJ97Xla7bbqTmkTiYWQ9d5///3WmUtwzq52odHW8cCgJihlVq3/////3XmSympQ0xkX////+v6UdJeIDVKRaMzIdIuXznIn2B+UVz13iGVGhFLHLQTv/81TE7xwyvs8eeYSshNlvRunK1JI6jbD402iSVcdQ7FZhuqn02hB5iNuE6FNMoYNxiZyu0UlKrLP/+87//sS/ebnA4uSIp5vBS21o/dq9QtJT9idq7n6f/1zciLX6AENn4uOBB0PnBV7N2k5UVF1TqUCBJxgpuhb/82TE6Ryb6s8eegS9k0WoQEXulvSpKSJCsS1DmJB5HJYhHJsJszbNRYiuzM5Ntx21cycMrcz1FeZBqi1xX+1le3et3Y/Fn6qiz+rq92e/zxWstpNPdKWfsbe50URbEkoY98z+P8YgUhx9++sw54U0bwJ2fdy1XDgwFWT0fR0sSNL2pznZ1Gztinc0ibZkKBj/81TE+R6ytrp+ekZsGBtQs6G2VPneoBcFYcCrRBkG4hBl7Og5DsTpJy2Iw6DZLeMdLrEZQ1Ci+r0pi+SY1yyBAu5epoIMrzRtrt7HUb7gQOWChIXFeJMdTEbaBMnmsKC4bRpTYWDE07EbaruWdYdmPasFRMyjNL3/85TE6TbcOqpWS9PMM0gaikx9bvTwxFy+a3xA7+Nz5l//680BoOlclO+LjQ3w3U4YNqr2kG2/Or/14v/ScM5Qjhqfm5zn/5q6wsOGZtTP80hO2qm76hapW2n99XgZ28VkOi2j2RnLDZaQxIsEYvilZsoFnNw42pF4Hy3rgfacolMzLTAy3hs+1Zd/Hqn4yIVGoTCtS314b9WRK2jxsv1epInYWqR7Cozty4RCcVFDsb7Ts7IpFlnR5yMCLgTuD2jx/f+pnJeIXbQipoWJDsQXJ1HDd2ohHp4q5sbTO6KO2KhK0MWhi5KLz877N1YfKhX/84TE8DBsOsMeMN9wiI3KVH6sQ1ezeZDpJ09n/87LmUiutUVvNdzFkSDHY6Ne3ZluriTzSWzRtWV/DHylwM4jkuxRUvXS7SzatFC4LO1Fm3cC8yTcdexcIDLJk7QJsbWj8KwOvS8fl1rdqoiId1+pJlqMAierUVaW/Wj/JKz2rnd4e587F7cxpUd52BHbd5DFTRF0Z3B22/p+nsRKkUyPksSdf6/odlRHZFMlUu2iqrIVyPYnyzPYIHau30S0GSL/83TE4SJsMssYQI09VRoXUinBQ6bQaj+SLo0TyePlLUcEm0EGJ230Ksnwg+Kpxib23Nk7iyEidFhJgk8RSvrastRClNtNPC4nisvV+7p5p2ZPYgA0wSsMTnuHt3qV6J+t75et9ffhp0HWKsyH2zZgihkPIVaEV18eTdAbPIwP1btrY5J27BDBjEbrdUKm1/Mc7g6lPHVY0nBLY1D+O+LUoZcrSWXbhJr/83TE8iVMMsMYMJM9PA8FGWoz3JVSZ8q9siUCopKY0lGBCHCzacoLPzWVzE4vM5IRpMMMstv9aUVqzxuBYiExBsYkZLJEKW1ThIJSEsXZSEpA2NpxQU2vqarehnmXd0+qA0nHh+BGkLR3fGjzoZ4EnMoo2aF3pYQsxa4/HVA1jDZNeotprWOne65l56emJ96K/WhKLfCq44uLn3S9fSmW8jM6/mSay63/83TE9yoMOrsYYJMcmHr/5ew2w6Uprkkc4UWjy5+1RDRpfXGkOSRscUltbXbEtr3XYttLqqYkUdpqUpMb9fxN4adtU7mzLORJfZeZN223aD1Rc+14hoh4T6xCM5OOt5fTTOhcgFifXcIxmHPaCa1ciUFJflgwQYEEZkUkJfS65FBMI4YrFEuebqk122fRqxpyh4BhxSOub//mshWMZ4kWlCsnu/746+L/83TE6ST8Or8YQI2oivv/v+E/+JBorVIKSyOsd7/+Zv+u8K3MUG5c8G8U++KLoEUGqvmzV/fnbaHZKCNDr5TekZmzTbOYnUlY1QUyGar+ShU+qCBgVLhlG6q5w79jGM6mMZ/roblN/+YylKZ/9H31/UpTGWGFO8BB4UEpitbg1PDD0OhrLdQFdVWvyVYa50ieiUBDjwseY5OPdTW3USBs9LKxzQ2ghAv/82TE8B5KOsMcSMq9VoiZTyNFPtHXSZojM1SVgz+VVBTGjqSoOsEs6ksWK2Ejbt6VT1oseUgShISuKhEVUVEskjlkEelSdHvSlTp5lqNe/uJWOT3UIFrHMgDCaWa1KUSv76YQcrOTBAgwdEp0c00QBoCutFCd4PCwcB06MOtUoIhYgRWYJGyA1xFYuGHpFIL/81TE+RpaOq7+YMScsMxI+BxoiJOAz3rYj7VyTfnxgo/VIuHeo/29Xq9+3UgktS6pumQExk8K1zZxN1NlZSuTPIj0zJ2mua0zIpy0ZoS/S/dzcy6UMiuXJQUzayZfm1lzYzBklDCqwawAk8sn44kg4VySUrrdV1L/80TE+hcgumpUQYZMf7NnO5JD/t8Vvp2KoVam5YACNoxW2yEd5E8oNFurPO9iS1FsKpDI5nLKpsVaomhuRHYbhtbBVrkjA3cKB+JAdNi18Y8odAP2da6H9LKyqu7X/s//80TE8BTgMlY0CEQE9lXJK2dNRIlq+oATsUngtJOvnqfenM7OETU6EwXrOe8fJXSdM7I4MmDrCIy2lrwyFAXCL3sBYw+DQDEBTbEKVUfq////f/9Pv9/WRWBZqqAPua3/80TE7xUZ5kz0AEYkErCnY2Z8FnU53J7itnhFdAwWYhLnCyAiLQYS8ygiNMlCZZN4uFSbRQvFRoNBYYOGLaaCVf6vu/gH24x//1af6V/n1blWrlD5ULhkTJW4VQdMKWr/80TE7RMpRk2UCMScQPtEwASIQYXTO3oHh1oFFwwwYIyLQ3UDQ0J1ARxtD7vp///1bf7tvKfd/7/fQggaPTjfWObqWKLWeyxdIWJHT4hQ9OoVFVuMpIMD54PItfGzbL3/8zTE8xFxIk2UCAYAzrWJ////+mogKrqXMb6PHmkm1KESY4BRhWKhxh2xbGOa9B5skQVQOCKhiyb0N/////p/r/2//6E1gAr/80TE6BJQxkj0GEaMS8Hs/+o4+mGkf/aqti1aELCgoeS0Ppcj////6wlS9NpR+lad+g56GjeeizSZdCjimJWhawEl9K8Xcv////0p3/9S1VL0Msb6v//a1H9relv/////8zTE8Q9oBkjwCAAA//q/7f/6VTjVKGaumdU+r1O8+/oY7JNVq9DUtnXV2f+v9X9Whuz//R/R+y2lTEFNRUxBTUUzLjEwMFX/8zTE7gsQAlGYAAAAVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU3/8yTE/AwYBkjwCAAARTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjEwMFVVTEFNRTP/8yTE7geABkzwCAAALjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDBVVUxBTUUzLjH/8yTE8wmQBkQwAAAAMDBVVUxBTUUzLjEwMFVVTEFNRTMuMTAwVVVMQU1FMy4xMDD/8yTE7wWQBkQICAAAVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yTE+wlwAjgAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVX/8xTE9AAAA0gAAAAAVVVVVVVVVVVVVVU='};
+const vipVoicePackBytes=118000000;
+function vipVoiceBase(){try{const url=new URL('./',document.baseURI);if(url.protocol==='https:'||url.protocol==='http:')return url}catch{}return new URL('https://muhammad2744.github.io/VIP-English-Academy-/')}
+function vipVoiceUi(){
+ const d=vipDedicated,el=document.querySelector('[data-vip-engine-status]'),progress=document.querySelector('[data-vip-engine-progress]');
+ if(el)el.textContent=d.ready?'Voice engine ready. Narration works without a connection once the pack is cached.':d.loading?(d.stage||'Preparing dedicated voice')+' · '+Math.max(0,Math.min(99,d.percent))+'%':(d.stage||'Voice pack is not loaded yet. Approximately 115 MB on first activation.');
+ if(progress){progress.hidden=!d.loading;progress.value=d.percent;}
+ const btn=document.querySelector('[data-vip-prepare-voice]');if(btn){btn.disabled=d.loading||d.ready;btn.textContent=d.ready?'Ready':d.loading?'Preparing…':'Prepare offline voices'}
+ const anchor=d.anchor;
+ if(anchor?.isConnected){anchor.setAttribute('aria-busy',String(d.loading));anchor.classList.toggle('vip-voice-busy',d.loading)}
+}
+async function vipVoiceWorker(){
+ const d=vipDedicated;
+ if(d.worker)return d.worker;
+ if(!d.workerPromise)d.workerPromise=(async()=>{
+  const base=vipVoiceBase();
+  // Cache only public app shell and model assets, never profile or study data.
+  if('serviceWorker' in navigator && location.origin===base.origin){
+   try{
+    await navigator.serviceWorker.register(new URL('vip-voice-sw.js',base).href,{scope:base.pathname});
+    await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,1800))]);
+    if(!navigator.serviceWorker.controller)await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,1200))]);
+    if('caches' in window){const c=await caches.open('vip-voice-static-v1');const u=new URL('index.html',base);try{const response=await fetch(u,{cache:'reload'});if(response.ok)await c.put(u,response.clone())}catch{}}
+   }catch{} // voice engine can still work online if browser disallows offline storage
+  }
+  const w=new Worker(new URL('vip-voice-worker.mjs',base).href,{type:'module'});d.worker=w;
+  w.onmessage=event=>{
+   const m=event.data||{};
+   if(m.type==='progress'){d.loading=true;d.percent=m.percent;d.stage=m.stage;vipVoiceUi();return}
+   if(m.type==='ready'){d.ready=true;d.loading=false;d.percent=100;d.stage='';vipVoiceUi();return}
+   if(m.type==='error'){
+    if(m.id!==undefined&&m.id!==d.active&&m.id!==0)return;
+    d.loading=false;d.stage='Voice engine could not initialize. Try again when connected.';d.ready=false;vipVoiceUi();
+    if(d.anchor?.isConnected)vipVoiceNotice(d.stage,d.anchor);return;
+   }
+   if(m.id!==d.active)return;
+   if(m.type==='audio'){
+    const ctx=d.ctx;if(!ctx)return;
+    try{
+     const pcm=new Float32Array(m.pcm),buffer=ctx.createBuffer(1,pcm.length,m.sampleRate||24000);buffer.copyToChannel(pcm,0);
+     const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);d.sources.add(source);
+     const at=Math.max(ctx.currentTime+.025,d.next);d.next=at+buffer.duration+.085;
+     source.onended=()=>d.sources.delete(source);source.start(at);
+    }catch(e){if(d.anchor?.isConnected)vipVoiceNotice('Audio playback could not begin. Tap Listen again.',d.anchor)}
+   }
+  };
+  w.onerror=()=>{d.loading=false;d.ready=false;d.stage='Voice engine stopped. Try again.';d.worker=null;d.workerPromise=null;vipVoiceUi();if(d.anchor?.isConnected)vipVoiceNotice(d.stage,d.anchor)};
+  return w;
+ })().catch(e=>{d.workerPromise=null;d.worker=null;d.loading=false;d.stage='Voice engine could not start on this browser.';vipVoiceUi();throw e});
+ return d.workerPromise;
+}
+function vipDedicatedStop(){const d=vipDedicated;d.active=++d.job;for(const source of d.sources){try{source.stop()}catch{}}d.sources.clear();d.next=0;if(d.worker)d.worker.postMessage({type:'cancel',id:d.active});if(d.anchor?.isConnected){d.anchor.removeAttribute('aria-busy');d.anchor.classList.remove('vip-voice-busy')}d.anchor=null;}
+const vipAudioStopBeforeDedicated=stopAllSpeech;
+stopAllSpeech=function(){vipDedicatedStop();vipAudioStopBeforeDedicated()};
+function vipCurrentVoiceTarget(){try{return window.event?.target?.closest?.('button,.book-word-span')||null}catch{return null}}
+function vipPrepareVoice(){
+ const d=vipDedicated;if(d.loading||d.ready)return;
+ d.loading=true;d.percent=0;d.stage='Preparing dedicated voice';d.anchor=document.querySelector('[data-vip-prepare-voice]');vipVoiceUi();
+ vipVoiceWorker().then(w=>w.postMessage({type:'prepare',id:0})).catch(()=>{d.loading=false;vipVoiceUi()});
+}
+function vipDedicatedSpeak(text,accent=vipVoiceAccent(),slow=false){
+ const clean=String(text||'').trim();if(!clean)return;
+ const anchor=vipCurrentVoiceTarget();const d=vipDedicated;
+ // Do not trigger a large download from unsolicited automatic learning animations.
+ if(!d.ready&&!d.loading&&!anchor&&navigator.userActivation&&!navigator.userActivation.isActive)return;
+ stopAllSpeech();d.active=++d.job;const id=d.active;d.anchor=anchor;
+ try{if(!d.ctx||d.ctx.state==='closed')d.ctx=new (window.AudioContext||window.webkitAudioContext)();if(d.ctx.state!=='running')d.ctx.resume().catch(()=>{});d.next=0}catch{if(anchor)vipVoiceNotice('Dedicated audio is not supported by this browser.',anchor);return}
+ if(!d.ready){d.loading=true;d.stage='Preparing dedicated voice';vipVoiceUi();}
+ return vipVoiceWorker().then(w=>{if(d.active===id)w.postMessage({type:'speak',id,text:clean,accent,slow:Boolean(slow)})}).catch(()=>{if(anchor?.isConnected)vipVoiceNotice('Voice engine unavailable. Reconnect and try again.',anchor)})
+}
+function vipDedicatedPreview(accent,btn){stopAllSpeech();return vipVoiceAudio(vipDedicatedPreviews[accent],false,()=>vipVoiceNotice('Preview could not play. Try again.',btn));}
+// Restore reading of any supplied English text. No OS speech synthesis and no remote text submission.
+speakCrystalClear=function(text,slow=false){return vipDedicatedSpeak(text,vipVoiceAccent(),slow)};
+speakWordWithAccent=function(text,accent=vipVoiceAccent(),slow=false){return vipDedicatedSpeak(text,accent,slow)};
+speakWord=function(text,slow=false){const clean=String(text||'').trim();if(clean&&!/\s/.test(clean))return playDistinctAccentWord(clean,vipVoiceAccent(),slow);return vipDedicatedSpeak(clean,vipVoiceAccent(),slow)};
+speakKidsText=function(text,slow=false){return vipDedicatedSpeak(text,vipVoiceAccent(),slow)};
+// Actual dictionary recordings, videos, and specialist pronunciation buttons remain intact.
+function vipDedicatedSettingsMarkup(){
+ const chosen=vipVoiceAccent();
+ return `<div data-vip-voice-settings class="vip-screen vip-voice-settings"><p class="vip-kicker">One dedicated narrator across the Academy. The same voices read books, slides, examples and practice text. Existing real dictionary recordings and videos keep their original audio.</p><h3 class="vip-section-label">Preferred voice</h3><div class="vip-panel">${[['en-US','American English','US · dedicated voice'],['en-GB','British English','UK · dedicated voice']].map(([accent,title,detail])=>`<div class="vip-recorded-voice-row"><button type="button" class="vip-row" data-vip-choose-accent="${accent}" aria-pressed="${chosen===accent}" onclick="vipVoiceSet('${accent}',this)"><span class="vip-row-main"><span class="vip-row-title">${title}</span><span class="vip-row-detail">${detail}</span></span><span data-vip-accent-check>${chosen===accent?'✓':''}</span></button><button type="button" class="vip-voice-preview" aria-label="Preview ${title}" onclick="vipDedicatedPreview('${accent}',this)">▶</button></div>`).join('')}</div><h3 class="vip-section-label">Offline voice pack</h3><div class="vip-panel vip-voice-information"><strong>Dedicated local narration</strong><p data-vip-engine-status>${vipDedicated.ready?'Voice engine ready.':vipDedicated.loading?'Preparing voice engine…':'Approximately 115 MB on first activation. Voice generation runs on your device, not the browser’s built-in voice.'}</p><progress data-vip-engine-progress max="100" value="${vipDedicated.percent}" ${vipDedicated.loading?'':'hidden'}></progress><button class="vip-primary" type="button" data-vip-prepare-voice ${vipDedicated.loading||vipDedicated.ready?'disabled':''} onclick="vipPrepareVoice()">${vipDedicated.ready?'Ready':vipDedicated.loading?'Preparing…':'Prepare offline voices'}</button><small>Neural narration is generated by Kokoro, not a human recording. Offline availability requires the model to be cached; phone storage or browser memory limits can affect it. No text is sent to a speech service.</small><a href="vip-voice-license.txt" target="_blank" rel="noopener noreferrer">Model and credits</a></div></div>`
+}
+vipVoiceSettingsMarkup=vipDedicatedSettingsMarkup;
 
     checkVipBypassUrl();
     initFirebaseFromState(false);
