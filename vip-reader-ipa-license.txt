@@ -1,0 +1,6 @@
+Wiktionary contributors, via WikiPron, English Latin broad filtered US and UK data. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Source: https://github.com/CUNY-CL/wikipron/tree/master/data/scrape/tsv; per word attribution: https://en.wiktionary.org/wiki/WORD and page history. See https://en.wiktionary.org/wiki/Wiktionary:Copyrights. Adapted: join segmented phones, add slashes, consolidate word variants into two dialect lists, lower-case keys. This derived IPA data asset is released under CC BY-SA 4.0. WikiPron citation: Jackson L. Lee et al. (2020), Massively multilingual pronunciation mining with WikiPron, LREC, 4223–4228. Dialect filters may include unlabelled pronunciations; neither list exhaustively represents all speakers. Stress is not inferred where upstream omitted it. No proprietary publisher affiliation.
+Source file SHA-256:
+{
+  "eng_latn_us_broad_filtered.tsv": "b37fdf124df5cc77b56264fabc05e5dab70d1ad33edd696d1a377f361f4f0a95",
+  "eng_latn_uk_broad_filtered.tsv": "0437b8ce9171f492a19974863ab9c86b76ae1f29984c5256b9828f8873e47d04"
+}
