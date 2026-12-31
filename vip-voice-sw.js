@@ -2,8 +2,8 @@
 const V='vip-voice-static-v1';
 const MODEL='vip-kokoro-q8-1';
 const GUIDE='vip-guide-voices-v1';
-const SHELL='vip-academy-shell-1231-22';
-const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js", "vip-firebase-app-10.12.2.js", "vip-firebase-firestore-10.12.2.js", "vip-firebase-auth-10.12.2.js", "vip-firebase-analytics-10.12.2.js", "vip-inter-font.css", "vip-inter-1.woff2", "vip-inter-2.woff2", "vip-inter-3.woff2", "vip-inter-4.woff2", "vip-inter-5.woff2", "vip-inter-6.woff2", "vip-inter-7.woff2", "manifest.webmanifest", "vip-icon.png", "vip-guide-manifest.json", "vip-reader-dictionary.js", "vip-media-WR9_nsLyaEY.jpg", "vip-media-IEA9LMy-N3M.jpg", "vip-media-1-U7o9xjWQc.jpg", "vip-media-Z5PF-vJdUdc.jpg", "vip-media-lDaZB5BBw7M.jpg", "vip-media-T3AJ29_2IX8.jpg"]);
+const SHELL='vip-academy-shell-1231-23';
+const SHELL_ASSETS=new Set(["vip-tailwind-3.4.17.js", "vip-firebase-app-10.12.2.js", "vip-firebase-firestore-10.12.2.js", "vip-firebase-auth-10.12.2.js", "vip-firebase-analytics-10.12.2.js", "vip-inter-font.css", "vip-inter-1.woff2", "vip-inter-2.woff2", "vip-inter-3.woff2", "vip-inter-4.woff2", "vip-inter-5.woff2", "vip-inter-6.woff2", "vip-inter-7.woff2", "manifest.webmanifest", "vip-icon.png", "vip-guide-manifest.json", "vip-reader-dictionary.js", "vip-reader-dictionary-v2.js", "vip-reader-dictionary-v2-license.txt", "vip-reader-ipa.js", "vip-reader-ipa-license.txt", "vip-media-WR9_nsLyaEY.jpg", "vip-media-IEA9LMy-N3M.jpg", "vip-media-1-U7o9xjWQc.jpg", "vip-media-Z5PF-vJdUdc.jpg", "vip-media-lDaZB5BBw7M.jpg", "vip-media-T3AJ29_2IX8.jpg"]);
 const root=new URL('./',self.location.href);
 const voicePattern=/^(?:vip-voice-(?:worker\.mjs|manifest\.json|config\.json|tokenizer\.json|tokenizer_config\.json|af_heart\.bin|bf_emma\.bin|model-\d\d\.bin|license\.txt|preview-(?:us|uk)\.mp3)|vip-kokoro-runtime\.mjs|ort-wasm-simd-threaded\.jsep\.(?:mjs|wasm))$/;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
