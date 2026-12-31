@@ -40,7 +40,7 @@
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.14">
+<meta name="vip-app-build" content="1231.15">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2441,6 +2441,22 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 .vip-voice-information p,.vip-voice-information small{opacity:.72}
 .vip-voice-information a{color:#489c0d;text-decoration:underline}
 .vip-voice-unavailable{font-size:12px;line-height:1.4;color:inherit;opacity:.8;padding:8px 12px;background:rgba(120,140,130,.12);border-radius:10px;margin:6px 0}
+</style><style id="vip-reader-restore-1231-15">
+@media(max-width:767px){
+ .vip-reader-screen .vip-inner-nav{gap:9px!important}
+ .vip-reader-screen #vipReaderOptions{display:flex!important;align-items:center;gap:10px;flex:none;padding:8px 13px 12px!important}
+ .vip-reader-screen #vipReaderOptions[hidden]{display:none!important}
+ .vip-reader-size-group{display:flex;align-items:center;gap:9px;width:100%;background:rgba(120,140,130,.1);padding:10px 12px;border-radius:14px}
+ .vip-reader-size-group .vip-reader-smaller{font-size:13px;font-weight:650}
+ .vip-reader-size-group .vip-reader-larger{font-size:21px;font-weight:750}
+ .vip-reader-size-group input{flex:1;min-width:0;max-width:100%;accent-color:#58cc02;height:28px}
+ .vip-reader-size-group output{min-width:43px;text-align:right;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+ .vip-reader-screen .vip-reader-options .vip-swatch{width:30px!important;height:30px!important}
+ .vip-reader-screen .vip-reader-drawer-head{background:inherit!important}
+ .vip-reader-screen .vip-reader-drawer-panel .vip-reader-edition-note{margin:10px 2px}
+ .vip-reader-screen .vip-reader-cover{object-fit:cover}
+ .vip-reader-screen #vipReaderMenuBtn{border-radius:12px!important}
+}
 </style></head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -6838,6 +6854,8 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       if(resumeKey){try{chIdx=Math.max(0,Math.min(book.chapters.length-1,Number(localStorage.getItem(resumeKey))||0))}catch{}}
       let fontSize = 19;
       let readerTheme = vipIsPhone()?(state.darkMode?'night':'day'):'sepia'; // phone inherits the app theme
+      const readerSizeKey='vip-reader-size:'+encodeURIComponent(String(state.currentUser?.uid||state.currentUser?.email||'guest'))+':'+book.id;
+      try{const remembered=Number(localStorage.getItem(readerSizeKey));if(remembered>=75&&remembered<=160)fontSize=19*remembered/100;}catch{}
       let showToc = false, readerDrawerOpen=false;
       const chapterEntries=book.chapters.map((c,i)=>({title:String(c.title||'Chapter '+(i+1)).replace(/ · \d+\/\d+$/,''),i})).filter(c=>!full||book.chapters[c.i].chapterStart);
       function setReaderDrawer(open){
@@ -6874,10 +6892,23 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         openModal(`
           <div class="vip-reader-screen vip-inner-screen flex flex-col h-full max-w-5xl w-full mx-auto space-y-3" data-reader-page="${esc(book.id)}:${chIdx}">
 
-            <div class="vip-inner-nav vip-phone-only vip-reader-clean-nav">
+            <div class="vip-inner-nav vip-phone-only">
               ${vipInnerBack('closeModal()','Back to library')}
-              <div class="vip-reader-page-number" aria-label="Page ${chIdx+1} of ${book.chapters.length}">Page ${chIdx+1} of ${book.chapters.length}</div>
+              <img class="vip-reader-cover" src="${esc(book.cover||'')}" onerror="this.hidden=true" alt="">
+              <div class="vip-inner-heading"><strong>${esc(book.title)}</strong><small>${esc(book.author)} · Page ${chIdx+1}/${book.chapters.length}</small></div>
+              <button type="button" class="vip-inner-icon" id="vipReaderOptionsBtn" aria-label="Reading appearance" aria-expanded="false" onclick="vipToggleReaderOptions()">Aa</button>
+            </div>
+            <div class="vip-inner-toolbar vip-phone-only">
               <button type="button" class="vip-inner-icon" id="vipReaderMenuBtn" aria-label="Reader menu" aria-expanded="${readerDrawerOpen}" aria-haspopup="dialog" onclick="window._vipReaderDrawer(true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+              ${vipInnerButton('read','Listen to audiobook','window._speakCurrentBookChapter(false)')}
+              ${vipInnerButton('slow','Listen slowly','window._speakCurrentBookChapter(true)')}
+              ${vipInnerButton('stop','Stop reading','stopAllSpeech()')}
+            </div>
+            <div id="vipReaderOptions" class="vip-phone-only vip-reader-options" hidden>
+              <label class="vip-reader-size-group">
+                <span class="vip-reader-smaller" aria-hidden="true">A</span><input type="range" min="75" max="160" step="5" aria-label="Text size" value="${Math.round(fontSize/19*100/5)*5}" oninput="window._vipReaderSetSize(this.value)" /><span class="vip-reader-larger" aria-hidden="true">A</span><output id="vipReaderSizeValue">${Math.round(fontSize/19*100/5)*5}%</output>
+              </label>
+              ${[['day','#fff','Light'],['sepia','#fbf4e4','Sepia'],['night','#101827','Dark']].map(([theme,color,label])=>`<button class="vip-swatch" type="button" aria-label="${label} reading theme" aria-pressed="${readerTheme===theme}" onclick="window._v18BookTheme('${theme}')" style="background:${color};border:2px solid ${readerTheme===theme?'#58cc02':'#8b9299'}"></button>`).join('')}
             </div>
             <!-- Top Reader Bar: Chapters, Read Aloud, Themes, Font, Full Screen / Minimize -->
             <div class="vip-desktop-modal flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-gray-100">
@@ -6979,14 +7010,6 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
                 <div class="vip-reader-drawer-scroll">
                   <h3 class="vip-reader-drawer-label">${chapterEntries.length===1?'Contents':'Chapters'}</h3>
                   <div class="vip-reader-chapter-list">${chapterEntries.map((c,i)=>`<button type="button" class="vip-reader-chapter-link" data-chapter-page="${c.i+1}" aria-current="${chIdx>=c.i&&chIdx<(chapterEntries[i+1]?.i??book.chapters.length)}" onclick="window._v18BookJump(${c.i})"><strong>${esc(c.title)}</strong><span>Page ${c.i+1}</span></button>`).join('')}</div>
-                  <h3 class="vip-reader-drawer-label">Reading tools</h3><div class="vip-reader-drawer-tools">
-                  <button type="button" onclick="window._vipReaderDrawer(false);window._speakCurrentBookChapter(false)">Listen to audiobook</button>
-                  <button type="button" onclick="window._vipReaderDrawer(false);window._speakCurrentBookChapter(true)">Listen slowly</button>
-                  <button type="button" onclick="stopAllSpeech()">Stop</button></div>
-                  <h3 class="vip-reader-drawer-label">Appearance</h3><div class="vip-reader-drawer-tools">
-                  <button type="button" aria-label="Decrease text size" onclick="window._v18BookFont(-2)">A−</button><button type="button" aria-label="Increase text size" onclick="window._v18BookFont(2)">A+</button>
-                  ${[['day','Light'],['sepia','Sepia'],['night','Dark']].map(([theme,label])=>`<button type="button" aria-label="${label} reading theme" aria-pressed="${readerTheme===theme}" onclick="window._v18BookTheme('${theme}')">${label}</button>`).join('')}
-                  </div>
                   ${full?`<p class="vip-reader-edition-note">${esc(book.edition)} · ${book.wordCount.toLocaleString()} words · Complete text</p>`:/^b[1-8]$/.test(book.id)?'<p class="vip-reader-edition-note">Academy study companion, not the licensed full edition.</p>':''}
                 </div>
               </aside>
@@ -6996,6 +7019,12 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
         if(vipIsPhone()&&readerDrawerOpen)setReaderDrawer(true);
       }
 
+      window._vipReaderSetSize=(raw)=>{
+        const pct=Math.max(75,Math.min(160,Number(raw)||100));fontSize=19*pct/100;
+        const reader=document.querySelector('.vip-reader-screen');
+        if(reader){const text=reader.querySelector('.v18-page-flip .font-serif'),out=reader.querySelector('#vipReaderSizeValue');if(text)text.style.fontSize=fontSize+'px';if(out)out.textContent=pct+'%';}
+        try{localStorage.setItem(readerSizeKey,String(pct))}catch{}
+      };
       window._vipReaderDrawer=setReaderDrawer;
       window._v18BookToc = () => { if(vipIsPhone())return setReaderDrawer(!readerDrawerOpen);showToc = !showToc; drawReader(); };
       window._v18BookFont = (d) => { fontSize = Math.max(15, Math.min(28, fontSize + d)); drawReader(); };
