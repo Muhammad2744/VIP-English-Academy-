@@ -82,7 +82,7 @@ html[data-vip-phone-chrome][data-vip-chrome="light"]{color-scheme:light}
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.24">
+<meta name="vip-app-build" content="1231.25">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2549,6 +2549,7 @@ body.dark-mode .vip-personal-remove{color:#ff7777}
 </style>
 
 <script defer src="./vip-reader-dictionary-v2.js" onload="if(typeof vipRefreshDictionaryViews===&quot;function&quot;)vipRefreshDictionaryViews()"></script>
+<script defer src="./vip-guide-word-audio-v1.js"></script>
 <script defer src="./vip-reader-ipa.js" onload="if(typeof vipRefreshDictionaryViews===&quot;function&quot;)vipRefreshDictionaryViews()"></script>
 <style id="vip-single-safe-area-1231">
 /* Unify top paint across the actual page, settings and video surfaces. */
@@ -19653,7 +19654,7 @@ function vipWordTextKey(text){
 }
 function vipKnownWordClip(text,accent){
  const exact=vipFastTextKey(text),lower=vipWordTextKey(text);
- return vipFastNarration[exact]?.[accent]||vipFastNarration[lower]?.[accent]||null;
+ return vipFastNarration[exact]?.[accent]||vipFastNarration[lower]?.[accent]||vipFastNarration[lower.toLowerCase()]?.[accent]||window.VIP_GUIDE_WORD_AUDIO?.[lower.toLowerCase()]?.[accent]||null;
 }
 function vipWordAudioId(text,accent,slow){return vipFastTextKey(text)+'|'+accent+'|'+(slow?'slow':'normal')}
 function vipWordPcmPut(key,pcm,sampleRate){
