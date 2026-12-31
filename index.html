@@ -40,7 +40,7 @@
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.9">
+<meta name="vip-app-build" content="1231.10">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2175,6 +2175,161 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 .vip-inbox-inline{font-size:13px;color:#ef7067;margin:0}
 .vip-inbox-complete{font-weight:700;color:#58a925}
 @media(max-width:767px){.vip-inbox-screen #vipInboxBody{padding:12px 16px 24px}.vip-inbox-screen .vip-settings-body{overflow:auto}}
+
+</style>
+<style id="vip-purposeful-navigation-1231-10">
+@media(max-width:767px){
+ /* The dock occupies its own area; scrolling content stops above it rather than passing behind it. */
+ body.vip-mobile-shell:not(.kid-mode-active)>#appContainer{padding-bottom:14px!important;scroll-padding-bottom:12px!important}
+ body.vip-mobile-shell:not(.kid-mode-active)>nav.vip-root-dock[aria-label="Adult Mobile Navigation"]{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;margin:5px 10px calc(env(safe-area-inset-bottom,0px) + 7px)!important;
+  height:auto!important;min-height:60px!important;width:auto!important;max-height:none!important;
+  background:#fff!important;box-shadow:0 2px 10px #0000000b!important;border:1px solid var(--vip-outline)!important;
+ }
+ body.vip-mobile-shell.dark-mode:not(.kid-mode-active)>nav.vip-root-dock[aria-label="Adult Mobile Navigation"]{background:#202623!important;box-shadow:0 2px 10px #0002!important}
+ .vip-practice-home{gap:15px}
+ .vip-practice-home .vip-row{min-height:55px;padding:10px 12px;gap:10px}
+ .vip-practice-home .vip-row-detail,.vip-practice-detail .vip-row-detail{font-size:12px!important;line-height:1.35;font-weight:500!important}
+ .vip-practice-next{background:#e5f5dc;padding:17px;border-radius:20px;display:flex;flex-direction:column;gap:8px;color:#1c3c13}
+ .vip-practice-next h2{font-size:23px!important;font-weight:750;line-height:1.17;letter-spacing:-.035em}
+ .vip-practice-next p{font-size:14px;line-height:1.5;margin:0}
+ .vip-practice-eyebrow{font-size:11px;font-weight:750;letter-spacing:.055em;color:#387719}
+ body.dark-mode .vip-practice-next{background:#243c22;color:#eef8e9}body.dark-mode .vip-practice-eyebrow{color:#9bdd7a}
+ .vip-practice-next .vip-primary{margin-top:4px;min-height:44px}
+ .vip-practice-guide{font-size:15px;font-weight:500;line-height:1.55;color:var(--vip-muted);margin:2px 0}
+ .vip-sound-symbol{display:grid;place-items:center;min-width:68px;max-width:84px;min-height:43px;border-radius:11px;padding:4px;font-size:15px;font-weight:680;line-height:1.2;color:#287500;background:#e5f5dc;text-align:center}
+ body.dark-mode .vip-sound-symbol{background:#263d26;color:#9bdd7a}
+ .vip-sound-row{min-height:62px!important;padding:10px!important}
+ .vip-practice-detail .vip-panel{box-shadow:none}
+ .vip-reward-balance{display:flex;justify-content:space-between;padding:12px;font-size:13px}
+ .vip-practice-detail .vip-source-row{text-decoration:none!important}
+ .vip-voice-check{font-weight:750;color:#58a51b;min-width:20px;text-align:center}
+}
+</style>
+<style id="vip-video-learning-tip-1231-10">@media(max-width:767px){#vipWatchPage .vw-learning-tip{background:var(--vip-control);border-radius:14px;padding:12px 14px;margin:5px 0;display:grid;gap:4px}#vipWatchPage .vw-learning-tip strong{font-size:13px;font-weight:700}#vipWatchPage .vw-learning-tip p{margin:0;font-size:14px;line-height:1.45;font-weight:500}}</style>
+<style id="vip-mobile-library-design-1231-10">
+@media(max-width:767px){
+ .vip-mobile-library{gap:13px!important;min-width:0;padding-bottom:20px!important}
+ .vip-library-heading h1{font-size:31px!important;line-height:1.08!important;letter-spacing:-.045em!important;font-weight:750!important;margin:0!important}
+ .vip-library-heading .vip-kicker{font-size:13px!important;margin-top:5px!important}
+ .vip-library-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border-radius:13px;background:var(--vip-control);min-width:0}
+ .vip-library-seg button{min-height:41px;padding:5px 3px;border:0;border-radius:10px;font-size:12px;font-weight:650;color:var(--vip-muted);background:transparent;white-space:nowrap}
+ .vip-library-seg button[aria-pressed="true"]{background:var(--vip-surface);color:var(--vip-ink);box-shadow:0 1px 4px #0002}
+ .vip-library-glyph{width:19px;height:19px;flex:none;color:inherit}
+ .vip-library-search{height:44px!important;min-width:0}
+ .vip-library-search input{min-width:0;width:100%;font-size:16px!important}
+ .vip-library-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 7px;min-width:0}
+ .vip-library-section-head h2{font-size:20px!important;letter-spacing:-.03em!important;font-weight:700!important;margin:0!important}
+ .vip-library-section-head>span{color:var(--vip-muted);font-size:12px;white-space:nowrap}
+ .vip-library-note{font-size:13px!important;line-height:1.45!important;color:var(--vip-muted)!important;margin:0 0 11px!important}
+ .vip-library-list{background:var(--vip-surface);border-radius:17px;overflow:hidden;min-width:0}
+ .vip-library-row{display:flex;gap:7px;align-items:center;padding:10px 9px;min-width:0;border-bottom:1px solid var(--vip-outline);min-height:75px}
+ .vip-library-row:last-child{border-bottom:0}
+ .vip-library-main{display:flex;align-items:center;gap:10px;text-align:left;flex:1;min-width:0;padding:0;background:transparent;color:var(--vip-ink);border:0}
+ .vip-library-art{width:45px;height:60px;flex:none;display:grid;place-items:center;border-radius:5px 10px 10px 5px;background:linear-gradient(135deg,var(--lib-cover),#172a30);color:#fff;position:relative;overflow:hidden;box-shadow:0 2px 5px #0002}
+ .vip-library-art:before{content:"";width:3px;background:#fff3;position:absolute;inset:0 auto 0 4px}
+ .vip-library-art i{position:absolute;left:13px;right:7px;bottom:8px;height:1px;background:#fff6}
+ .vip-library-art>svg{width:22px;height:22px}
+ .vip-library-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+ .vip-library-copy strong{font-size:14px;font-weight:680;line-height:1.22;overflow-wrap:anywhere}
+ .vip-library-copy small{font-size:12px;line-height:1.24;color:var(--vip-muted);font-weight:500;overflow-wrap:anywhere}
+ .vip-library-level{font-size:11px;font-weight:650;letter-spacing:.01em;color:#368f11}
+ body.dark-mode .vip-library-level{color:#a1e982}
+ .vip-library-actions{display:flex;align-items:center;gap:4px;flex:none}
+ .vip-library-play,.vip-library-more{min-width:44px;min-height:44px;border:0;border-radius:11px;background:var(--vip-control);color:var(--vip-ink);display:grid;place-items:center;flex:none;font-size:12px;font-weight:690;padding:5px}
+ .vip-library-play{color:#257d06;background:#58cc021b}
+ body.dark-mode .vip-library-play{color:#a6eb80}
+ .vip-library-more{background:transparent;color:var(--vip-muted)}
+ .vip-library-more svg{width:18px;height:18px}
+ .vip-library-online{width:100%;display:flex;align-items:center;gap:10px;padding:12px 11px;background:var(--vip-surface);border:0;border-radius:13px;text-align:left;color:var(--vip-ink);margin-top:11px;min-height:54px}
+ .vip-library-online>svg{width:21px;height:21px;color:#58ae36;flex:none}
+ .vip-library-online span{display:flex;flex-direction:column;flex:1;gap:2px;min-width:0}
+ .vip-library-online strong{font-weight:680;font-size:14px}
+ .vip-library-online small{font-size:12px;color:var(--vip-muted);font-weight:500}
+ .vip-library-online b{color:var(--vip-muted);font-size:20px;font-weight:500}
+ .vip-library-empty{color:var(--vip-muted);font-size:14px;line-height:1.4;margin:0;padding:18px 12px;text-align:center}
+ .vip-library-reflection{padding:13px 12px;border-bottom:1px solid var(--vip-outline);font-size:14px;color:var(--vip-ink)}
+ .vip-library-reflection summary{display:flex;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;align-items:center}
+ .vip-library-reflection summary::-webkit-details-marker{display:none}
+ .vip-library-reflection[open] summary span{transform:rotate(90deg)}
+ .vip-library-reflection dt{font-weight:700;color:var(--vip-muted);font-size:12px;margin-top:12px}
+ .vip-library-reflection dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ .vip-library-catalog-form{display:grid;gap:10px;margin-bottom:14px}
+ .vip-library-source{display:flex;align-items:center;gap:8px;color:var(--vip-muted);font-size:13px}
+ .vip-library-source select{flex:1;min-height:42px;border-radius:10px;background:var(--vip-control);color:var(--vip-ink);padding:5px;font-size:14px}
+ .vip-library-source-link{display:block;text-decoration:none;background:var(--vip-control);color:var(--vip-ink);padding:14px;border-radius:13px;margin:12px 0}
+ .vip-library-searchscreen .vip-primary{min-height:44px;background:#58cc02;color:#142600;border-radius:13px;font-size:14px;font-weight:700}
+ @media(max-width:345px){.vip-library-art{width:36px;height:51px}.vip-library-main{gap:7px}.vip-library-row{gap:3px;padding:9px 5px}.vip-library-actions{gap:0}.vip-library-play,.vip-library-more{min-width:42px}.vip-library-seg button{font-size:11px}}
+}
+</style>
+
+
+
+
+<style id="vip-mouth-lab-phone">
+/* Dedicated mobile pronunciation flow. Desktop legacy views are intentionally untouched. */
+@media(max-width:767px){
+ .vip-mouth-screen{--mouth-text:#1a211d;--mouth-muted:#607066;--mouth-surface:#fff;--mouth-line:#e1e8e0;--mouth-soft:#e9f6e2;--mouth-green:#246d13;color:var(--mouth-text)!important;height:100%;display:flex!important;flex-direction:column;overflow:hidden}
+ body.dark-mode .vip-mouth-screen,.vip-immersive-dark .vip-mouth-screen{--mouth-text:#eff6ef;--mouth-muted:#a1b3a5;--mouth-surface:#232925;--mouth-line:#333e35;--mouth-soft:#273d24;--mouth-green:#a2e985}
+ .vip-mouth-screen .vip-inner-heading strong{font-size:16px!important;font-weight:680!important}
+ .vip-mouth-screen .vip-inner-nav{padding-bottom:9px}
+ .vip-mouth-screen .vip-inner-heading small{font-size:12px!important}
+ .vip-mouth-screen .vip-settings-body{padding:0!important;scrollbar-width:none;overscroll-behavior:contain;min-height:0}
+ .vip-mouth-screen .vip-mouth-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 14px 11px;padding:4px;background:rgba(128,139,127,.12);border-radius:14px;flex:none}
+ .vip-mouth-screen .vip-mouth-tabs button{padding:9px 2px;min-height:40px;border-radius:11px;border:none;color:var(--mouth-muted);font-size:12px;font-weight:600;text-align:center;background:transparent;white-space:nowrap}
+ .vip-mouth-screen .vip-mouth-tabs button[aria-selected="true"]{background:var(--mouth-surface);color:var(--mouth-green);box-shadow:0 1px 4px #0001}
+ .vip-mouth-screen [hidden]{display:none!important}
+ .vip-mouth-player{width:100%;aspect-ratio:16/9;background:#000!important;overflow:hidden;display:block;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;position:relative}
+ .vip-mouth-player iframe{display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;border:0!important;border-radius:0!important;margin:0!important}
+ .vip-mouth-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:15px;min-width:0}
+ .vip-mouth-body h1{font-size:27px;font-weight:740;letter-spacing:-.035em;line-height:1.19;margin:0;color:var(--mouth-text)!important}
+ .vip-mouth-body h2{font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.25;margin:0;color:var(--mouth-text)!important}
+ .vip-mouth-body p{font-size:15px;font-weight:400;line-height:1.55;color:var(--mouth-text)!important;margin:0;overflow-wrap:anywhere}
+ .vip-mouth-body .vip-mouth-note,.vip-mouth-note{font-size:12px!important;font-weight:500!important;color:var(--mouth-muted)!important;line-height:1.45}
+ .vip-mouth-body .vip-mouth-kicker{font-size:12px!important;font-weight:680!important;letter-spacing:.07em;text-transform:uppercase;color:var(--mouth-green)!important}
+ .vip-mouth-list{padding:0 13px;border:1px solid var(--mouth-line);border-radius:16px;background:var(--mouth-surface)}
+ .vip-mouth-row{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--mouth-line)}
+ .vip-mouth-row:last-child{border-bottom:none}
+ .vip-mouth-row strong{font-size:14px;font-weight:700;color:var(--mouth-text)!important}
+ .vip-mouth-row p{font-size:14px;line-height:1.5;color:var(--mouth-text)!important;font-weight:400}
+ .vip-mouth-row .vip-mouth-sub{color:var(--mouth-muted)!important;font-size:12px}
+ .vip-mouth-warning{padding:13px 15px;border-radius:14px;background:var(--mouth-soft);line-height:1.45;font-size:14px;color:var(--mouth-text)!important}
+ .vip-mouth-warning strong{color:var(--mouth-green)!important;font-weight:700}
+ .vip-mouth-action{border:1px solid var(--mouth-line)!important;background:var(--mouth-surface)!important;color:var(--mouth-text)!important;min-height:44px;padding:9px 13px;text-align:center;border-radius:12px!important;font-size:14px;font-weight:620}
+ .vip-mouth-primary{background:#58cc02!important;color:#142b08!important;border:0!important;border-radius:14px!important;min-height:46px;font-size:15px;font-weight:720;padding:11px 14px}
+ .vip-mouth-links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:550}
+ .vip-mouth-links a{color:var(--mouth-green)!important;text-decoration:none;min-height:40px;display:flex;align-items:center}
+ .vip-mouth-screen .vip-mouth-link{color:var(--mouth-green)!important;font-size:13px;font-weight:650;text-decoration:none}
+ .vip-mouth-source{border-top:1px solid var(--mouth-line);padding:12px 0 0;font-size:13px;color:var(--mouth-muted)}
+ .vip-mouth-source summary{cursor:pointer;min-height:44px;font-weight:620;display:flex;align-items:center;justify-content:space-between}
+ .vip-mouth-source summary:after{content:'+';font-size:19px;font-weight:400}
+ .vip-mouth-source[open] summary:after{content:'−'}
+ .vip-mouth-source .vip-mouth-note{margin:7px 0}
+ .vip-mouth-seg{display:flex;gap:4px;padding:4px;background:rgba(127,138,127,.12);border-radius:13px}
+ .vip-mouth-seg button{flex:1;min-height:40px;border:0;border-radius:10px!important;background:transparent!important;color:var(--mouth-muted)!important;font-size:13px;font-weight:620}
+ .vip-mouth-seg button[aria-pressed="true"]{background:var(--mouth-surface)!important;color:var(--mouth-green)!important}
+ .vip-mouth-example{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 0;border-bottom:1px solid var(--mouth-line)}
+ .vip-mouth-example:last-child{border:0}
+ .vip-mouth-example button{min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
+ .vip-mouth-example .vip-mouth-word{text-align:left;min-width:0;flex:1;font-size:17px;color:var(--mouth-text)!important;background:none!important;font-weight:650;border:0!important;white-space:normal;overflow-wrap:anywhere;padding-left:3px}
+ .vip-mouth-footer{display:flex;flex:none;gap:10px;align-items:center;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid var(--mouth-line);background:inherit}
+ .vip-mouth-footer button{min-height:45px}
+ .vip-mouth-footer .vip-mouth-primary{flex:1}
+ .vip-mouth-footer .vip-mouth-action{min-width:80px}
+ .vip-mouth-practice{display:grid;gap:11px}
+ .vip-mouth-practice label{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;min-height:35px;color:var(--mouth-text)!important}
+ .vip-mouth-practice input{margin-top:3px;accent-color:#58cc02!important;flex:none;width:19px;height:19px}
+ .vip-mouth-audio{display:flex;gap:8px}
+ .vip-mouth-audio button{flex:1}
+ .vip-mouth-screen audio{max-width:100%;width:100%;height:44px;display:block}
+ .vip-mouth-screen .vip-mouth-status{font-size:13px;color:var(--mouth-muted)!important;margin:0}
+ .vip-mouth-option{display:grid;gap:6px}
+ .vip-mouth-option>strong{font-size:14px;font-weight:680}
+ .vip-mouth-option .vip-mouth-ipa{font-size:18px;color:var(--mouth-green)!important;font-weight:600}
+ .vip-mouth-screen .vip-inner-icon:active,.vip-mouth-screen button:active{transform:none!important;opacity:1!important}
+}
+@media(max-width:350px){.vip-mouth-screen .vip-mouth-tabs{margin-inline:10px;gap:2px}.vip-mouth-screen .vip-mouth-tabs button{font-size:10px;padding-inline:0;min-width:0}}
+@media(max-width:767px){.vip-mouth-screen button:disabled{opacity:.46!important;cursor:default}}
 
 </style>
 </head>
@@ -6409,7 +6564,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             ${BOOKS_LIBRARY.map(b => {
-              const fallbackCover = `https://placehold.co/320x460/${b.fallbackBg || '0f172a'}/ffffff?text=${encodeURIComponent(b.title)}`;
+              const fallbackCover = `https://placehold.co/320x460/${b.fallbackBg || '0f172a'}/ffffff?text=${encodeURIComponent(b.title).replace(/'/g,'%27')}`;
               return `
                 <div class="bg-white border-2 border-gray-200 hover:border-[#58CC02] transition-all rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs group">
                   <div>
@@ -6572,7 +6727,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       let showToc = false;
       let selectedToken = null; // { key, word }
       let touchStartX = 0;
-      const fallbackCover = `https://placehold.co/240x360/${book.fallbackBg || '0f172a'}/ffffff?text=${encodeURIComponent(book.title)}`;
+      const fallbackCover = `https://placehold.co/240x360/${book.fallbackBg || '0f172a'}/ffffff?text=${encodeURIComponent(book.title).replace(/'/g,'%27')}`;
 
       function drawReader() {
         const ch = book.chapters[chIdx] || book.chapters[0];
@@ -17179,23 +17334,148 @@ service cloud.firestore {
     }
     function vipLegacyDetails(kind,label){return `<details class="vip-details" ontoggle="if(this.open)vipLoadLegacyTools(this,'${kind}')"><summary>${esc(label)}</summary><div class="vip-legacy-panel"></div></details>`}
     function vipLoadLegacyTools(el,kind){const panel=el.querySelector('.vip-legacy-panel');if(!panel||panel.dataset.loaded)return;panel.dataset.loaded='1';panel.classList.add('vip-compact-legacy');panel.innerHTML=kind==='practice'?renderPracticeHubModule():kind==='books'?renderLivePublicDomainLibrarySection():'';if(window.lucide)lucide.createIcons()}
+    // The Practice tab is a learning menu, not a collapsed desktop dashboard.
     function vipMobilePractice(){
       const p=state.proficiency||{},due=getHlrDueItems(8),mistakes=(state.mistakesLog||[]).length;
-      return `<div class="vip-screen"><header><h1>Practice</h1><p class="vip-kicker">Build a stronger English habit</p></header>
-      <section class="vip-panel" style="padding:16px"><h3 class="vip-section-label">Your English level</h3><div style="font-size:27px;font-weight:780;letter-spacing:-.04em">${p.score>0?`${p.score}/160 · ${esc(p.cefr||'')}`:'Find your level'}</div><p class="vip-kicker">Adaptive placement and progress</p><button type="button" class="vip-primary" style="margin-top:12px" onclick="openAdaptivePlacementTest()">${p.score>0?'Retake placement test':'Take placement test'}</button></section>
-      <section><h3 class="vip-section-label">Pronunciation lab</h3><form class="vip-mobile-form" onsubmit="event.preventDefault();const w=this.querySelector('input').value.trim();if(w)openWordPronunciationPanel(w)"><label class="vip-mobile-search">${vipIOSIcon('practice')}<input type="search" aria-label="Search pronunciation" placeholder="Type any word"></label><button class="vip-secondary" type="submit">IPA</button></form></section>
-      ${vipMobileGroup('Daily review',[vipMobileRow('practice','Spaced repetition',due.length+' words ready to review','openHlrReviewModal()'),vipMobileRow('path','Mistakes replay',mistakes+' saved mistakes','openMistakesReplayModal()'),vipMobileRow('books','Vocabulary vault','Flashcards and human language practice',"setWorkspaceTab('vocab')")])}
-      ${vipMobileGroup('Practice activities',[vipMobileRow('games','Match Madness','Timed vocabulary exercise','openMatchMadnessModal()'),vipMobileRow('practice','Letter tracing','Writing and letter recognition','openLetterTracingModal()'),vipMobileRow('practice','Sound & accent','Mouth movement and phoneme demos',"openPhonemeDemoModal('th')")])}
-      ${vipLegacyDetails('practice','More practice, voice and rewards tools')}</div>`;
+      return `<div class="vip-screen vip-practice-home"><header><h1>Practice</h1><p class="vip-kicker">A little practice every day makes a difference.</p></header>
+      <section class="vip-practice-next"><span class="vip-practice-eyebrow">TODAY'S PRACTICE</span><h2>${due.length?'Review words you know':'Build clear pronunciation'}</h2><p>${due.length?'Recall '+due.length+' words before you forget them.':'Listen to a real speaker and practise one English sound.'}</p><button type="button" class="vip-primary" onclick="${due.length?'openHlrReviewModal()':"vipOpenPracticePage('sounds')"}">${due.length?'Start review':'Choose a sound'}</button></section>
+      <section><h3 class="vip-section-label">Look up a word</h3><form class="vip-mobile-form" onsubmit="event.preventDefault();const w=this.querySelector('input').value.trim();if(w)openWordPronunciationPanel(w)"><label class="vip-mobile-search">${vipIOSIcon('practice')}<input type="search" aria-label="Search pronunciation" placeholder="e.g. think, world"></label><button class="vip-secondary" type="submit">Listen</button></form></section>
+      ${vipMobileGroup('Speak & listen',[vipMobileRow('practice','English sounds','Watch mouth movements and repeat words',"vipOpenPracticePage('sounds')"),vipMobileRow('videos','Listening lessons','Watch real English videos',"setWorkspaceTab('videos')"),vipMobileRow('books','Audiobooks','Read along with human recordings',"openLibriVoxModal('Alice')")])}
+      ${vipMobileGroup('Remember & practise',[vipMobileRow('practice','Word review',due.length+' words ready to review','openHlrReviewModal()'),vipMobileRow('path','Review mistakes',mistakes+' saved mistakes','openMistakesReplayModal()'),vipMobileRow('books','Vocabulary flashcards','Learn and remember words',"setWorkspaceTab('vocab')"),vipMobileRow('games','Matching game','Match words and meanings','openMatchMadnessModal()'),vipMobileRow('practice','Letter tracing','Practise handwriting','openLetterTracingModal()')])}
+      ${vipMobileGroup('Your learning tools',[vipMobileRow('path','Placement test',p.score>0?`${p.score}/160 · ${p.cefr||'Your estimated level'}`:'Find a starting level','openAdaptivePlacementTest()'),vipMobileRow('settings','Practice preferences','Device speech and optional rewards',"vipOpenPracticePage('preferences')"),vipMobileRow('books','Learning sources','Reference sites and audio providers',"vipOpenPracticePage('sources')")])}</div>`;
     }
-    let vipBookQuery='';
-    function vipMobileBookCards(){const q=vipBookQuery.trim().toLowerCase();const rows=BOOKS_LIBRARY.filter(b=>!q||`${b.title} ${b.author} ${b.level} ${b.tag}`.toLowerCase().includes(q));return rows.map(b=>`<div class="vip-book-entry"><button type="button" class="vip-book-item" onclick="openBookReaderModal('${escJs(b.id)}')"><span class="vip-book-cover">${vipIOSIcon('books')}<img loading="lazy" decoding="async" src="${esc(b.cover||'')}" alt="" onerror="this.hidden=true"></span><strong>${esc(b.title)}</strong><small>${esc(b.author||'Study guide')} · ${esc(b.level||'')}</small></button><button class="vip-book-reflect" type="button" onclick="openReadingLogModal('${escJs(b.title)}')">Reflection sheet</button></div>`).join('')||'<p class="vip-kicker">No matching study guides.</p>'}
-    function vipMobileLibrary(){return `<div class="vip-screen"><header><h1>Library</h1><p class="vip-kicker">Read, listen and keep learning</p></header>
-      <label class="vip-mobile-search">${vipIOSIcon('books')}<input aria-label="Search study guides" type="search" value="${esc(vipBookQuery)}" placeholder="Search titles, authors or levels" oninput="vipBookQuery=this.value;document.getElementById('vipMobileBookGrid').innerHTML=vipMobileBookCards()"></label>
-      ${vipMobileGroup('Your library',[vipMobileRow('books','New reading reflection','Create a 3-2-1 reading sheet',"openReadingLogModal('Atomic Habits')"),vipMobileRow('videos','Audiobooks','Listen with LibriVox',"openLibriVoxModal('Alice')"),...(['owner','teacher'].includes(state.role)?[vipMobileRow('books','Add book','Upload text or a source link','openOwnerAddBookModal()')]:[])])}
-      ${vipLegacyDetails('books','Search full public-domain books')}
-      <section><h3 class="vip-section-label">Curated study guides</h3><div id="vipMobileBookGrid" class="vip-books-grid">${vipMobileBookCards()}</div></section>
-      </div>`}
+    function vipOpenPracticePage(kind){
+      const titles={sounds:'English sounds',preferences:'Practice preferences',sources:'Learning sources'};
+      if(!titles[kind])return;
+      let body='';
+      if(kind==='sounds'){
+        body=`<div class="vip-screen vip-practice-detail"><p class="vip-practice-guide">Choose a sound, watch the mouth demonstration, then practise the example words at your own pace.</p><div class="vip-panel">${PHONEME_VIDEO_DB.map(ph=>`<button type="button" class="vip-row vip-sound-row" onclick="openPhonemeDemoModal('${escJs(ph.id)}',()=>vipOpenPracticePage('sounds'))"><span class="vip-sound-symbol">${esc(ph.symbol)}</span><span class="vip-row-main"><span class="vip-row-title">${esc(ph.title)}</span><span class="vip-row-detail">${esc(ph.examples.slice(0,3).join(' · '))}</span></span><span class="vip-row-tail" aria-hidden="true">›</span></button>`).join('')}</div></div>`;
+      }else if(kind==='preferences'){
+        const g=state.gamification||{},kp=state.kidsProgress||{};
+        body=`<div class="vip-screen vip-practice-detail"><p class="vip-practice-guide">These voices are optional device-generated examples. The pronunciation dictionary and videos use their original audio sources when available.</p><section><h3 class="vip-section-label">Device speech</h3><div class="vip-panel">${Object.entries(VOICE_CAST).map(([k,v])=>`<button type="button" class="vip-row" aria-pressed="${state.voiceCast===k}" onclick="vipChoosePracticeVoice('${escJs(k)}',this)"><span class="vip-row-main"><span class="vip-row-title">${esc(v.name)}</span><span class="vip-row-detail">${esc(v.desc)}</span></span><span class="vip-voice-check">${state.voiceCast===k?'✓':''}</span></button>`).join('')}</div></section><section><h3 class="vip-section-label">Rewards</h3><div class="vip-panel"><div class="vip-reward-balance"><strong>${Number(g.gems||0)} gems</strong><span>${Number(kp.streakFreezes||0)} streak freezes</span></div><button class="vip-row" type="button" onclick="buyStreakFreezeWithGems();vipOpenPracticePage('preferences')">Equip a streak freeze (50 gems)</button><button class="vip-row" type="button" onclick="claimTimeChest('boost');vipOpenPracticePage('preferences')">Activate 15-minute XP boost</button></div></section></div>`;
+      }else{
+        body=`<div class="vip-screen vip-practice-detail"><p class="vip-practice-guide">Use these reference sources when you need extra English practice. They open their own sites.</p><div class="vip-panel">${OPEN_RESOURCES_DIRECTORY.filter(r=>/^https:\/\//.test(r.url)).map(r=>`<a class="vip-row vip-source-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="vip-row-main"><span class="vip-row-title">${esc(r.name)}</span><span class="vip-row-detail">${esc(r.category)} · ${esc(r.access)}</span></span><span class="vip-row-tail" aria-hidden="true">↗</span></a>`).join('')}</div></div>`;
+      }
+      openModal(`<div class="vip-settings-screen vip-practice-screen"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to Practice')}<div class="vip-inner-heading"><strong>${esc(titles[kind])}</strong><small>Practice</small></div></div><div class="vip-settings-body">${body}</div></div>`);
+    }
+    function vipChoosePracticeVoice(key,btn){
+      if(!VOICE_CAST[key])return;
+      if(state.voiceCast!==key){state.voiceCast=key;saveState();for(const b of btn.parentElement.querySelectorAll('button')){const active=b===btn;b.setAttribute('aria-pressed',String(active));b.querySelector('.vip-voice-check').textContent=active?'✓':'';}}
+      speakKidsText('Hello. Listen to this example.',false);
+    }
+    // Mobile-only Library: a single-purpose destination per segment, no nested website cards.
+    let vipBookQuery='', vipLibrarySegment='read', vipLibraryOnlineResults=[],vipLibrarySearchEpoch=0, vipLibraryGuideRefs=[];
+    const vipLibraryKey=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const vipLibraryMatch=(q,...fields)=>!q||vipLibraryKey(fields.join(' ')).includes(vipLibraryKey(q));
+    const vipLibraryAudioIcon=()=>'<svg class="vip-library-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2zm16 0h-3a2 2 0 0 0-2 2v4h3a2 2 0 0 0 2-2z"/></svg>';
+    const vipLibraryFindIcon=()=>'<svg class="vip-library-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4 4"/></svg>';
+    function vipLibraryLevel(){
+      const explicit=String(state.proficiency?.cefr||'').match(/[ABC][12]/i);
+      if(explicit)return explicit[0].toUpperCase();
+      return ({A1:'A1',L1:'A2',L2:'B1',L3:'B2',L4:'C1'})[state.activeTrack]||'A1';
+    }
+    function vipLibraryClassicRows(){
+      const q=vipBookQuery.trim(), level=vipLibraryLevel();
+      return CURATED_FULL_CLASSICS.map((c,i)=>({c,i})).filter(({c})=>vipLibraryMatch(q,c.title,c.author,c.level,c.desc)).sort((a,b)=>Number(b.c.level.includes(level))-Number(a.c.level.includes(level)));
+    }
+    function vipLibraryTile(c,i,kind){
+      const read=kind==='read', guide=kind==='guide', label=read?'Read':guide?'Study':'Listen';
+      const coverBg=/^[0-9a-f]{6}$/i.test(c.coverBg||c.fallbackBg||'')?'#'+(c.coverBg||c.fallbackBg):['#42687b','#466f61','#715874','#92734e'][i%4];
+      const title=esc(c.title),author=esc(c.author||'Academy'),level=esc(c.level||'');
+      const primary=read?'vipLibraryOpenClassic('+i+')':guide?'vipLibraryGuideAction('+i+',false)':'openInstantAudiobookIdx('+i+')';
+      const alternate=read?'openCuratedClassicListen('+i+')':guide?'vipLibraryGuideAction('+i+',true)':'vipLibraryOpenClassic('+i+')';
+      return `<article class="vip-library-row" data-library-kind="${kind}"><button type="button" class="vip-library-main" aria-label="${label} ${title}" onclick="${primary}"><span class="vip-library-art" style="--lib-cover:${coverBg}">${kind==='listen'?vipLibraryAudioIcon():vipIOSIcon('books')}<i></i></span><span class="vip-library-copy"><strong>${title}</strong><small>${author}</small><span class="vip-library-level">${level||'All levels'}${guide?' · Study guide':''}</span></span><span class="vip-library-play" aria-hidden="true">${kind==='listen'?'<span aria-hidden="true">▶</span>':label}</span></button><div class="vip-library-actions"><button type="button" class="vip-library-more" aria-label="${guide?'Reflection for':read?'Listen to':'Read'} ${title}" title="${guide?'Reflect':read?'Listen':'Read'}" onclick="${alternate}">${read?vipLibraryAudioIcon():guide?'<span aria-hidden="true">✎</span>':vipIOSIcon('books')}</button></div></article>`;
+    }
+    function vipLibraryOpenClassic(i){
+      const c=CURATED_FULL_CLASSICS[i];if(!c)return;
+      const cached=BOOKS_LIBRARY.find(b=>String(b.id).startsWith('classic_'+i+'_')&&vipLibraryKey(b.title)===vipLibraryKey(c.title));
+      if(cached)return openBookReaderModal(cached.id);
+      if(window._vipLibraryOpening===i)return;
+      window._vipLibraryOpening=i;
+      Promise.resolve(openCuratedClassicRead(i)).finally(()=>{if(window._vipLibraryOpening===i)window._vipLibraryOpening=null});
+    }
+    function vipLibraryGuides(){
+      const seen=new Set(CURATED_FULL_CLASSICS.map(c=>vipLibraryKey(c.title))), q=vipBookQuery.trim();
+      vipLibraryGuideRefs=BOOKS_LIBRARY.filter(b=>{
+        const k=vipLibraryKey(b.title);
+        if(!k||seen.has(k)||/^(classic_|native_|live_|archive_)/.test(String(b.id||'')))return false;
+        seen.add(k);return vipLibraryMatch(q,b.title,b.author,b.level,b.tag,b.summary);
+      });
+      return vipLibraryGuideRefs;
+    }
+    function vipLibraryGuideAction(i,reflect){const b=vipLibraryGuideRefs[i];if(!b)return;reflect?openReadingLogModal(b.title):openBookReaderModal(b.id)}
+    function vipLibraryContents(){
+      const q=vipBookQuery.trim();
+      const noMatch='<p class="vip-library-empty">No matches here. Try another title or author.</p>';
+      if(vipLibrarySegment==='read'){
+        const rows=vipLibraryClassicRows(),suggested=vipLibraryLevel();
+        return `<div class="vip-library-section-head"><h2>${q?'Matching books':'Books to read'}</h2><span>${rows.length} books</span></div>${!q?'<p class="vip-library-note">Recommended for '+esc(suggested)+' first. Open a story and tap words to practise pronunciation.</p>':''}<div class="vip-library-list">${rows.map(({c,i})=>vipLibraryTile(c,i,'read')).join('')||noMatch}</div><button type="button" class="vip-library-online" onclick="vipOpenLibraryOnline('read')">${vipLibraryFindIcon()}<span><strong>Search online catalog</strong><small>Find more titles by name</small></span><b aria-hidden="true">›</b></button>`;
+      }
+      if(vipLibrarySegment==='listen'){
+        const list=INSTANT_LIBRIVOX_AUDIOBOOKS.map((c,i)=>({c,i})).filter(({c})=>vipLibraryMatch(q,c.title,c.author,c.level));
+        return `<div class="vip-library-section-head"><h2>Audiobooks</h2><span>${list.length} titles</span></div><p class="vip-library-note">Listen to a chapter at your pace, then practise reading aloud.</p><div class="vip-library-list">${list.map(({c,i})=>vipLibraryTile(c,i,'listen')).join('')||noMatch}</div><button type="button" class="vip-library-online" onclick="vipOpenLibraryOnline('listen')">${vipLibraryAudioIcon()}<span><strong>Find more audiobooks</strong><small>LibriVox recordings</small></span><b aria-hidden="true">›</b></button><button type="button" class="vip-library-online" onclick="setWorkspaceTab('videos')">${vipIOSIcon('videos')}<span><strong>Video listening practice</strong><small>Lessons and spoken English</small></span><b aria-hidden="true">›</b></button>`;
+      }
+      if(vipLibrarySegment==='guides'){
+        const rows=vipLibraryGuides();
+        return `<div class="vip-library-section-head"><h2>Study guides</h2><span>${rows.length} guides</span></div><p class="vip-library-note">Short learning companions, vocabulary and discussion prompts. These are not full editions of the named books.</p><div class="vip-library-list">${rows.map((b,i)=>vipLibraryTile(b,i,'guide')).join('')||noMatch}</div>${(['owner','teacher'].includes(state.role))?'<button type="button" class="vip-library-online" onclick="openOwnerAddBookModal()">'+vipIOSIcon('books')+'<span><strong>Add study material</strong><small>Original or licensed text, or a source link</small></span><b aria-hidden="true">›</b></button>':''}`;
+      }
+      const entries=(state.readingLogs||[]).filter(r=>vipLibraryMatch(q,r.book,r.collocations,r.quote,r.question));
+      return `<div class="vip-library-section-head"><h2>Your reflections</h2><span>${entries.length} saved</span></div><button class="vip-primary" type="button" onclick="openReadingLogModal('')">New reading reflection</button><p class="vip-library-note">Save 3 new phrases, 2 sentences and 1 question from your reading.</p><div class="vip-library-list">${entries.map(r=>`<details class="vip-library-reflection"><summary><strong>${esc(r.book)}</strong><span aria-hidden="true">›</span></summary><dl><dt>3 phrases</dt><dd>${esc(r.collocations)}</dd><dt>2 sentences</dt><dd>${esc(r.quote)}</dd><dt>1 question</dt><dd>${esc(r.question)}</dd></dl></details>`).join('')||'<p class="vip-library-empty">'+(q?'No matching reflections.':'Nothing saved yet. Add a reflection after reading.')+'</p>'}</div>`;
+    }
+    function vipLibraryRefresh(){
+      const list=document.getElementById('vipLibraryContents');if(!list)return;
+      const markup=vipLibraryContents();if(list._vipMarkup!==markup&&list.innerHTML!==markup){list.innerHTML=markup;list._vipMarkup=markup}
+      document.querySelectorAll('[data-library-segment]').forEach(b=>{const v=String(b.dataset.librarySegment===vipLibrarySegment);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)});
+      const app=document.getElementById('appContainer');if(app&&vipIsPhone()&&state.activeTab==='books')app._vipLastMarkup=vipMobileWorkspace();
+    }
+    function vipLibrarySetSegment(seg){if(!['read','listen','guides','notes'].includes(seg)||seg===vipLibrarySegment)return;vipLibrarySegment=seg;vipLibraryRefresh()}
+    function vipLibrarySetQuery(q){if(q===vipBookQuery)return;vipBookQuery=q;vipLibraryRefresh()}
+    function vipMobileBookCards(){return vipLibraryContents()}
+    function vipMobileLibrary(){
+      return `<div class="vip-screen vip-mobile-library"><header class="vip-library-heading"><h1>Library</h1><p class="vip-kicker">Read, listen and learn at your level.</p></header>
+      <div class="vip-library-seg" role="group" aria-label="Library sections">${[['read','Read'],['listen','Listen'],['guides','Guides'],['notes','Reflections']].map(([seg,title])=>`<button type="button" data-library-segment="${seg}" aria-pressed="${seg===vipLibrarySegment}" onclick="vipLibrarySetSegment('${seg}')">${title}</button>`).join('')}</div>
+      <label class="vip-mobile-search vip-library-search">${vipLibraryFindIcon()}<input aria-label="Search library" type="search" value="${esc(vipBookQuery)}" placeholder="Title, author or level" oninput="vipLibrarySetQuery(this.value)"></label>
+      <section id="vipLibraryContents">${vipLibraryContents()}</section></div>`;
+    }
+    function vipOpenLibraryOnline(kind){
+      const audio=kind==='listen';vipLibraryOnlineResults=[];vipLibrarySearchEpoch++;
+      const head=audio?'Search audiobooks':'Search books';
+      openModal(`<div class="vip-settings-screen vip-library-searchscreen"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to Library')}<div class="vip-inner-heading"><strong>${head}</strong><small>${audio?'LibriVox':'Online catalog'}</small></div></div>
+      <div class="vip-settings-body"><form id="vipLibraryOnlineForm" onsubmit="event.preventDefault();vipLibrarySearchOnline('${audio?'listen':'read'}')" class="vip-library-catalog-form"><label class="vip-mobile-search">${vipLibraryFindIcon()}<input id="vipLibraryOnlineQ" type="search" value="${esc(vipBookQuery)}" placeholder="${audio?'Audiobook title':'Book title or author'}" required></label>${audio?'':'<label class="vip-library-source">Catalog <select id="vipLibrarySource" aria-label="Book catalog"><option value="gutendex">Project Gutenberg</option><option value="wikisource">Wikisource</option><option value="archive">Internet Archive</option></select></label>'}<button class="vip-primary" type="submit">Search online</button></form><div id="vipLibraryOnlineRows" class="vip-library-list" aria-live="polite"><p class="vip-library-empty">Enter a title to find books online.</p></div></div></div>`);
+      if(vipBookQuery.trim())vipLibrarySearchOnline(kind);
+    }
+    async function vipLibrarySearchOnline(kind){
+      const input=document.getElementById('vipLibraryOnlineQ'),box=document.getElementById('vipLibraryOnlineRows');
+      const q=input?.value.trim();if(!q||!box)return;
+      const epoch=++vipLibrarySearchEpoch, source=kind==='listen'?'librivox':(document.getElementById('vipLibrarySource')?.value||'gutendex');
+      box.innerHTML='<p class="vip-library-empty">Searching…</p>';vipLibraryOnlineResults=[];
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
+      try{
+        let url;
+        if(source==='gutendex')url='https://gutendex.com/books/?languages=en&copyright=false&search='+encodeURIComponent(q);
+        else if(source==='wikisource')url='https://en.wikisource.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&srlimit=12&format=json&origin=*';
+        else if(source==='archive')url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:texts AND language:eng AND (rights:"Public Domain" OR licenseurl:*publicdomain*)')+'&fl[]=identifier,title,creator&rows=12&output=json';
+        else url='https://librivox.org/api/feed/audiobooks/?title='+encodeURIComponent('^'+q)+'&format=json&limit=12';
+        const response=await fetch(url,{signal:ctrl.signal});if(!response.ok)throw Error('Network unavailable');
+        const data=await response.json();let rows=[];
+        if(source==='gutendex')rows=(data.results||[]).filter(b=>b.copyright===false).map(b=>({title:b.title,author:b.authors?.[0]?.name||'Gutenberg',source,url:'https://www.gutenberg.org/ebooks/'+Number(b.id)})).filter(b=>!/\/NaN$/.test(b.url));
+        else if(source==='wikisource')rows=(data.query?.search||[]).map(b=>({title:b.title,author:'Wikisource',source,page:b.title}));
+        else if(source==='archive')rows=(data.response?.docs||[]).filter(b=>/^[\w.\-]+$/.test(String(b.identifier||''))).map(b=>({title:Array.isArray(b.title)?b.title[0]:b.title,author:Array.isArray(b.creator)?b.creator[0]:b.creator,source,id:b.identifier}));
+        else rows=(data.books||[]).filter(b=>/^https?:\/\/(?:www\.)?archive\.org\/details\/[\w.\-]+/.test(String(b.url_iarchive||''))).map(b=>({title:b.title,author:b.authors?.map(a=>[a.first_name,a.last_name].filter(Boolean).join(' ')).join(', ')||'LibriVox',source,url:b.url_iarchive}));
+        if(epoch!==vipLibrarySearchEpoch||!box.isConnected)return;
+        const seen=new Set();vipLibraryOnlineResults=rows.filter(r=>r.title&&!seen.has(vipLibraryKey(r.title))&&seen.add(vipLibraryKey(r.title))).slice(0,12);
+        box.innerHTML=vipLibraryOnlineResults.map((r,i)=>`<article class="vip-library-row"><button type="button" class="vip-library-main" onclick="vipLibraryOnlineOpen(${i})"><span class="vip-library-art" style="--lib-cover:#466f61">${kind==='listen'?vipLibraryAudioIcon():vipIOSIcon('books')}</span><span class="vip-library-copy"><strong>${esc(r.title)}</strong><small>${esc(r.author||'Source catalog')}</small></span></button><button class="vip-library-play" type="button" onclick="vipLibraryOnlineOpen(${i})">${source==='librivox'?'Listen':'Open'}</button></article>`).join('')||'<p class="vip-library-empty">No matching titles. Try another search or catalog.</p>';
+      }catch(e){if(epoch===vipLibrarySearchEpoch&&box.isConnected)box.innerHTML='<p class="vip-library-empty">Could not connect to this catalog. Try again or return to your reading list.</p>'}finally{clearTimeout(timer)}
+    }
+    function vipLibraryOnlineOpen(i){
+      const r=vipLibraryOnlineResults[i];if(!r)return;
+      if(r.source==='librivox')return openNativeAudiobookPlayer(r.title,r.url);
+      if(r.source==='wikisource')return openWikisourceNativeBook(r.page,r.title);
+      if(r.source==='archive')return openArchiveEmbedBook(r.id,r.title);
+      if(r.source==='gutendex')return openModal(`<div class="vip-settings-screen"><div class="vip-inner-nav">${vipInnerBack("vipOpenLibraryOnline('read')",'Back to catalog')}<div class="vip-inner-heading"><strong>Project Gutenberg</strong></div></div><div class="vip-settings-body"><h2>${esc(r.title)}</h2><p class="vip-kicker">${esc(r.author)}</p><a class="vip-library-source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Read the verified source edition ↗</a><button class="vip-primary" type="button" onclick="vipLibraryOnlineReadNative(${i})">Try interactive reader</button></div></div>`);
+    }
+    function vipLibraryOnlineReadNative(i){const r=vipLibraryOnlineResults[i];if(r?.source==='gutendex')openGutenbergBookNative(r.title,r.author)}
+
     function vipMobileProfile(){return `<div class="vip-screen"><div class="vip-profile-head"><span class="vip-avatar">${vipIOSIcon('profile')}</span><div><h1>Profile</h1><p class="vip-kicker">${esc(state.studentName||state.currentUser?.name|| (state.role==='owner'?'Academy owner':'Your account'))}</p></div></div>
       ${vipMobileStats()}
       ${vipMobileGroup('Account',[vipMobileRow('settings','Settings','Account and preferences',"openSettingsModal('account')"),vipMobileRow('settings','Privacy & security','Manage your account safely',"openSettingsModal('security')"),vipMobileRow('inbox','Inbox','Homework and class activity','vipOpenInbox()'),...(state.role==='owner'?[vipMobileRow('settings','Owner controls','Student and subscription management',"setWorkspaceTab('admin')")]:[])])}
@@ -17325,7 +17605,7 @@ service cloud.firestore {
         document.body.append(page);document.body.style.overflow='hidden';document.addEventListener('keydown',vipWatchKeyDown);
         page.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.classList.contains('vw-back')){if(page.classList.contains('vw-fullscreen'))vipSetWatchFullscreen(false);else vipCloseWatch()}else if(btn.classList.contains('vw-expand')||btn.dataset.vwAction==='fullscreen')vipSetWatchFullscreen(!page.classList.contains('vw-fullscreen'));else if(['liked','saved'].includes(btn.dataset.vwAction))vipVideoToggle(btn.dataset.vwAction);else if(btn.dataset.vwAction==='share')vipVideoShare();else if(btn.dataset.vwAction==='copy')vipVideoCopy();else if(btn.dataset.studyVideo)vipOpenStudyFromVideo(btn.dataset.studyVideo);else if(btn.dataset.watchFilter){if(vipWatchState.filter===btn.dataset.watchFilter)return;vipWatchState.filter=btn.dataset.watchFilter;vipWatchState.limit=12;vipWatchCards()}else if(btn.classList.contains('vw-more')){vipWatchState.limit+=12;vipWatchCards()}else if(btn.dataset.videoId)vipRealVideo(btn.dataset.videoId)});
       }else{vipSetWatchFullscreen(false);vipWatchState.video=v;vipWatchState.limit=12;vipWatchState.filter='all'}
-      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="vw-expand" aria-label="Expand video">${vipWatchIcon('expand')}</button></div><div class="vw-grab" role="button" tabindex="0" aria-label="Pull down or tap to expand video"></div><div class="vw-meta"><h2>${esc(v.title)}</h2><div class="vw-metadata"><span class="vw-publisher-mark" aria-hidden="true">${esc((v.author||v.channel||'Academy').trim().slice(0,2).toUpperCase())}</span><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p></div>${vipVideoActionMarkup(v)}${vipVideoStudyMarkup(v)}<details class="vw-extra"><summary>Lesson tools</summary>${v.prompt?`<p>${esc(v.prompt)}</p><div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
+      page.innerHTML=`<div class="vw-scroll"><div class="vw-layout"><main class="vw-main"><div class="vw-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&amp;playsinline=1&amp;rel=0" title="${esc(v.title)}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="vw-back" aria-label="Back to videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="vw-expand" aria-label="Expand video">${vipWatchIcon('expand')}</button></div><div class="vw-grab" role="button" tabindex="0" aria-label="Pull down or tap to expand video"></div><div class="vw-meta"><h2>${esc(v.title)}</h2><div class="vw-metadata"><span class="vw-publisher-mark" aria-hidden="true">${esc((v.author||v.channel||'Academy').trim().slice(0,2).toUpperCase())}</span><p class="vw-byline">${esc(v.author||v.channel||'Original publisher')} · ${esc(v.level||'')} · ${esc(v.module||v.cat||'')}</p></div>${vipVideoActionMarkup(v)}${vipIsPhone()?`<section class="vw-learning-tip"><strong>Practise after watching</strong><p>${esc(v.prompt||"Listen for a useful phrase, repeat it aloud, then use it in your own sentence.")}</p></section>`: ""}${vipVideoStudyMarkup(v)}<details class="vw-extra"><summary>${vipIsPhone()?"Speaking timer &amp; source":"Lesson tools"}</summary>${v.prompt?`${vipIsPhone()?"":`<p>${esc(v.prompt)}</p>`}<div class="vip-video-timer"><span id="shadowTimerDisplay">0s</span><button onclick="startShadowTimer(60)" type="button">60 sec</button><button onclick="startShadowTimer(90)" type="button">90 sec</button><button onclick="stopShadowTimer()" type="button">Stop</button></div>`:''}<a href="${esc(v.sourceUrl||('https://www.youtube.com/watch?v='+v.ytId))}" target="_blank" rel="noopener noreferrer">Open original on YouTube ↗</a></details></div></main><aside class="vw-next" aria-label="Related video lessons"><h3>Up next</h3><div class="vw-filter-wrap"><div class="vw-filter" role="group" aria-label="Filter recommended videos"><button type="button" data-watch-filter="all" aria-pressed="true">All</button><button type="button" data-watch-filter="topic" aria-pressed="false">Related</button><button type="button" data-watch-filter="publisher" aria-pressed="false">Same channel</button></div></div><div class="vw-cards" id="vipWatchRecommendations"></div></aside></div></div>`;
       vipWatchGesture(page);vipWatchCards();if(vipIsPhone()){page.classList.add('vip-reconciled');vipApplyImmersiveChrome('watch',document.body.classList.contains('dark-mode'));}page.querySelector('.vw-scroll').scrollTop=0;
       page.querySelector('.vw-back').focus({preventScroll:true});
     }
@@ -17336,7 +17616,7 @@ service cloud.firestore {
     playKidsNativeVideo=function(id){openRealKidsYouTubeModal(id)};
     _v27PreferNativePlayer=false;
     function vipMatchVideos(){const q=vipSearch.trim().toLowerCase();const prefs=vipVideoPrefs();return vipVideoItems.filter(v=>(vipVideoPersonal==='all'||(vipVideoPersonal==='new'?Boolean(v.addedRelease):prefs[vipVideoPersonal].includes(v.ytId)))&&(vipVideoModule==='All'||v.module===vipVideoModule)&&(!q||`${v.title} ${v.author} ${v.module} ${v.level}`.toLowerCase().includes(q)))}
-    function vipVideoCards(){const matches=vipMatchVideos(),shown=matches.slice(0,vipVisible);return `${shown.map((v,i)=>`<button type="button" class="vip-real-video" data-vip-feed-id="${v.ytId}" onclick="vipRealVideo('${v.ytId}')"><div class="vip-video-thumb"><img loading="${i<2?'eager':'lazy'}" decoding="auto" width="480" height="270" src="https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg" alt="" onerror="this.hidden=true"><span aria-hidden="true" class="vip-play-symbol">▶</span><span class="vip-level">${esc(v.level)}</span>${v.duration?`<span class="vip-video-duration">${esc(v.duration)}</span>`:''}</div><div class="vip-video-meta"><h3>${esc(v.title)}</h3><p>${esc(v.author)} · ${esc(v.module)}</p></div></button>`).join('')}${matches.length===0?'<p class="vip-empty-videos">No matching lessons. Try another topic or level.</p>':''}${matches.length>shown.length?'<button type="button" class="vip-more-videos" onclick="vipVisible+=24;vipUpdateVideoShelf()">Show more videos</button>':''}`}
+    function vipVideoCards(){const matches=vipMatchVideos(),shown=matches.slice(0,vipVisible);return `${shown.map((v,i)=>`<button type="button" class="vip-real-video" data-vip-feed-id="${v.ytId}" onclick="vipRealVideo('${v.ytId}')"><div class="vip-video-thumb"><img loading="${i<2?'eager':'lazy'}" decoding="auto" width="480" height="270" src="https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg" alt="" onerror="this.hidden=true"><span aria-hidden="true" class="vip-play-symbol">▶</span><span class="vip-level">${esc(v.level)}</span>${v.duration?`<span class="vip-video-duration">${esc(v.duration)}</span>`:''}</div><div class="vip-video-meta"><h3>${esc(v.title)}</h3><p>${esc(v.author)} · ${esc(v.module)}</p></div></button>`).join('')}${matches.length===0?'<p class="vip-empty-videos">'+(vipSearch||vipVideoModule!=='All'?'No matching lessons. Try another topic or level.':vipVideoPersonal==='saved'?'Save a video while watching to find it here.':vipVideoPersonal==='liked'?'Like a lesson to keep it here.':'No lessons in this collection yet.')+'</p>':''}${matches.length>shown.length?'<button type="button" class="vip-more-videos" onclick="vipVisible+=24;vipUpdateVideoShelf()">Show more videos</button>':''}`}
     // Update the visible list in place: do not destroy thumbnail elements when switching collections.
     function vipUpdateVideoShelf(){
       const grid=document.getElementById('vipVideoGrid'),count=document.getElementById('vipVideoCount'),matches=vipMatchVideos(),shown=matches.slice(0,vipVisible);
@@ -17611,6 +17891,139 @@ async function vipInboxSubmit(id,button){
  const box=document.getElementById('vipHomeworkAnswer-'+id),answer=box?.value.trim(),msg=button.parentElement.querySelector('.vip-inbox-inline');if(!answer){msg.textContent='Write your homework response first.';return;}
  vipInboxBusy=true;button.disabled=true;try{const r=await window.parent.vipApi('/api/homework/submit',{method:'POST',body:JSON.stringify({id,answer})});if(!r.ok)throw Error('Submission was not saved. Check your connection and access.');await vipRefreshSecureHomework();vipInboxReturn()}catch(e){msg.textContent=e.message||'Not submitted.'}finally{vipInboxBusy=false;button.disabled=false}
 }
+
+// Phone-first pronunciation lessons. Legacy desktop implementation remains callable.
+const vipDesktopPhonemeModal=openPhonemeDemoModal;
+const vipDesktopWordPronunciation=openWordPronunciationPanel;
+const VIP_MOUTH_TITLES={th:'Two TH sounds',r_l:'R and L',r_only:'American R',l_only:'Light and dark L',v_w:'V and W',f_v:'F and V',s_z:'S and Z',ch_j:'CH and J',vowels:'Short and long vowels',stress:'Word stress',linking:'Connected speech',flap_t:'Flap T'};
+const VIP_MOUTH_GOALS={th:'Hear the difference between think and this. Practise the same tongue position with and without voice.',r_l:'Keep the English R and L distinct in words such as right and light.',r_only:'Make a clear American R without rolling the tongue.',l_only:'Hear and practise the lighter L at the beginning and darker L at the end of words.',v_w:'Distinguish V from W by changing your lip position.',f_v:'Practise the same lip and teeth position with and without voice.',s_z:'Hear the difference between a hiss and a voiced buzz.',ch_j:'Practise the short stop and release of CH and J.',vowels:'Listen for the different vowel shapes in ship and sheep.',stress:'Make the stressed syllable stand out naturally.',linking:'Link words smoothly without pausing between every word.',flap_t:'Recognize and practise the quick American T between vowel sounds.'};
+function vipMouthStopAudio(){
+  try{stopAllSpeech();if(_v19ActiveAudio){_v19ActiveAudio.pause();_v19ActiveAudio=null}}catch{}
+}
+function vipMouthBind(root,onBack){
+  root.querySelector('[data-mouth-back]').addEventListener('click',()=>{vipMouthStopAudio();if(typeof onBack==='function')onBack();else closeModal()});
+  root.querySelector('[data-mouth-close]').addEventListener('click',()=>{vipMouthStopAudio();closeModal()});
+}
+function vipMouthNav(title,sub){return `<div class="vip-inner-nav"><button type="button" class="vip-inner-back" data-mouth-back aria-label="Back">${vipImmersiveIcon("back")}</button><div class="vip-inner-heading"><strong>${esc(title)}</strong><small>${esc(sub)}</small></div><button type="button" class="vip-inner-icon" data-mouth-close aria-label="Close pronunciation">${vipIOSIcon("close")}</button></div>`}
+function vipMouthRecording(root,target){
+  const host=root.querySelector('[data-mouth-record]');if(!host)return;
+  let rec=null,stream=null,url=null,waiting=false,ended=false,stopping=false,generation=0;
+  const status=host.querySelector('[data-mouth-rec-status]'),button=host.querySelector('[data-mouth-rec-button]'),playback=host.querySelector('audio');
+  function dispose(){if(ended)return;ended=true;if(rec&&rec.state==='recording'){try{rec.stop()}catch{}}if(stream)stream.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);observer.disconnect()}
+  const backdrop=document.getElementById('modalBackdrop');
+  const observer=new MutationObserver(()=>{if(!root.isConnected||backdrop.classList.contains('hidden')){vipMouthStopAudio();dispose()}});
+  observer.observe(document.getElementById('modalContent'),{childList:true});observer.observe(backdrop,{attributes:true,attributeFilter:['class']});
+  button.addEventListener('click',async()=>{
+    if(waiting||ended||stopping)return;
+    if(rec&&rec.state==='recording'){stopping=true;button.disabled=true;rec.stop();return}
+    if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){status.textContent='Recording is unavailable on this device. Repeat aloud three times instead.';return}
+    waiting=true;const attempt=++generation;button.disabled=true;
+    try{
+      vipMouthStopAudio();stream=await navigator.mediaDevices.getUserMedia({audio:true});if(ended||attempt!==generation){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+      const capture=stream,chunks=[];rec=new MediaRecorder(capture);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      rec.onstop=()=>{capture.getTracks().forEach(t=>t.stop());if(stream===capture)stream=null;stopping=false;if(ended)return;button.disabled=false;if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||'audio/webm'});if(!blob.size){playback.hidden=true;status.textContent='No audio captured. Try recording again.';}else{url=URL.createObjectURL(blob);playback.src=url;playback.hidden=false;status.textContent='Listen to your recording and compare it with the example.';}button.textContent='Record again'};
+      rec.start();playback.hidden=true;status.textContent='Recording: say “'+target+'” clearly. Tap Stop when finished.';button.textContent='Stop recording';
+    }catch{stream?.getTracks().forEach(t=>t.stop());stream=null;status.textContent='Microphone unavailable. You can still repeat the example aloud.'}
+    finally{waiting=false;if(!ended)button.disabled=false}
+  });
+  return {pause(){++generation;if(rec&&rec.state==='recording'){try{stopping=true;button.disabled=true;rec.stop()}catch{stopping=false;button.disabled=false}}try{playback.pause()}catch{}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}};
+}
+function vipMouthPracticeMarkup(target){return `<div class="vip-mouth-practice vip-mouth-list" style="padding:13px"><label><input type="checkbox"><span>Say the example slowly.</span></label><label><input type="checkbox"><span>Repeat at a natural pace three times.</span></label><label><input type="checkbox"><span>Compare your mouth movement with the guide.</span></label></div><div data-mouth-record><button type="button" class="vip-mouth-primary" data-mouth-rec-button style="width:100%">Record yourself</button><p class="vip-mouth-status" data-mouth-rec-status style="margin-top:8px">Optional: record and listen back on this device. Audio stays in this session and is not uploaded. This is a self-check, not a pronunciation score.</p><audio controls hidden aria-label="Your recording"></audio></div>`}
+function vipPhonePhoneme(phonemeId,onBack,initialStep=0){
+  const ph=PHONEME_VIDEO_DB.find(x=>x.id===phonemeId)||PHONEME_VIDEO_DB[0];if(!ph)return;
+  const existing=document.querySelector('.vip-mouth-screen[data-mouth-phoneme="'+ph.id+'"]');
+  if(existing&&!document.getElementById('modalBackdrop').classList.contains('hidden'))return;
+  const title=VIP_MOUTH_TITLES[ph.id]||ph.title;
+  const target=ph.examples[0]||'';
+  let step=-1,accent='en-US',sourceMode=_v20ChinaVideoMode?'guide':'video';
+  const bili='https://search.bilibili.com/all?keyword='+encodeURIComponent('英语发音 '+ph.symbol+' 口型教学');
+  const sourceLink='https://www.youtube.com/watch?v='+encodeURIComponent(ph.ytId);
+  openModal(`<div class="vip-settings-screen vip-inner-screen vip-mouth-screen" data-mouth-phoneme="${esc(ph.id)}">${vipMouthNav("Sound & accent",title)}<div class="vip-mouth-tabs" role="tablist" aria-label="Practice steps">${["Watch","Understand","Repeat","Practice"].map((x,i)=>`<button type="button" role="tab" data-mouth-step="${i}" aria-selected="false">${i+1}. ${x}</button>`).join("")}</div><div class="vip-settings-body" data-mouth-scroll>
+  <section data-mouth-panel="0" hidden><div data-mouth-video-container></div><div class="vip-mouth-body">
+    <div><p class="vip-mouth-kicker">${esc(ph.symbol)}</p><h1>${esc(title)}</h1></div><p>${esc(VIP_MOUTH_GOALS[ph.id]||"Watch the lesson and listen for the sound.")}</p>
+    <p class="vip-mouth-note">${esc(ph.ytTitle)} · ${esc(ph.source)}</p>
+    <div class="vip-mouth-source"><details><summary>Video source & alternatives</summary><div class="vip-mouth-seg" aria-label="Learning source"><button type="button" data-mouth-source="video" aria-pressed="false">YouTube</button><button type="button" data-mouth-source="guide" aria-pressed="false">Text guide</button></div><p class="vip-mouth-note">YouTube may show provider ads or be unavailable in your region. The text guide and repeat steps work independently.</p><div class="vip-mouth-links"><a href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">Original video ↗</a><a href="${esc(bili)}" target="_blank" rel="noopener noreferrer">Search Bilibili ↗</a></div></details></div>
+  </div></section>
+  <section data-mouth-panel="1" hidden><div class="vip-mouth-body"><p class="vip-mouth-kicker">Step 2 · Understand</p><h2>How to make the sound</h2>
+    <div class="vip-mouth-list">${[["Tongue",ph.tongue],["Lips",ph.lips],["Air & voice",ph.airflow]].map(([name,value])=>`<div class="vip-mouth-row"><strong>${name}</strong><p>${esc(value)}</p></div>`).join("")}</div>
+    <div class="vip-mouth-warning"><strong>Common mistake.</strong> ${esc(ph.mistake)}</div>
+    <details class="vip-mouth-source"><summary>Further explanation</summary><div class="vip-mouth-links"><a href="https://soundsofspeech.uiowa.edu/" target="_blank" rel="noopener noreferrer">Sounds of Speech ↗</a><a href="https://phonatomy.org/" target="_blank" rel="noopener noreferrer">Phonatomy ↗</a></div></details>
+  </div></section>
+  <section data-mouth-panel="2" hidden><div class="vip-mouth-body"><p class="vip-mouth-kicker">Step 3 · Repeat</p><h2>Listen and repeat</h2><p>Listen to each word, repeat it, then try slow audio if you need more time. Tap the word itself for its IPA, meaning and more practice.</p>
+    <div class="vip-mouth-seg" aria-label="English accent"><button type="button" data-mouth-accent="en-US" aria-pressed="true">American (US)</button><button type="button" data-mouth-accent="en-GB" aria-pressed="false">British (UK)</button></div>
+    <div class="vip-mouth-list">${ph.examples.map((word,i)=>`<div class="vip-mouth-example"><button class="vip-mouth-word" type="button" data-mouth-word="${i}" aria-label="IPA and meaning for ${esc(word)}">${esc(word)} ›</button><button class="vip-mouth-action" type="button" data-mouth-listen="${i}" aria-label="Listen to ${esc(word)}">▶ Listen</button><button class="vip-mouth-action" type="button" data-mouth-slow="${i}" aria-label="Slow ${esc(word)}">Slow</button></div>`).join("")}</div>
+    <p class="vip-mouth-note">Audio uses the existing accent sources when available; an on-device spoken example may be used when sources are unavailable.</p>
+  </div></section>
+  <section data-mouth-panel="3" hidden><div class="vip-mouth-body"><p class="vip-mouth-kicker">Step 4 · Practice</p><h2>Make the sound yourself</h2><p>Try saying <strong>${esc(ph.examples.slice(0,3).join(" · "))}</strong>. Pay attention to the difference in mouth position and voice.</p><button type="button" class="vip-mouth-action" data-mouth-practice-example>▶ Hear example</button>${vipMouthPracticeMarkup(target)}</div></section>
+  </div><div class="vip-mouth-footer"><button type="button" class="vip-mouth-action" data-mouth-previous>Previous</button><button type="button" class="vip-mouth-primary" data-mouth-next>Continue</button></div></div>`);
+  const root=document.querySelector('.vip-mouth-screen');if(!root)return;
+  vipMouthBind(root,onBack);const recording=vipMouthRecording(root,target);
+  const player=root.querySelector('[data-mouth-video-container]');
+  function mountSource(){
+    root.querySelectorAll('[data-mouth-source]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mouthSource===sourceMode)));
+    if(sourceMode==='video'){
+      if(!player.querySelector('iframe'))player.innerHTML=`<div class="vip-mouth-player"><iframe src="${esc(buildSafeYouTubeEmbed(ph.ytId,false))}" title="${esc(ph.ytTitle)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    }else{
+      player.innerHTML='<div class="vip-mouth-body" style="padding-bottom:0"><div class="vip-mouth-warning"><strong>Learning without the video</strong><br>Open the next step for the mouth-position guide.</div></div>';
+    }
+  }
+  function select(n){
+    if(n===step||n<0||n>3)return;
+    if(step===0&&n!==0)player.replaceChildren();
+    if(step===3&&n!==3)recording?.pause();
+    if(step!==-1)vipMouthStopAudio();
+    step=n;
+    root.querySelectorAll('[data-mouth-panel]').forEach(p=>p.hidden=Number(p.dataset.mouthPanel)!==step);
+    root.querySelectorAll('[data-mouth-step]').forEach(b=>b.setAttribute('aria-selected',String(Number(b.dataset.mouthStep)===step)));
+    root.querySelector('[data-mouth-previous]').disabled=step===0;
+    root.querySelector('[data-mouth-next]').textContent=['Understand sound','Start repeating','Try practice','Done'][step];
+    if(step===0)mountSource();
+    root.querySelector('[data-mouth-scroll]').scrollTop=0;
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mouthStep!==undefined)select(Number(b.dataset.mouthStep));
+    else if(b.hasAttribute('data-mouth-previous'))select(step-1);
+    else if(b.hasAttribute('data-mouth-next')){if(step<3)select(step+1);else{vipMouthStopAudio();if(typeof onBack==='function')onBack();else closeModal()}}
+    else if(b.dataset.mouthSource&&b.dataset.mouthSource!==sourceMode){sourceMode=b.dataset.mouthSource;_v20ChinaVideoMode=sourceMode==='guide';mountSource()}
+    else if(b.dataset.mouthAccent){accent=b.dataset.mouthAccent;root.querySelectorAll('[data-mouth-accent]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mouthAccent===accent)))}
+    else if(b.dataset.mouthWord!==undefined){const word=ph.examples[Number(b.dataset.mouthWord)];vipPhoneWord(word,()=>vipPhonePhoneme(ph.id,onBack,2))}
+    else if(b.dataset.mouthListen!==undefined)speakWordWithAccent(ph.examples[Number(b.dataset.mouthListen)],accent,false);
+    else if(b.dataset.mouthSlow!==undefined)speakWordWithAccent(ph.examples[Number(b.dataset.mouthSlow)],accent,true);
+    else if(b.hasAttribute('data-mouth-practice-example'))speakWordWithAccent(target,accent,false);
+  });
+  select(initialStep);
+}
+function vipPhoneWord(rawWord,onBack){
+  const clean=cleanLookupWord(rawWord);if(!clean){showToast('Enter or tap an English word first.','info');return;}
+  openModal(`<div class="vip-settings-screen vip-inner-screen vip-mouth-screen" data-mouth-word-screen>${vipMouthNav("Pronunciation",clean)}<div class="vip-settings-body"><div class="vip-mouth-body" data-mouth-word-body><h1>${esc(clean)}</h1><p class="vip-mouth-note">Loading pronunciation and dictionary details…</p></div></div></div>`);
+  const root=document.querySelector('[data-mouth-word-screen]');if(!root)return;vipMouthBind(root,onBack);
+  fetchLiveDictionaryEntry(clean).then(entry=>{
+    if(!root.isConnected||document.getElementById('modalBackdrop').classList.contains('hidden'))return;
+    entry=entry||{};const ph=matchWordToPhonemeDemo(clean,entry.ipaUs||entry.ipaUk||'');
+    const accents=[['American (US)','en-US',entry.ipaUs,entry.audioUs],['British (UK)','en-GB',entry.ipaUk,entry.audioUk!==entry.audioUs?entry.audioUk:'']];
+    const definitions=(entry.meanings||[]).map(m=>`<div class="vip-mouth-row"><strong>${esc(m.partOfSpeech||"Word")}</strong>${(m.definitions||[]).slice(0,2).map(d=>`<p>${esc(d.definition||"")}</p>${d.example?`<p class="vip-mouth-sub">“${esc(d.example)}”</p>`:""}`).join("")}${m.synonyms?.length?`<p class="vip-mouth-sub">Synonyms: ${esc(m.synonyms.slice(0,6).join(", "))}</p>`:""}</div>`).join('');
+    root.querySelector('[data-mouth-word-body]').innerHTML=`<div><h1 style="text-transform:capitalize">${esc(entry.word||clean)}</h1><p class="vip-mouth-note">${esc(entry.pos||"")}</p></div><div class="vip-mouth-list">${accents.map((a,i)=>`<div class="vip-mouth-row vip-mouth-option"><strong>${a[0]}</strong><span class="vip-mouth-ipa">${esc(a[2]||"IPA not available")}</span><div class="vip-mouth-audio"><button type="button" class="vip-mouth-primary" data-word-normal="${i}">▶ Listen</button><button type="button" class="vip-mouth-action" data-word-slow="${i}">Slow</button></div></div>`).join("")}</div>
+    <p class="vip-mouth-note">Linked audio is used when available; an accent-specific spoken example may be used when a recording is unavailable.</p>
+    ${ph?`<button type="button" class="vip-mouth-action" data-word-video style="text-align:left">▶ Explore this sound · ${esc(VIP_MOUTH_TITLES[ph.id]||ph.title)} ›</button>`:""}
+    <div><h2>Meaning & usage</h2><p class="vip-mouth-note">${esc(entry.source||"Dictionary source unavailable")}</p></div>
+    ${definitions?`<div class="vip-mouth-list">${definitions}</div>`:`<p class="vip-mouth-note">No definition is available here. Try Wiktionary below.</p>`}
+    <div class="vip-mouth-links"><a href="https://en.wiktionary.org/wiki/${encodeURIComponent(clean)}" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a></div>
+    <h2>Practise this word</h2>${vipMouthPracticeMarkup(clean)}<button type="button" class="vip-mouth-action" data-word-save>Save to vocabulary review</button>`;
+    vipMouthRecording(root,clean);
+    function play(i,slow){const a=accents[i];if(!a)return;if(a[3])playNativeAudioClip(a[3],slow,clean,a[1]);else speakWordWithAccent(clean,a[1],slow)}
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.wordNormal!==undefined)play(Number(b.dataset.wordNormal),false);
+      else if(b.dataset.wordSlow!==undefined)play(Number(b.dataset.wordSlow),true);
+      else if(b.hasAttribute('data-word-video')&&ph){vipMouthStopAudio();vipPhonePhoneme(ph.id,()=>vipPhoneWord(clean,onBack))}
+      else if(b.hasAttribute('data-word-save')){if(!state.vocab.some(v=>cleanLookupWord(v.word)===clean)){const firstDef=entry.meanings?.[0]?.definitions?.[0];state.vocab.unshift({id:'pron_'+Date.now(),word:entry.word||clean,ipa:entry.ipaUs||ph?.symbol||'',pos:entry.pos||'word',level:entry.level||'B1',bank:'Pronunciation Lab',meaning:firstDef?.definition||'Saved for pronunciation practice.',example:firstDef?.example||''});}
+      if(typeof recordHlrAttempt==='function')recordHlrAttempt('pron_'+clean,clean,false);saveState();b.textContent='Saved to vocabulary review';b.disabled=true;}
+    });
+  }).catch(()=>{if(root.isConnected)root.querySelector('[data-mouth-word-body]').innerHTML='<p>Pronunciation details could not be loaded. Return and try again when connected.</p>'});
+}
+openPhonemeDemoModal=function(id,onBack){if(vipIsPhone())return vipPhonePhoneme(id,onBack);return vipDesktopPhonemeModal(id)};
+openWordPronunciationPanel=function(word){if(vipIsPhone())return vipPhoneWord(word);return vipDesktopWordPronunciation(word)};
 
     checkVipBypassUrl();
     initFirebaseFromState(false);
