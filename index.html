@@ -40,7 +40,7 @@
 })();
 </script>
 <meta name="vip-app-version" content="2.0.1">
-<meta name="vip-app-build" content="1231.10">
+<meta name="vip-app-build" content="1231.11">
 <title>VIP English Academy 2.0.1</title>
 <style id="vip-software-update-styles">
 .vip-release-screen{display:grid;gap:16px;padding:14px 2px 20px}
@@ -2332,6 +2332,68 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
 @media(max-width:767px){.vip-mouth-screen button:disabled{opacity:.46!important;cursor:default}}
 
 </style>
+<style id="vip-restore-original-book-covers">
+@media(max-width:767px){
+ .vip-original-cover{background:linear-gradient(145deg,var(--vip-book-spine),#142630);border-radius:13px}
+ .vip-original-cover .vip-cover-fallback{color:white;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:10px;border-left:5px solid #ffffff32}
+ .vip-original-cover .vip-cover-fallback strong{margin:0;font-size:17px;font-weight:750;line-height:1.15;overflow-wrap:anywhere}
+ .vip-original-cover .vip-cover-fallback small{color:#fff;font-size:12px;line-height:1.3;opacity:.85;margin:0}
+ .vip-original-cover img[hidden]{display:none!important}
+ .vip-original-classics{margin-top:20px}
+}
+</style>
+<style id="vip-audiobook-player-1231-11">
+@media(max-width:767px){
+ .vip-audio-screen{color:var(--vip-ink);background:var(--vip-surface);height:100%;min-height:0}
+ .vip-audio-screen .vip-inner-nav{padding-bottom:5px}
+ .vip-audio-close{border:0;background:var(--vip-control);color:var(--vip-ink);border-radius:50%!important;height:40px;width:40px;font-size:25px;line-height:1;font-weight:500;display:grid;place-items:center}
+ .vip-audio-content{padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 18px)!important;display:block!important}
+ .vip-audio-album{display:grid;gap:12px;justify-items:center;margin:3px 0 18px;min-width:0;text-align:center}
+ .vip-audio-cover{width:clamp(116px,43vw,162px);aspect-ratio:1;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(145deg,#5d786e,#203c38);box-shadow:0 8px 22px #0002;color:#fff;display:grid;place-items:center}
+ .vip-audio-cover span svg{width:51px;height:51px;opacity:.8}
+ .vip-audio-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .vip-audio-book{min-width:0;max-width:100%}
+ .vip-audio-book h1{font-size:22px!important;line-height:1.15!important;font-weight:720!important;letter-spacing:-.04em;margin:0 0 4px;overflow-wrap:anywhere}
+ .vip-audio-book p{font-size:14px;color:var(--vip-muted);margin:0 0 4px}
+ .vip-audio-book small{color:var(--vip-muted);font-size:12px}
+ .vip-audio-status{background:var(--vip-control);border-radius:14px;padding:13px 14px;margin:9px 0 12px;line-height:1.4}
+ .vip-audio-status[hidden],.vip-audio-screen [hidden]{display:none!important}
+ .vip-audio-status-label{font-size:14px;font-weight:670;color:var(--vip-ink)}
+ .vip-audio-status p{font-size:13px;color:var(--vip-muted);margin:4px 0 0}
+ .vip-audio-error{border:1px solid var(--vip-outline);background:var(--vip-control)}
+ .vip-audio-current{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0;font-size:13px}
+ .vip-audio-current strong{min-width:0;overflow-wrap:anywhere;font-weight:680;line-height:1.3}
+ .vip-audio-current span{font-size:12px;color:var(--vip-muted);white-space:nowrap}
+ #vipAudioSeek{display:block;width:100%;height:22px;accent-color:#58cc02;margin:0;background:none!important;padding:0!important}
+ .vip-audio-times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:11px;color:var(--vip-muted);margin:3px 0 5px}
+ .vip-audio-transport{display:flex;align-items:center;justify-content:center;gap:8px;padding:3px 0 8px}
+ .vip-audio-transport button{width:41px;height:45px;min-width:0;border:0;background:none;color:var(--vip-ink);display:grid;place-items:center;align-content:center;gap:0;padding:4px}
+ .vip-audio-transport button svg{width:23px;height:23px}
+ .vip-audio-transport button small{font-size:10px;font-weight:700}
+ .vip-audio-transport button:disabled{opacity:.35}
+ .vip-audio-transport #vipAudioPlay{width:63px;height:63px;border-radius:50%!important;background:#58cc02;color:#142600;box-shadow:0 3px 12px #58cc0233}
+ .vip-audio-transport #vipAudioPlay svg{width:31px;height:31px}
+ .vip-audio-speed{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--vip-muted);border-bottom:1px solid var(--vip-outline);padding:3px 0 10px}
+ .vip-audio-speed select{height:37px;border:0;border-radius:10px;background:var(--vip-control);color:var(--vip-ink);padding:4px 10px;min-width:69px;font-size:14px!important}
+ .vip-audio-links{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 13px}
+ .vip-audio-links button{flex:1;min-width:120px;min-height:45px;border-radius:12px;font-size:13px;font-weight:650;color:var(--vip-ink);background:var(--vip-control);padding:8px 10px}
+ .vip-audio-links #vipAudioRetry{background:#58cc02;color:#142600}
+ .vip-audio-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 0 6px}
+ .vip-audio-list-head h2{font-size:19px;font-weight:710;letter-spacing:-.02em;margin:0}
+ .vip-audio-list-head span{font-size:12px;color:var(--vip-muted)}
+ .vip-audio-list{background:var(--vip-surface);border:1px solid var(--vip-outline);border-radius:13px;overflow:hidden}
+ .vip-audio-track{width:100%;min-height:47px;color:var(--vip-ink);display:flex;text-align:left;align-items:center;gap:9px;padding:8px 10px;background:transparent;border-radius:0!important;border:0;border-bottom:1px solid var(--vip-outline)}
+ .vip-audio-track:last-child{border-bottom:0}
+ .vip-audio-track.is-current{background:#58cc0216}
+ .vip-audio-track-num{font-size:12px;font-variant-numeric:tabular-nums;color:var(--vip-muted)}
+ .vip-audio-track.is-current .vip-audio-track-num{color:#409b1b;font-weight:700}
+ .vip-audio-track-label{flex:1;font-size:13px;font-weight:620;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+ .vip-audio-track small{font-size:11px;color:var(--vip-muted);white-space:nowrap}
+ .vip-audio-track-icon{flex:none;font-size:11px;color:var(--vip-muted)}
+ .vip-audio-track.is-current .vip-audio-track-icon{color:#58cc02}
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#58CC02]/20 selection:text-[#357A01]">
 
@@ -3183,6 +3245,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
       const content = document.getElementById('modalContent');
       if (!backdrop || !content) return;
       const mobile=vipIsPhone();
+      if(mobile&&content.querySelector('.vip-audio-screen'))vipMobileAudioDispose();
       const oldReader=content.querySelector('.vip-reader-screen'),oldPage=oldReader?.querySelector('.v18-page-flip');
       const prevKey=oldReader?.dataset.readerPage,prevScroll=oldPage?.scrollTop||0;
       const prevReaderOptions=oldReader?.querySelector('#vipReaderOptions'),optionsWereOpen=prevReaderOptions&&!prevReaderOptions.hidden;
@@ -3231,6 +3294,7 @@ body.dark-mode .vip-study-video-link{background:#233e23;color:#97e86c}
     }
 
     function closeModal() {
+      if(document.querySelector('.vip-audio-screen'))vipMobileAudioDispose();
       try { stopAllSpeech(); stopNativeVideo(); } catch (e) {}
       const backdrop = document.getElementById('modalBackdrop');
       if (backdrop) {backdrop.classList.add('hidden');backdrop.classList.remove('vip-phone-modal');}
@@ -13866,7 +13930,157 @@ service cloud.firestore {
     }
 
     // Native HTML5 <audio> LibriVox Chapter Player (plays MP3s directly inside VIP English Academy!)
+    // Mobile audiobook screen. Desktop retains its original player.
+    // Verified Archive metadata, LibriVox spoken-word editions. Chapter URL metadata only.
+    const vipAudioVerifiedManifests={"alices_adventures_1003":{"id":"alices_adventures_1003","title":"Alice's Adventures in Wonderland","author":"Lewis Carroll","tracks":[{"title":"Down the Rabbit Hole","length":"13:16","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_01_carroll.mp3"},{"title":"The Pool of Tears","length":"12:55","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_02_carroll.mp3"},{"title":"A Caucus-Race and a Long Tale","length":"10:32","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_03_carroll.mp3"},{"title":"The Rabbit Sends in a Little Bill","length":"15:36","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_04_carroll.mp3"},{"title":"Advice from a Caterpillar","length":"13:51","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_05_carroll.mp3"},{"title":"Pig and Pepper","length":"16:27","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_06_carroll.mp3"},{"title":"A Mad Tea-Party","length":"14:54","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_07_carroll.mp3"},{"title":"The Queen's Croquet-Ground","length":"15:17","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_08_carroll.mp3"},{"title":"The Mock Turtle's Story","length":"15:10","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_09_carroll.mp3"},{"title":"The Lobster Quadrille","length":"13:50","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_10_carroll.mp3"},{"title":"Who Stole the Tarts?","length":"12:12","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_11_carroll.mp3"},{"title":"Alice's Evidence","length":"13:21","url":"https://archive.org/download/alices_adventures_1003/alices_adventures_12_carroll.mp3"}]},"adventures_sherlock_holmes_rg_librivox":{"id":"adventures_sherlock_holmes_rg_librivox","title":"The Adventures of Sherlock Holmes (Version 2)","author":"Sir Arthur Conan Doyle","tracks":[{"title":"A Scandal in Bohemia, Part 1","length":"27:50","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_01_doyle.mp3"},{"title":"A Scandal in Bohemia, Part 2","length":"39:10","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_02_doyle.mp3"},{"title":"The Red-Headed League, Part 1","length":"36:22","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_03_doyle.mp3"},{"title":"The Red-Headed League, Part 2","length":"32:10","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_04_doyle.mp3"},{"title":"A Case of Identity, Part 1","length":"26:35","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_05_doyle.mp3"},{"title":"A Case of Identity, Part 2","length":"28:08","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_06_doyle.mp3"},{"title":"The Boscombe Valley Mystery, Part 1","length":"40:35","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_07_doyle.mp3"},{"title":"The Boscombe Valley Mystery, Part 2","length":"33:12","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_08_doyle.mp3"},{"title":"The Five Orange Pips, Part 1","length":"31:04","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_09_doyle.mp3"},{"title":"The Five Orange Pips, Part 2","length":"24:34","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_10_doyle.mp3"},{"title":"The Man with the Twisted Lip, Part 1","length":"39:41","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_11_doyle.mp3"},{"title":"The Man with the Twisted Lip, Part 2","length":"32:57","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_12_doyle.mp3"},{"title":"The Adventure of the Blue Carbuncle, Part 1","length":"29:22","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_13_doyle.mp3"},{"title":"The Adventure of the Blue Carbuncle, Part 2","length":"34:30","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_14_doyle.mp3"},{"title":"The Adventure of the Speckled Band, Part 1","length":"36:03","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_15_doyle.mp3"},{"title":"The Adventure of the Speckled Band, Part 2","length":"40:02","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_16_doyle.mp3"},{"title":"The Adventure of the Engineer's Thumb, Part 1","length":"31:19","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_17_doyle.mp3"},{"title":"The Adventure of the Engineer's Thumb, Part 2","length":"29:24","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_18_doyle.mp3"},{"title":"The Adventure of the Noble Bachelor, Part 1","length":"35:16","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_19_doyle.mp3"},{"title":"The Adventure of the Noble Bachelor, Part 2","length":"30:53","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_20_doyle.mp3"},{"title":"The Adventure of the Beryl Coronet, Part 1","length":"34:57","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_21_doyle.mp3"},{"title":"The Adventure of the Beryl Coronet, Part 2","length":"40:01","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_22_doyle.mp3"},{"title":"The Adventure of the Copper Beeches, Part 1","length":"32:04","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_23_doyle.mp3"},{"title":"The Adventure of the Copper Beeches, Part 2","length":"43:18","url":"https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_24_doyle.mp3"}]},"pride_and_prejudice_librivox":{"id":"pride_and_prejudice_librivox","title":"Pride and Prejudice","author":"Jane Austen","tracks":[{"title":"Chapters 1-3","length":"18:53","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_01-03_austen.mp3"},{"title":"Chapters 4-5","length":"14:25","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_04-05_austen.mp3"},{"title":"Chapter 6","length":"12:57","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_06_austen.mp3"},{"title":"Chapter 7","length":"10:38","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_07_austen.mp3"},{"title":"Chapter 8","length":"13:39","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_08_austen.mp3"},{"title":"Chapter 9","length":"11:41","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_09_austen.mp3"},{"title":"Chapters 10-11","length":"26:03","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_10-11_austen.mp3"},{"title":"Chapters 12-13","length":"15:01","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_12-13_austen.mp3"},{"title":"Chapters 14-15","length":"16:37","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_14-15_austen.mp3"},{"title":"Chapters 16-17","length":"30:31","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_16-17_austen.mp3"},{"title":"Chapters 18-19","length":"47:33","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_18-19_austen.mp3"},{"title":"Chapter 20","length":"12:30","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_20_austen.mp3"},{"title":"Chapters 21-22","length":"27:23","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_21-22_austen.mp3"},{"title":"Chapters 23-25","length":"37:49","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_23-25_austen.mp3"},{"title":"Chapter 26","length":"12:20","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_26_austen.mp3"},{"title":"Chapter 27","length":"6:59","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_27_austen.mp3"},{"title":"Chapters 28-29","length":"26:30","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_28-29_austen.mp3"},{"title":"Chapter 30","length":"6:42","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_30_austen.mp3"},{"title":"Chapter 31","length":"8:46","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_31_austen.mp3"},{"title":"Chapters 32-33","length":"19:00","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_32-33_austen.mp3"},{"title":"Chapters 34-35","length":"35:58","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_34-35_austen.mp3"},{"title":"Chapters 36-37","length":"23:34","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_36-37_austen.mp3"},{"title":"Chapters 38-39","length":"17:10","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_38-39_austen.mp3"},{"title":"Chapters 40-41","length":"27:57","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_40-41_austen.mp3"},{"title":"Chapters 42-43","length":"43:44","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_42-43_austen.mp3"},{"title":"Chapters 44-45","length":"24:30","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_44-45_austen.mp3"},{"title":"Chapter 46","length":"19:51","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_46_austen.mp3"},{"title":"Chapters 47-48","length":"38:40","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_47-48_austen.mp3"},{"title":"Chapter 49","length":"15:35","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_49_austen.mp3"},{"title":"Chapters 50-51","length":"22:59","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_50-51_austen.mp3"},{"title":"Chapters 52-53","length":"38:08","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_52-53f_austen.mp3"},{"title":"Chapter 54","length":"10:32","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_54_austen.mp3"},{"title":"Chapter 55","length":"15:56","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_55_austen.mp3"},{"title":"Chapters 56-57","length":"28:35","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_56-57_austen.mp3"},{"title":"Chapter 58","length":"15:08","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_58_austen.mp3"},{"title":"Chapter 59","length":"15:19","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_59_austen.mp3"},{"title":"Chapters 60-61","length":"17:15","url":"https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_60-61_austen.mp3"}]},"aesop_fables_volume_one_librivox":{"id":"aesop_fables_volume_one_librivox","title":"Aesop's Fables, Volume 1 (Fables 1-25)","author":"Aesop","tracks":[{"title":"Introduction by GK Chesterton","length":"11:08","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_00_aesop.mp3"},{"title":"The Fox and The Grapes","length":"0:46","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_01_aesop.mp3"},{"title":"The Goose That Laid The Golden Eggs","length":"1:07","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_02_aesop.mp3"},{"title":"The Cat and the Mice","length":"1:41","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_03_aesop.mp3"},{"title":"The Mischievous Dog","length":"1:22","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_04_aesop.mp3"},{"title":"The Charcoal-Burner and The Fuller","length":"1:07","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_05_aesop.mp3"},{"title":"The Mice in Council","length":"1:30","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_06_aesop.mp3"},{"title":"The Bat And The Weasels","length":"1:36","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_07_aesop.mp3"},{"title":"The Dog and The Sow","length":"0:44","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_08_aesop.mp3"},{"title":"The Fox And The Crow","length":"1:36","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_09_aesop.mp3"},{"title":"The Horse and the Groom","length":"1:06","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_10_aesop.mp3"},{"title":"The Wolf and the Lamb","length":"1:39","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_11_aesop.mp3"},{"title":"The Peacock And The Crane","length":"0:58","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_12_aesop.mp3"},{"title":"The Cat And The Birds","length":"0:56","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_13_aesop.mp3"},{"title":"The Spendthrift and the Swallow","length":"1:13","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_14_aesop.mp3"},{"title":"The Old Woman and the Doctor","length":"2:10","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_15_aesop.mp3"},{"title":"The Moon and her Mother","length":"0:49","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_16_aesop.mp3"},{"title":"Mercury and the Woodman","length":"2:35","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_17_aesop.mp3"},{"title":"The Ass, The Fox, and The Lion","length":"1:52","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_18_aesop.mp3"},{"title":"The Lion And The Mouse","length":"1:47","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_19_aesop.mp3"},{"title":"The Crow And The Pitcher","length":"1:24","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_20_aesop.mp3"},{"title":"The Boys and The Frogs","length":"1:10","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_21_aesop.mp3"},{"title":"The North Wind and The Sun","length":"1:22","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_22_aesop.mp3"},{"title":"The Mistress and Her Servants","length":"1:06","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_23_aesop.mp3"},{"title":"The Goods and The Ills","length":"1:43","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_24_aesop.mp3"},{"title":"The Hares and The Frogs","length":"1:36","url":"https://archive.org/download/aesop_fables_volume_one_librivox/fables_01_25_aesop.mp3"}]},"giftofmagi":{"id":"giftofmagi","title":"The Gift of the Magi","author":"O. Henry","tracks":[{"title":"gift of the magi","length":"13:22","url":"https://archive.org/download/giftofmagi/gift_of_the_magi_henry_blb.mp3"}]},"art_of_war_librivox":{"id":"art_of_war_librivox","title":"The Art of War","author":"Sun Tzu","tracks":[{"title":"Laying Plans - 2 Waging War","length":"8:27","url":"https://archive.org/download/art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3"},{"title":"Attack By Stratagem - 4 Tactical Dispositions","length":"7:45","url":"https://archive.org/download/art_of_war_librivox/art_of_war_03-04_sun_tzu.mp3"},{"title":"Energy - 6 Weak Points and Strong","length":"10:36","url":"https://archive.org/download/art_of_war_librivox/art_of_war_05-06_sun_tzu.mp3"},{"title":"Maneuvering - 8 Variation in Tactics","length":"8:51","url":"https://archive.org/download/art_of_war_librivox/art_of_war_07-08_sun_tzu.mp3"},{"title":"The Army on the March - 10 Terrain","length":"14:42","url":"https://archive.org/download/art_of_war_librivox/art_of_war_09-10_sun_tzu.mp3"},{"title":"The Nine Situations","length":"12:56","url":"https://archive.org/download/art_of_war_librivox/art_of_war_11_sun_tzu.mp3"},{"title":"The Attack By Fire - 13 The Use of Spies","length":"8:59","url":"https://archive.org/download/art_of_war_librivox/art_of_war_12-13_sun_tzu.mp3"}]}};
+    let vipAudioSession=null;
+    const vipAudioIcons={
+      play:'<path fill="currentColor" stroke="none" d="M8 4.6 20 12 8 19.4Z"/>',
+      pause:'<path stroke="currentColor" stroke-width="4" d="M9 6v12M15 6v12" stroke-linecap="round"/>',
+      back:'<path d="M10 7 5 12l5 5M5 12h14"/>',
+      forward:'<path d="m14 7 5 5-5 5M19 12H5"/>',
+      prev:'<path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor"/>',
+      next:'<path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/>',
+      headphones:'<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2zm16 0h-3a2 2 0 0 0-2 2v4h3a2 2 0 0 0 2-2z"/>'
+    };
+    function vipAudioIcon(kind){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(vipAudioIcons[kind]||'')+'</svg>'}
+    function vipAudioNormalize(v){return String(v||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+    function vipAudioArchiveId(v){
+      const raw=String(v||'').trim();
+      if(/^[\w.\-]+$/.test(raw))return raw;
+      try{const url=new URL(raw);if(url.protocol==='https:'&&['archive.org','www.archive.org'].includes(url.hostname)){const id=url.pathname.match(/^\/details\/([\w.\-]+)/)?.[1];return id||''}}catch{}
+      return '';
+    }
+    function vipAudioTime(sec){if(!Number.isFinite(sec)||sec<0)return '0:00';sec=Math.floor(sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+    function vipAudioMounted(s){return vipAudioSession===s&&Boolean(s?.root?.isConnected)&&!document.getElementById('modalBackdrop')?.classList.contains('hidden')}
+    function vipMobileAudioDispose(){
+      const s=vipAudioSession;vipAudioSession=null;
+      if(!s)return;
+      s.controller?.abort();
+      try{s.audio?.pause();if(s.audio){s.audio.removeAttribute('src');s.audio.load()}}catch{}
+    }
+    function vipAudioArtwork(s){
+      const q=vipAudioNormalize(s.title);const b=typeof BOOKS_LIBRARY!=='undefined'?BOOKS_LIBRARY.find(x=>vipAudioNormalize(x.title)===q):null;
+      const c=typeof CURATED_FULL_CLASSICS!=='undefined'?CURATED_FULL_CLASSICS.find(x=>vipAudioNormalize(x.title)===q):null;
+      const a=typeof INSTANT_LIBRIVOX_AUDIOBOOKS!=='undefined'?INSTANT_LIBRIVOX_AUDIOBOOKS.find(x=>vipAudioNormalize(x.title)===q):null;
+      return {author:b?.author||c?.author||a?.author||'', cover:b?.cover&&!b.cover.includes('placehold.co')?b.cover:'', classicIndex:c?CURATED_FULL_CLASSICS.indexOf(c):-1};
+    }
+    async function vipOpenMobileAudiobook(title, source){
+      vipMobileAudioDispose();
+      const corrected={'alicesadventures_1003_librivox':'alices_adventures_1003','gift_of_the_magi_librivox':'giftofmagi'}; const raw=vipAudioArchiveId(source);
+      const s={title:String(title||'Audiobook'),id:corrected[raw]||raw,tracks:[],index:0,controller:null,speed:1};
+      const art=vipAudioArtwork(s);if(!art.author)art.author=vipAudioVerifiedManifests[s.id]?.author||'';s.art=art;
+      openModal(`<div class="vip-settings-screen vip-audio-screen"><div class="vip-inner-nav">${vipInnerBack('closeModal()','Back to library')}<div class="vip-inner-heading"><strong>Listening</strong><small>LibriVox audiobook</small></div><button class="vip-audio-close" type="button" aria-label="Close player" onclick="closeModal()">×</button></div>
+      <div class="vip-settings-body vip-audio-content">
+        <div class="vip-audio-album"><div class="vip-audio-cover" id="vipAudioCover"><span>${vipAudioIcon('headphones')}</span>${art.cover?`<img src="${esc(art.cover)}" alt="" onerror="this.hidden=true">`:''}</div><div class="vip-audio-book"><h1>${esc(s.title)}</h1>${art.author?`<p>${esc(art.author)}</p>`:''}<small>Read by volunteers</small></div></div>
+        <section class="vip-audio-status" id="vipAudioStatus" aria-live="polite"><span class="vip-audio-status-label">Finding chapters…</span><p>Connecting to the original audiobook source.</p></section>
+        <section id="vipAudioControls" hidden><div class="vip-audio-current"><strong id="vipAudioCurrentTitle">Chapter</strong><span id="vipAudioChapterIndex"></span></div>
+        <audio id="v21NativeAudioEl" preload="metadata" hidden></audio><input id="vipAudioSeek" type="range" min="0" max="1000" value="0" aria-label="Playback position" disabled><div class="vip-audio-times"><span id="vipAudioElapsed">0:00</span><span id="vipAudioDuration">—</span></div>
+        <div class="vip-audio-transport"><button type="button" data-step="-1" aria-label="Previous chapter">${vipAudioIcon('prev')}</button><button type="button" data-seek="-15" aria-label="Back 15 seconds">${vipAudioIcon('back')}<small>15</small></button><button id="vipAudioPlay" type="button" aria-label="Play">${vipAudioIcon('play')}</button><button type="button" data-seek="15" aria-label="Forward 15 seconds">${vipAudioIcon('forward')}<small>15</small></button><button type="button" data-step="1" aria-label="Next chapter">${vipAudioIcon('next')}</button></div>
+        <div class="vip-audio-speed"><label for="vipAudioSpeed">Playback speed</label><select id="vipAudioSpeed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></section>
+        <div id="vipAudioSourceActions" class="vip-audio-links"><button type="button" id="vipAudioRetry" hidden>Retry connection</button><button type="button" id="vipAudioRead">Read text instead</button></div>
+        <div id="vipAudioChapters" hidden><div class="vip-audio-list-head"><h2>Chapters</h2><span id="vipAudioCount"></span></div><div id="vipAudioChapterRows" class="vip-audio-list"></div></div>
+      </div></div>`);
+      s.root=document.querySelector('.vip-audio-screen');if(!s.root)return;
+      vipAudioSession=s;s.audio=s.root.querySelector('audio');s.seek=s.root.querySelector('#vipAudioSeek');s.play=s.root.querySelector('#vipAudioPlay');
+      s.root.querySelector('#vipAudioRetry').addEventListener('click',()=>vipAudioLoadSource(s));
+      s.root.querySelector('#vipAudioRead').addEventListener('click',()=>{
+        if(!vipAudioMounted(s))return;
+        const classic=s.art.classicIndex;vipMobileAudioDispose();
+        if(classic>=0)return openCuratedClassicRead(classic);
+        openGutenbergBookNative(s.title,s.art.author||'Public Domain');
+      });
+      s.play.addEventListener('click',()=>vipAudioToggle(s));
+      s.seek.addEventListener('input',()=>{if(Number.isFinite(s.audio.duration)&&s.audio.duration>0)s.audio.currentTime=s.audio.duration*Number(s.seek.value)/1000});
+      s.root.querySelector('#vipAudioSpeed').addEventListener('change',e=>{s.speed=Number(e.target.value)||1;s.audio.playbackRate=s.speed});
+      s.root.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>vipAudioSelect(s,s.index+Number(b.dataset.step),!s.audio.paused)));
+      s.root.querySelectorAll('[data-seek]').forEach(b=>b.addEventListener('click',()=>{if(Number.isFinite(s.audio.duration))s.audio.currentTime=Math.max(0,Math.min(s.audio.duration,s.audio.currentTime+Number(b.dataset.seek)))}));
+      for(const ev of ['loadedmetadata','durationchange','timeupdate','play','pause','ended','waiting','playing','error'])s.audio.addEventListener(ev,()=>vipAudioUpdate(s,ev));
+      await vipAudioLoadSource(s);
+    }
+    function vipAudioStatus(s,title,detail,error=false){if(!vipAudioMounted(s))return;const box=s.root.querySelector('#vipAudioStatus');box.hidden=false;box.classList.toggle('vip-audio-error',error);box.innerHTML='<span class="vip-audio-status-label">'+esc(title)+'</span><p>'+esc(detail)+'</p>';s.root.querySelector('#vipAudioRetry').hidden=!error}
+    async function vipAudioFetch(url,s){
+      const controller=new AbortController();s.controller=controller;
+      const timer=setTimeout(()=>controller.abort(),8500);
+      try{const resp=await fetch(url,{signal:controller.signal});if(!resp.ok)throw Error('Source unavailable');return await resp.json()}finally{clearTimeout(timer)}
+    }
+    function vipAudioTracks(data,id){
+      const m=data?.metadata||{},files=Array.isArray(data?.files)?data.files:[];
+      if(m.access_restricted_item===true||String(m.access_restricted_item)==='true')return[];
+      // The public source is an existing LibriVox item or a result explicitly returned by LibriVox.
+      const sourceFlag=[id,m.collection,m.creator,m.description].flat().join(' ').toLowerCase().includes('librivox');
+      if(!sourceFlag)return[];
+      let mp3s=files.filter(f=>typeof f.name==='string'&&/\.mp3$/i.test(f.name)&&!f.private);
+      let chosen=mp3s.filter(f=>!/_64kb\.mp3$/i.test(f.name));if(!chosen.length)chosen=mp3s;
+      // Prefer a single recording per chapter when the archive provides duplicate bitrate encodes.
+      const seen=new Set();chosen=chosen.sort((a,b)=>String(a.track||a.name).localeCompare(String(b.track||b.name),undefined,{numeric:true})).filter(f=>{
+        const key=vipAudioNormalize(f.name.replace(/(?:_\d+kb)?\.mp3$/i,''));if(!key||seen.has(key))return false;seen.add(key);return true;
+      }).slice(0,300);
+      return chosen.map((f,i)=>({title:String(f.title||f.name.replace(/\.mp3$/i,'').replace(/[_-]+/g,' ')).replace(/^\s*\d+[.\s:-]+/,'').trim()||'Chapter '+(i+1),length:f.length?(Number.isFinite(Number(f.length))?vipAudioTime(Number(f.length)):String(f.length)):'',url:'https://archive.org/download/'+encodeURIComponent(id)+'/'+encodeURIComponent(f.name)}));
+    }
+    async function vipAudioLoadSource(s){
+      if(!vipAudioMounted(s)||s.loading)return;
+      s.loading=true;const attempt=(s.attempt||0)+1;s.attempt=attempt;
+      s.tracks=[];s.root.querySelector('#vipAudioControls').hidden=true;s.root.querySelector('#vipAudioChapters').hidden=true;
+      vipAudioStatus(s,'Finding chapters…','Connecting to the original audiobook source.');
+      const tryId=async id=>{if(!id||!vipAudioMounted(s)||s.attempt!==attempt)return null;const data=await vipAudioFetch('https://archive.org/metadata/'+encodeURIComponent(id),s);return {id,tracks:vipAudioTracks(data,id)}};
+      let resolved=attempt===1?vipAudioVerifiedManifests[s.id]||null:null;
+      if(!resolved)try{resolved=await tryId(s.id)}catch{}
+      if(!vipAudioMounted(s)||s.attempt!==attempt)return;
+      if(!resolved?.tracks.length){
+        // Old hard-coded item IDs can disappear. Ask the original catalog for the correct edition.
+        try{
+          const data=await vipAudioFetch('https://librivox.org/api/feed/audiobooks/?title='+encodeURIComponent('^'+s.title.replace(/\s*\([^)]*\)\s*$/,''))+'&format=json&limit=8',s);
+          if(!vipAudioMounted(s)||s.attempt!==attempt)return;
+          const target=vipAudioNormalize(s.title).replace(/^the /,'');
+          const choices=(Array.isArray(data?.books)?data.books:[]).filter(x=>{
+            const name=vipAudioNormalize(x.title).replace(/^the /,'');
+            return name===target||name.startsWith(target+' ')||target.startsWith(name+' ');
+          });
+          for(const book of choices.slice(0,2)){
+            const id=vipAudioArchiveId(book.url_iarchive);if(!id||id===s.id)continue;
+            try{const candidate=await tryId(id);if(candidate?.tracks.length){resolved=candidate;break}}catch{}
+          }
+        }catch{}
+      }
+      if(!vipAudioMounted(s)||s.attempt!==attempt)return;
+      s.loading=false;
+      if(!resolved?.tracks.length)resolved=vipAudioVerifiedManifests[s.id]||null;
+      if(!resolved?.tracks.length){vipAudioStatus(s,'Recording unavailable','The audiobook source could not be reached. Retry when your connection is available, or open the text.',true);return}
+      s.id=resolved.id;s.tracks=resolved.tracks;
+      const art=s.root.querySelector('#vipAudioCover');if(!art.querySelector('img')){const im=document.createElement('img');im.src='https://archive.org/services/img/'+encodeURIComponent(s.id);im.alt='';im.addEventListener('error',()=>im.hidden=true);art.append(im)}
+      const rows=s.root.querySelector('#vipAudioChapterRows');rows.innerHTML=s.tracks.map((tr,i)=>`<button class="vip-audio-track" type="button" data-index="${i}"><span class="vip-audio-track-num">${String(i+1).padStart(2,'0')}</span><span class="vip-audio-track-label">${esc(tr.title)}</span>${tr.length?`<small>${esc(tr.length)}</small>`:''}<span class="vip-audio-track-icon">▶</span></button>`).join('');
+      rows.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>vipAudioSelect(s,Number(b.dataset.index),true)));
+      s.root.querySelector('#vipAudioCount').textContent=s.tracks.length+' chapters';s.root.querySelector('#vipAudioControls').hidden=false;s.root.querySelector('#vipAudioChapters').hidden=false;
+      s.root.querySelector('#vipAudioStatus').hidden=true;s.root.querySelector('#vipAudioRetry').hidden=true;
+      vipAudioSelect(s,0,false);
+    }
+    function vipAudioSelect(s,index,play=false){
+      if(!vipAudioMounted(s)||index<0||index>=s.tracks.length)return;
+      const tr=s.tracks[index],audio=s.audio;s.index=index;
+      if(audio.getAttribute('src')!==tr.url){audio.pause();audio.src=tr.url;audio.playbackRate=s.speed;audio.load()}
+      s.root.querySelector('#vipAudioStatus').hidden=true;s.root.querySelector('#vipAudioRetry').hidden=true;
+      s.root.querySelector('#vipAudioCurrentTitle').textContent=tr.title;s.root.querySelector('#vipAudioChapterIndex').textContent=(index+1)+' / '+s.tracks.length;
+      s.root.querySelectorAll('[data-index]').forEach(b=>{const sel=Number(b.dataset.index)===index;b.classList.toggle('is-current',sel);if(sel)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+      s.root.querySelector('[data-step="-1"]').disabled=index===0;s.root.querySelector('[data-step="1"]').disabled=index===s.tracks.length-1;
+      vipAudioUpdate(s,'select');if(play)vipAudioPlay(s);
+    }
+    function vipAudioPlay(s){try{s.audio.play().catch(()=>{if(vipAudioMounted(s)&&s.audio.paused)vipAudioStatus(s,'Playback not started','Tap Play again after the recording loads. If it is unavailable, retry the source.',true)})}catch{vipAudioStatus(s,'Playback unavailable','Retry the original source.',true)}}
+    function vipAudioToggle(s){if(!vipAudioMounted(s)||!s.tracks.length)return;s.audio.paused?vipAudioPlay(s):s.audio.pause()}
+    function vipAudioUpdate(s,event){
+      if(!vipAudioMounted(s))return;
+      const a=s.audio,d=a.duration,t=a.currentTime||0,hasDuration=Number.isFinite(d)&&d>0;
+      s.seek.disabled=!hasDuration;s.seek.value=hasDuration?String(Math.round(Math.min(t/d,1)*1000)):'0';
+      s.root.querySelector('#vipAudioElapsed').textContent=vipAudioTime(t);s.root.querySelector('#vipAudioDuration').textContent=hasDuration?vipAudioTime(d):'—';
+      const label=a.paused?'Play':'Pause';if(s.play.getAttribute('aria-label')!==label){s.play.setAttribute('aria-label',label);s.play.innerHTML=vipAudioIcon(a.paused?'play':'pause')}
+      if(event==='error')vipAudioStatus(s,'Recording unavailable','This chapter could not be streamed. Retry the source or choose another chapter.',true);
+      else if(event==='waiting'&&!a.paused)vipAudioStatus(s,'Buffering…','Waiting for the original audio source.');
+      else if(event==='playing'){s.root.querySelector('#vipAudioStatus').hidden=true;s.root.querySelector('#vipAudioRetry').hidden=true}
+      else if(event==='ended'&&s.index+1<s.tracks.length)vipAudioSelect(s,s.index+1,true);
+    }
+
     async function openNativeAudiobookPlayer(bookTitle, archiveUrlOrId, fallbackText) {
+      if(vipIsPhone())return vipOpenMobileAudiobook(bookTitle,archiveUrlOrId);
       let archiveId = String(archiveUrlOrId || '').trim();
       if (archiveId.includes('archive.org/details/')) {
         archiveId = archiveId.split('archive.org/details/')[1].split(/[/?#]/)[0];
@@ -17404,12 +17618,33 @@ service cloud.firestore {
       return vipLibraryGuideRefs;
     }
     function vipLibraryGuideAction(i,reflect){const b=vipLibraryGuideRefs[i];if(!b)return;reflect?openReadingLogModal(b.title):openBookReaderModal(b.id)}
+    // Restore the original book-cover gallery. Listening retains the dedicated compact UI.
+    function vipBookCoverArt(title,author,cover,fallbackBg){
+      const color=/^[0-9a-f]{6}$/i.test(fallbackBg||'')?'#'+fallbackBg:'#263c48';
+      return `<span class="vip-book-cover vip-original-cover" style="--vip-book-spine:${color}"><span class="vip-cover-fallback"><strong>${esc(title)}</strong><small>${esc(author||'VIP Academy')}</small></span>${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="${esc(title)} cover" onerror="this.hidden=true">`:''}</span>`;
+    }
+    function vipOriginalBookGrid(query,guideOnly=false){
+      const classicKeys=new Set(CURATED_FULL_CLASSICS.map(c=>vipLibraryKey(c.title)));
+      const seen=new Set();
+      const rows=(guideOnly?vipLibraryGuides():BOOKS_LIBRARY).filter(b=>{
+        const key=vipLibraryKey(b.title);
+        return key&&!seen.has(key)&&!classicKeys.has(key)&&vipLibraryMatch(query,b.title,b.author,b.level,b.tag)&&seen.add(key);
+      });
+      return `<div class="vip-books-grid" id="vipMobileBookGrid">${rows.map(b=>`<div class="vip-book-entry"><button type="button" class="vip-book-item" aria-label="Read ${esc(b.title)}" onclick="openBookReaderModal('${escJs(b.id)}')">${vipBookCoverArt(b.title,b.author,b.cover,b.fallbackBg)}<strong>${esc(b.title)}</strong><small>${esc(b.author||'Study guide')} · ${esc(b.level||'')}</small></button><button class="vip-book-reflect" type="button" onclick="openReadingLogModal('${escJs(b.title)}')">Reflection sheet</button></div>`).join('')||'<p class="vip-kicker">No matching books.</p>'}</div>`;
+    }
+    function vipClassicCoverGrid(rows){
+      return `<div class="vip-books-grid vip-classics-cover-grid">${rows.map(({c,i})=>{
+        const cached=BOOKS_LIBRARY.find(b=>vipLibraryKey(b.title)===vipLibraryKey(c.title)&&String(b.id).startsWith('classic_'));
+        const cover=c.archiveId?'https://archive.org/services/img/'+encodeURIComponent(c.archiveId):(cached?.cover||'');
+        return `<div class="vip-book-entry"><button type="button" class="vip-book-item" aria-label="Read ${esc(c.title)}" onclick="vipLibraryOpenClassic(${i})">${vipBookCoverArt(c.title,c.author,cover,c.coverBg)}<strong>${esc(c.title)}</strong><small>${esc(c.author)} · ${esc(c.level)}</small></button><button class="vip-book-reflect" type="button" aria-label="Listen to ${esc(c.title)}" onclick="openCuratedClassicListen(${i})">Listen</button></div>`;
+      }).join('')||'<p class="vip-kicker">No matching classics.</p>'}</div>`;
+    }
     function vipLibraryContents(){
       const q=vipBookQuery.trim();
       const noMatch='<p class="vip-library-empty">No matches here. Try another title or author.</p>';
       if(vipLibrarySegment==='read'){
-        const rows=vipLibraryClassicRows(),suggested=vipLibraryLevel();
-        return `<div class="vip-library-section-head"><h2>${q?'Matching books':'Books to read'}</h2><span>${rows.length} books</span></div>${!q?'<p class="vip-library-note">Recommended for '+esc(suggested)+' first. Open a story and tap words to practise pronunciation.</p>':''}<div class="vip-library-list">${rows.map(({c,i})=>vipLibraryTile(c,i,'read')).join('')||noMatch}</div><button type="button" class="vip-library-online" onclick="vipOpenLibraryOnline('read')">${vipLibraryFindIcon()}<span><strong>Search online catalog</strong><small>Find more titles by name</small></span><b aria-hidden="true">›</b></button>`;
+        const rows=vipLibraryClassicRows();
+        return `<section><h3 class="vip-section-label">Curated study guides</h3>${vipOriginalBookGrid(q)}</section><section class="vip-original-classics"><h3 class="vip-section-label">Public-domain books</h3>${vipClassicCoverGrid(rows)}</section><button type="button" class="vip-library-online" onclick="vipOpenLibraryOnline('read')">${vipLibraryFindIcon()}<span><strong>Search online catalog</strong><small>Find more titles by name</small></span><b aria-hidden="true">›</b></button>`;
       }
       if(vipLibrarySegment==='listen'){
         const list=INSTANT_LIBRIVOX_AUDIOBOOKS.map((c,i)=>({c,i})).filter(({c})=>vipLibraryMatch(q,c.title,c.author,c.level));
@@ -17417,7 +17652,7 @@ service cloud.firestore {
       }
       if(vipLibrarySegment==='guides'){
         const rows=vipLibraryGuides();
-        return `<div class="vip-library-section-head"><h2>Study guides</h2><span>${rows.length} guides</span></div><p class="vip-library-note">Short learning companions, vocabulary and discussion prompts. These are not full editions of the named books.</p><div class="vip-library-list">${rows.map((b,i)=>vipLibraryTile(b,i,'guide')).join('')||noMatch}</div>${(['owner','teacher'].includes(state.role))?'<button type="button" class="vip-library-online" onclick="openOwnerAddBookModal()">'+vipIOSIcon('books')+'<span><strong>Add study material</strong><small>Original or licensed text, or a source link</small></span><b aria-hidden="true">›</b></button>':''}`;
+        return `<div class="vip-library-section-head"><h2>Study guides</h2><span>${rows.length} guides</span></div><p class="vip-library-note">Short learning companions, vocabulary and discussion prompts. These are not full editions of the named books.</p>${vipOriginalBookGrid(q,true)}${(['owner','teacher'].includes(state.role))?'<button type="button" class="vip-library-online" onclick="openOwnerAddBookModal()">'+vipIOSIcon('books')+'<span><strong>Add study material</strong><small>Original or licensed text, or a source link</small></span><b aria-hidden="true">›</b></button>':''}`;
       }
       const entries=(state.readingLogs||[]).filter(r=>vipLibraryMatch(q,r.book,r.collocations,r.quote,r.question));
       return `<div class="vip-library-section-head"><h2>Your reflections</h2><span>${entries.length} saved</span></div><button class="vip-primary" type="button" onclick="openReadingLogModal('')">New reading reflection</button><p class="vip-library-note">Save 3 new phrases, 2 sentences and 1 question from your reading.</p><div class="vip-library-list">${entries.map(r=>`<details class="vip-library-reflection"><summary><strong>${esc(r.book)}</strong><span aria-hidden="true">›</span></summary><dl><dt>3 phrases</dt><dd>${esc(r.collocations)}</dd><dt>2 sentences</dt><dd>${esc(r.quote)}</dd><dt>1 question</dt><dd>${esc(r.question)}</dd></dl></details>`).join('')||'<p class="vip-library-empty">'+(q?'No matching reflections.':'Nothing saved yet. Add a reflection after reading.')+'</p>'}</div>`;
